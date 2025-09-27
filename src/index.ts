@@ -39,17 +39,29 @@ const executeStartupScripts = () => {
       logMessage(LogLevel.Info, `Executing startup script: ${script.name}`)
       const child = exec(script.command, (error, stdout, stderr) => {
          if (error) {
-            logMessage(LogLevel.Error, `Error in script ${script.name}: ${error.message}`)
+            logMessage(
+               LogLevel.Error,
+               `Error in script ${script.name}: ${error.message}`
+            )
             return
          }
          if (stdout)
-            logMessage(LogLevel.Debug, `Output from script ${script.name}: ${stdout}`)
+            logMessage(
+               LogLevel.Debug,
+               `Output from script ${script.name}: ${stdout}`
+            )
          if (stderr)
-            logMessage(LogLevel.Warn, `Error output from script ${script.name}: ${stderr}`)
+            logMessage(
+               LogLevel.Warn,
+               `Error output from script ${script.name}: ${stderr}`
+            )
       })
 
       child.on('exit', (code) => {
-         logMessage(LogLevel.Info, `Script ${script.name} exited with code ${code}`)
+         logMessage(
+            LogLevel.Info,
+            `Script ${script.name} exited with code ${code}`
+         )
       })
    })
 }
@@ -68,12 +80,18 @@ const startServer = async () => {
 
       // Start HTTP server
       http.createServer(app).listen(config.httpPort, () => {
-         logMessage(LogLevel.Info, `HTTP server running on port ${config.httpPort}`)
+         logMessage(
+            LogLevel.Info,
+            `HTTP server running on port ${config.httpPort}`
+         )
       })
 
       // Start HTTPS server
       https.createServer(httpsOptions, app).listen(config.httpsPort, () => {
-         logMessage(LogLevel.Info, `HTTPS server running on port ${config.httpsPort}`)
+         logMessage(
+            LogLevel.Info,
+            `HTTPS server running on port ${config.httpsPort}`
+         )
       })
 
       executeStartupScripts()

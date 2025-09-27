@@ -10,4 +10,17 @@ export const config = {
          command: 'ssh -N -R 443:localhost:1987 root@api.tjcoder.com',
       },
    ],
+   slack: {
+      bot: {
+         user_id: 'U09HC5YSMK7',
+      },
+      channels: {
+         general: 'C088LCR3AP5',
+      },
+      team_id: 'T08999XM3LY',
+      api_app_id: 'A09J8EJ1648',
+      user_id: 'U088DSKB9NJ',
+      tj_user_id: 'U088DSKB9NJ',
+   },
+   logPath: './logs/',
 }

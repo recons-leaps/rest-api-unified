@@ -1,0 +1,173 @@
+[INFO] [2025-09-27T04:55:39.809Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T04:55:39.814Z] HTTP server running on port 1986
+[INFO] [2025-09-27T04:55:39.814Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T04:56:12.681Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T04:56:12.685Z] HTTP server running on port 1986
+[INFO] [2025-09-27T04:56:12.685Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T04:57:01.154Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T04:57:01.156Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1758949020.841949'
+    },
+    event_ts: '1758949020.857424'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09HFNDSHK4',
+  event_time: 1758949020,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-09-27T04:57:18.563Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T04:57:18.564Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1758949037.191929',
+  client_msg_id: 'BD5C81FE-4DB7-46A0-B97B-1D43F4CC8E77',
+  text: 'Hello there! ',
+  team: 'T08999XM3LY',
+  thread_ts: '1758949020.841949',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '0P45S',
+      elements: [ { type: 'rich_text_section', elements: [Array] } ]
+    }
+  ],
+  channel: 'D09HC5Z01TP',
+  event_ts: '1758949037.191929',
+  channel_type: 'im'
+}
+[INFO] [2025-09-27T04:57:19.218Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T04:57:19.219Z] Received Slack message event: {
+  type: 'message',
+  subtype: 'message_changed',
+  message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    edited: { user: 'U09HC5YSMK7', ts: '1758949038.000000' },
+    team: 'T08999XM3LY',
+    thread_ts: '1758949020.841949',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1758949037.191929',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [ { type: 'rich_text', block_id: 'KhF', elements: [ [Object] ] } ],
+    assistant_app_thread: {
+      title: 'Hello there! ',
+      title_blocks: [ { type: 'rich_text', block_id: 'x0c==', elements: [Array] } ],
+      artifacts: [],
+      context: {}
+    },
+    ts: '1758949020.841949'
+  },
+  previous_message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    ts: '1758949020.841949',
+    team: 'T08999XM3LY',
+    thread_ts: '1758949020.841949',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1758949037.191929',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [ { type: 'rich_text', block_id: 'QlO', elements: [ [Object] ] } ]
+  },
+  channel: 'D09HC5Z01TP',
+  hidden: true,
+  ts: '1758949038.000400',
+  event_ts: '1758949038.000400',
+  channel_type: 'im'
+}
+[INFO] [2025-09-27T05:10:45.304Z] Incoming request: PROPFIND /
+[INFO] [2025-09-27T05:51:15.257Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T05:51:15.261Z] HTTP server running on port 1986
+[INFO] [2025-09-27T05:51:15.261Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T05:51:15.454Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T05:51:15.458Z] HTTP server running on port 1986
+[INFO] [2025-09-27T05:51:15.459Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T05:51:20.297Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T05:51:20.302Z] HTTP server running on port 1986
+[INFO] [2025-09-27T05:51:20.302Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T05:52:23.446Z] Incoming request: GET /
+[INFO] [2025-09-27T05:54:50.500Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T05:54:50.504Z] HTTP server running on port 1986
+[INFO] [2025-09-27T05:54:50.504Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T05:58:12.002Z] Incoming request: POST /cgi-bin/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/bin/sh
+[INFO] [2025-09-27T05:58:12.407Z] Incoming request: POST /cgi-bin/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/bin/sh
+[INFO] [2025-09-27T05:58:12.715Z] Incoming request: POST /hello.world?%ADd+allow_url_include%3d1+%ADd+auto_prepend_file%3dphp://input
+[INFO] [2025-09-27T05:58:13.022Z] Incoming request: POST /?%ADd+allow_url_include%3d1+%ADd+auto_prepend_file%3dphp://input
+[INFO] [2025-09-27T05:58:13.333Z] Incoming request: GET /vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:13.631Z] Incoming request: GET /vendor/phpunit/phpunit/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:13.944Z] Incoming request: GET /vendor/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:14.232Z] Incoming request: GET /vendor/phpunit/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:14.661Z] Incoming request: GET /vendor/phpunit/phpunit/LICENSE/eval-stdin.php
+[INFO] [2025-09-27T05:58:14.968Z] Incoming request: GET /vendor/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:15.379Z] Incoming request: GET /phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:15.684Z] Incoming request: GET /phpunit/phpunit/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:15.991Z] Incoming request: GET /phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:16.300Z] Incoming request: GET /phpunit/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:16.568Z] Incoming request: GET /lib/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:16.913Z] Incoming request: GET /lib/phpunit/phpunit/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:17.323Z] Incoming request: GET /lib/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:17.733Z] Incoming request: GET /lib/phpunit/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:18.039Z] Incoming request: GET /lib/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:18.348Z] Incoming request: GET /laravel/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:18.691Z] Incoming request: GET /www/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:19.065Z] Incoming request: GET /ws/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:19.472Z] Incoming request: GET /yii/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:19.885Z] Incoming request: GET /zend/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:20.198Z] Incoming request: GET /ws/ec/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:20.497Z] Incoming request: GET /V2/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:20.774Z] Incoming request: GET /tests/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:21.074Z] Incoming request: GET /test/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:21.522Z] Incoming request: GET /testing/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:21.843Z] Incoming request: GET /api/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:22.137Z] Incoming request: GET /demo/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:22.443Z] Incoming request: GET /cms/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:22.759Z] Incoming request: GET /crm/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:23.057Z] Incoming request: GET /admin/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:23.366Z] Incoming request: GET /backup/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:23.648Z] Incoming request: GET /blog/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:23.979Z] Incoming request: GET /workspace/drupal/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:24.389Z] Incoming request: GET /panel/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:24.798Z] Incoming request: GET /public/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:25.210Z] Incoming request: GET /apps/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:25.618Z] Incoming request: GET /app/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[INFO] [2025-09-27T05:58:25.924Z] Incoming request: GET /index.php?s=/index/\think\app/invokefunction&function=call_user_func_array&vars[0]=md5&vars[1][]=Hello
+[INFO] [2025-09-27T05:58:26.335Z] Incoming request: GET /public/index.php?s=/index/\think\app/invokefunction&function=call_user_func_array&vars[0]=md5&vars[1][]=Hello
+[INFO] [2025-09-27T05:58:26.642Z] Incoming request: GET /index.php?lang=../../../../../../../../usr/local/lib/php/pearcmd&+config-create+/&/<?echo(md5("hi"));?>+/tmp/index1.php
+[INFO] [2025-09-27T05:58:26.980Z] Incoming request: GET /index.php?lang=../../../../../../../../tmp/index1
+[INFO] [2025-09-27T05:58:27.266Z] Incoming request: GET /containers/json
+[INFO] [2025-09-27T06:08:28.878Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T06:08:28.882Z] HTTP server running on port 1986
+[INFO] [2025-09-27T06:08:28.883Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T06:08:34.739Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T06:08:34.744Z] HTTP server running on port 1986
+[INFO] [2025-09-27T06:08:34.744Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T06:08:45.768Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T06:08:45.773Z] HTTP server running on port 1986
+[INFO] [2025-09-27T06:08:45.773Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T06:12:49.796Z] Incoming request: GET /
