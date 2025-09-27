@@ -1,0 +1,86 @@
+import express, { Application, Request, Response } from 'express'
+import https from 'https'
+import http from 'http'
+import fs from 'fs'
+import path from 'path'
+import { config } from './config/config'
+import { exec } from 'child_process'
+import messagesRouter from './routes/messages'
+import { loggingMiddleware } from './middleware/logging'
+import { logMessage, LogLevel } from './utils/logger'
+
+const app: Application = express()
+
+app.use(express.json())
+app.use(loggingMiddleware)
+
+// Basic route for health check
+app.get('/health', (req: Request, res: Response) => {
+   res.status(200).json({ status: 'OK' })
+})
+
+// Root endpoint returning empty JSON 200 response
+app.get('/', (req: Request, res: Response) => {
+   res.status(200).json({})
+})
+
+// Mount messages router at /messages
+app.use('/messages', messagesRouter)
+
+// Define interface for startup scripts
+interface StartupScript {
+   name: string
+   command: string
+}
+
+// Execute startup scripts defined in config
+const executeStartupScripts = () => {
+   config.startupScripts.forEach((script) => {
+      logMessage(LogLevel.Info, `Executing startup script: ${script.name}`)
+      const child = exec(script.command, (error, stdout, stderr) => {
+         if (error) {
+            logMessage(LogLevel.Error, `Error in script ${script.name}: ${error.message}`)
+            return
+         }
+         if (stdout)
+            logMessage(LogLevel.Debug, `Output from script ${script.name}: ${stdout}`)
+         if (stderr)
+            logMessage(LogLevel.Warn, `Error output from script ${script.name}: ${stderr}`)
+      })
+
+      child.on('exit', (code) => {
+         logMessage(LogLevel.Info, `Script ${script.name} exited with code ${code}`)
+      })
+   })
+}
+
+// Start HTTP and HTTPS servers
+const startServer = async () => {
+   try {
+      // Load SSL certificates
+      const keyPath = path.resolve(config.sslKeyPath)
+      const certPath = path.resolve(config.sslCertPath)
+
+      const httpsOptions = {
+         key: fs.readFileSync(keyPath),
+         cert: fs.readFileSync(certPath),
+      }
+
+      // Start HTTP server
+      http.createServer(app).listen(config.httpPort, () => {
+         logMessage(LogLevel.Info, `HTTP server running on port ${config.httpPort}`)
+      })
+
+      // Start HTTPS server
+      https.createServer(httpsOptions, app).listen(config.httpsPort, () => {
+         logMessage(LogLevel.Info, `HTTPS server running on port ${config.httpsPort}`)
+      })
+
+      executeStartupScripts()
+   } catch (error) {
+      logMessage(LogLevel.Error, `Failed to start servers: ${error}`)
+      process.exit(1)
+   }
+}
+
+startServer()
