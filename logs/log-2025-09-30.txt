@@ -1,0 +1,586 @@
+[ERROR] [2025-09-30T00:12:37.449Z] Failed to start servers: MongoServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017
+[INFO] [2025-09-30T00:13:49.597Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:13:49.597Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:13:49.651Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:13:49.655Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:13:49.656Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:14:07.739Z] Incoming request: GET /
+[INFO] [2025-09-30T00:14:44.690Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-30T00:14:44.692Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759191283.325059',
+  client_msg_id: 'A34D879C-FBA8-42E0-8038-98A036D2E87D',
+  text: 'Hello ',
+  team: 'T08999XM3LY',
+  thread_ts: '1759188762.455939',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'XI7+f',
+      elements: [ { type: 'rich_text_section', elements: [Array] } ]
+    }
+  ],
+  channel: 'D09HC5Z01TP',
+  event_ts: '1759191283.325059',
+  channel_type: 'im'
+}
+[INFO] [2025-09-30T00:14:44.695Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-30T00:14:44.697Z] Received Slack message event: {
+  type: 'message',
+  subtype: 'message_changed',
+  message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    edited: { user: 'U09HC5YSMK7', ts: '1759191283.000000' },
+    team: 'T08999XM3LY',
+    thread_ts: '1759188762.455939',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1759191283.325059',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [
+      { type: 'rich_text', block_id: 'wC+nn', elements: [ [Object] ] }
+    ],
+    assistant_app_thread: {
+      title: 'Hello ',
+      title_blocks: [ { type: 'rich_text', block_id: 'fcntF', elements: [Array] } ],
+      artifacts: [],
+      context: {}
+    },
+    ts: '1759188762.455939'
+  },
+  previous_message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    ts: '1759188762.455939',
+    team: 'T08999XM3LY',
+    thread_ts: '1759188762.455939',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1759191283.325059',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [
+      { type: 'rich_text', block_id: 'IV++2', elements: [ [Object] ] }
+    ]
+  },
+  channel: 'D09HC5Z01TP',
+  hidden: true,
+  ts: '1759191284.000200',
+  event_ts: '1759191284.000200',
+  channel_type: 'im'
+}
+[INFO] [2025-09-30T00:14:44.699Z] Message saved to DB
+[INFO] [2025-09-30T00:14:44.702Z] Message saved to DB
+[INFO] [2025-09-30T00:15:26.724Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:15:26.724Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:15:26.775Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:15:26.781Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:15:26.782Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:15:28.063Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:15:28.064Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:15:28.112Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:15:28.116Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:15:28.116Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:15:32.147Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:15:32.147Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:15:32.198Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:15:32.202Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:15:32.202Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:15:39.374Z] Incoming request: GET /
+[INFO] [2025-09-30T00:15:52.128Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-30T00:15:52.130Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759191350.236449',
+  client_msg_id: '46860D61-BEF3-4883-8B17-AD0A65847843',
+  text: 'Hello again ',
+  team: 'T08999XM3LY',
+  thread_ts: '1759188762.455939',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'D5d2f',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [ { type: 'text', text: 'Hello again ' } ]
+        }
+      ]
+    }
+  ],
+  channel: 'D09HC5Z01TP',
+  event_ts: '1759191350.236449',
+  channel_type: 'im'
+}
+[INFO] [2025-09-30T00:15:52.133Z] Message saved to DB
+[INFO] [2025-09-30T00:17:33.849Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:17:33.850Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:17:33.898Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:17:33.902Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:17:33.903Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:18:26.234Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:18:26.235Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:18:26.285Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:18:26.288Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:18:26.289Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:18:29.544Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:18:29.545Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[ERROR] [2025-09-30T00:18:29.568Z] Failed to start servers: MongoServerError: E11000 duplicate key error collection: ergo.users index: email_1 dup key: { email: "ergo@tjcoder.com" }
+[INFO] [2025-09-30T00:20:21.687Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:20:21.688Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[ERROR] [2025-09-30T00:20:21.706Z] Failed to start servers: MongoServerError: E11000 duplicate key error collection: ergo.users index: email_1 dup key: { email: "ergo@tjcoder.com" }
+[INFO] [2025-09-30T00:20:35.061Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:20:35.062Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[ERROR] [2025-09-30T00:20:35.082Z] Failed to start servers: MongoServerError: E11000 duplicate key error collection: ergo.users index: email_1 dup key: { email: "ergo@tjcoder.com" }
+[INFO] [2025-09-30T00:20:52.555Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:20:52.556Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:20:52.615Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:20:52.620Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:20:52.621Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:21:00.455Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:21:00.456Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:21:00.512Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:21:00.516Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:21:00.517Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:21:04.313Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:21:04.313Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:21:04.370Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:21:04.375Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:21:04.376Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:21:09.884Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:21:09.884Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:21:09.940Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:21:09.943Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:21:09.944Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T00:25:11.836Z] Incoming request: GET /
+[INFO] [2025-09-30T00:25:16.441Z] Incoming request: GET /favicon.ico
+[INFO] [2025-09-30T00:25:57.915Z] Incoming request: GET /favicon.ico
+[INFO] [2025-09-30T00:25:59.654Z] Incoming request: GET /robots.txt
+[INFO] [2025-09-30T00:35:20.397Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T00:35:20.397Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T00:35:20.446Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T00:35:20.451Z] HTTP server running on port 1986
+[INFO] [2025-09-30T00:35:20.451Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:20:30.317Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:20:30.317Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:20:30.365Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:20:30.373Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:20:30.373Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:22:10.629Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:22:10.629Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:22:10.678Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:22:10.683Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:22:10.684Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:24:35.009Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:24:35.012Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:24:35.064Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:24:35.070Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:24:35.070Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:26:03.604Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:26:03.605Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:26:03.658Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:26:03.662Z] Starting periodic message checker
+[INFO] [2025-09-30T02:26:03.712Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:26:03.712Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:31:56.065Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:31:56.065Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:31:56.107Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:31:56.111Z] Starting periodic message checker
+[INFO] [2025-09-30T02:31:56.131Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:31:56.131Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:32:00.009Z] Running periodic message checker
+[INFO] [2025-09-30T02:32:00.009Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:32:00.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:32:00.012Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:32:00.012Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:32:23.382Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-30T02:32:23.384Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759199542.389699',
+  client_msg_id: '82FE8679-1375-4A8B-9E32-EB24A7CBD533',
+  text: 'Hello ',
+  team: 'T08999XM3LY',
+  thread_ts: '1759188762.455939',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'XI7+f',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [ { type: 'text', text: 'Hello ' } ]
+        }
+      ]
+    }
+  ],
+  channel: 'D09HC5Z01TP',
+  event_ts: '1759199542.389699',
+  channel_type: 'im'
+}
+[INFO] [2025-09-30T02:32:23.390Z] Message saved to DB
+[INFO] [2025-09-30T02:33:00.009Z] Running periodic message checker
+[INFO] [2025-09-30T02:33:00.009Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:33:00.009Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:33:00.011Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:33:00.012Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:33:23.479Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:33:23.479Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:33:23.524Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:33:23.529Z] Starting periodic message checker
+[INFO] [2025-09-30T02:33:23.549Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:33:23.549Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:34:00.012Z] Running periodic message checker
+[INFO] [2025-09-30T02:34:00.012Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:34:00.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:34:00.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:34:00.016Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:35:00.010Z] Running periodic message checker
+[INFO] [2025-09-30T02:35:00.010Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:35:00.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:35:00.012Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:35:00.012Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:35:35.129Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:35:35.129Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:35:35.176Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:35:35.180Z] Starting periodic message checker
+[INFO] [2025-09-30T02:35:35.201Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:35:35.201Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:36:00.010Z] Running periodic message checker
+[INFO] [2025-09-30T02:36:00.011Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:36:00.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:36:00.014Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:36:00.014Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:36:00.019Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:36:02.809Z] Received completion response for message undefined: Hello! Nice to chat with you again. How can I help today? I can answer questions, explain concepts, help with writing or coding, brainstorm ideas, or just chat about something you’re interested in.
+[ERROR] [2025-09-30T02:36:02.824Z] Error during periodic message processing TypeError: Cannot read properties of undefined (reading 'toString')
+    at /home/tj/Projects/rest-api-v2/src/utils/logger.ts:43:21
+    at Array.map (<anonymous>)
+    at writeLog (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:39:8)
+    at logMessage (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:62:4)
+    at processMessagesForSender (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:135:20)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at periodicCheck (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:149:10)
+[INFO] [2025-09-30T02:36:02.824Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:37:00.007Z] Running periodic message checker
+[INFO] [2025-09-30T02:37:00.008Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:37:00.008Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:37:00.010Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:37:00.010Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:37:00.012Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:37:02.549Z] Received completion response for message undefined: Hello! Nice to chat with you. What would you like to do today? I can help with questions, explain concepts, draft or edit text, brainstorm ideas, write code, plan something, and more.
+[ERROR] [2025-09-30T02:37:02.552Z] Error during periodic message processing TypeError: Cannot read properties of undefined (reading 'toString')
+    at /home/tj/Projects/rest-api-v2/src/utils/logger.ts:43:21
+    at Array.map (<anonymous>)
+    at writeLog (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:39:8)
+    at logMessage (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:62:4)
+    at processMessagesForSender (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:135:20)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at periodicCheck (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:149:10)
+[INFO] [2025-09-30T02:37:02.552Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:38:00.009Z] Running periodic message checker
+[INFO] [2025-09-30T02:38:00.009Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:38:00.009Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:38:00.011Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:38:00.011Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:38:00.013Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:38:02.583Z] Received completion response for message undefined: Hi there! Nice to see you again. What would you like help with today? I can answer questions, explain concepts, draft something, brainstorm ideas, or just chat. If you’re not sure, tell me your goal and I’ll suggest options.
+[ERROR] [2025-09-30T02:38:02.586Z] Error during periodic message processing TypeError: Cannot read properties of undefined (reading 'toString')
+    at /home/tj/Projects/rest-api-v2/src/utils/logger.ts:43:21
+    at Array.map (<anonymous>)
+    at writeLog (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:39:8)
+    at logMessage (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:62:4)
+    at processMessagesForSender (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:135:20)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at periodicCheck (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:149:10)
+[INFO] [2025-09-30T02:38:02.586Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:39:00.009Z] Running periodic message checker
+[INFO] [2025-09-30T02:39:00.009Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:39:00.009Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:39:00.011Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:39:00.011Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:39:00.013Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:39:02.915Z] Received completion response for message undefined: Hello! Nice to chat with you. What would you like to do today? I can answer questions, explain topics, help with writing or coding, brainstorm ideas, plan something, or just chat. Tell me what you're in the mood for.
+[ERROR] [2025-09-30T02:39:02.917Z] Error during periodic message processing TypeError: Cannot read properties of undefined (reading 'toString')
+    at /home/tj/Projects/rest-api-v2/src/utils/logger.ts:43:21
+    at Array.map (<anonymous>)
+    at writeLog (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:39:8)
+    at logMessage (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:62:4)
+    at processMessagesForSender (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:135:20)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at periodicCheck (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:149:10)
+[INFO] [2025-09-30T02:39:02.917Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:39:04.928Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:39:04.928Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:39:04.974Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:39:04.979Z] Starting periodic message checker
+[INFO] [2025-09-30T02:39:04.999Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:39:04.999Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:40:00.011Z] Running periodic message checker
+[INFO] [2025-09-30T02:40:00.011Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:40:00.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:40:00.015Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:40:00.015Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:40:00.017Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:40:02.428Z] Received completion response for message undefined: Hello! How can I help today? I can answer questions, explain things, help with writing or coding, plan stuff, or just chat. What would you like to do?
+[ERROR] [2025-09-30T02:40:02.441Z] Error during periodic message processing TypeError: Cannot read properties of undefined (reading 'toString')
+    at /home/tj/Projects/rest-api-v2/src/utils/logger.ts:43:21
+    at Array.map (<anonymous>)
+    at writeLog (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:39:8)
+    at logMessage (/home/tj/Projects/rest-api-v2/src/utils/logger.ts:62:4)
+    at processMessagesForSender (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:139:20)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at periodicCheck (/home/tj/Projects/rest-api-v2/src/utils/periodicChecker.ts:153:10)
+[INFO] [2025-09-30T02:40:02.441Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:40:08.778Z] Incoming request: PROPFIND /
+[INFO] [2025-09-30T02:40:47.057Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:40:47.057Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:40:47.117Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:40:47.123Z] Starting periodic message checker
+[INFO] [2025-09-30T02:40:47.147Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:40:47.148Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:41:00.010Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-09-30T02:41:00.010Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:41:00.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:41:00.014Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:41:00.014Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:41:00.017Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:41:03.160Z] Received completion response for message undefined: Hello! Nice to chat with you. What would you like to do today? I can help with questions, writing, coding, brainstorming, or just chat—whatever you need.
+[ERROR] [2025-09-30T02:41:03.163Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db20f42e70434286dd4172') }
+[DEBUG] [2025-09-30T02:41:03.163Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:41:03.165Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:41:05.613Z] Received completion response for message undefined: Hello! Nice to chat with you. How can I help today? I can answer questions, brainstorm ideas, write or edit text, help with coding, summarize articles, translate, or just chat. What would you like to do?
+[ERROR] [2025-09-30T02:41:05.616Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db2138556d2a6a1f906ea1') }
+[DEBUG] [2025-09-30T02:41:05.616Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:41:05.619Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:41:08.072Z] Received completion response for message undefined: Hello! Nice to meet you. How can I help today? I can answer questions, explain topics, help with writing or editing, brainstorm ideas, assist with coding, plan tasks, or just chat. What would you like to do?
+[ERROR] [2025-09-30T02:41:08.074Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db413796fabcc1c2a43200') }
+[INFO] [2025-09-30T02:41:08.074Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:42:00.007Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-09-30T02:42:00.007Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:42:00.007Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:42:00.009Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:42:00.009Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:42:00.010Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:42:02.193Z] Received completion response for message undefined: Hello! Nice to chat with you. What would you like to do today? I can answer questions, explain things, help with writing, brainstorm ideas, or assist with tasks—just tell me what you need.
+[ERROR] [2025-09-30T02:42:02.195Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db20f42e70434286dd4172') }
+[DEBUG] [2025-09-30T02:42:02.195Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:42:02.196Z] Processing message undefined from sender U088DSKB9NJ
+[INFO] [2025-09-30T02:42:04.142Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:42:04.142Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-09-30T02:42:04.185Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:42:04.190Z] Starting periodic message checker
+[INFO] [2025-09-30T02:42:04.210Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:42:04.210Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:43:00.026Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-09-30T02:43:00.027Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:43:00.028Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:43:00.035Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:43:00.036Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:43:00.041Z] Processing message undefined from sender U088DSKB9NJ
+[INFO] [2025-09-30T02:43:02.808Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:43:02.809Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[ERROR] [2025-09-30T02:43:03.116Z] Error sending message to Slack Error: An API error occurred: not_authed
+    at platformErrorFromResult (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/errors.ts:119:5)
+    at WebClient.<anonymous> (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/WebClient.ts:406:36)
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/dist/WebClient.js:38:58)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  code: 'slack_webapi_platform_error',
+  data: {
+    ok: false,
+    error: 'not_authed',
+    response_metadata: { acceptedScopes: [ 'chat:write:bot' ] }
+  }
+}
+[INFO] [2025-09-30T02:43:03.116Z] Sent test Slack message on startup
+[INFO] [2025-09-30T02:43:03.119Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:43:03.124Z] Starting periodic message checker
+[INFO] [2025-09-30T02:43:03.150Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:43:03.150Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:44:00.014Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-09-30T02:44:00.014Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:44:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:44:00.017Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:44:00.017Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:44:00.020Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:44:02.682Z] Received completion response for message undefined: Hello! Nice to chat with you. What would you like to do today? I can answer questions, help with writing or coding, explain concepts, brainstorm ideas, or just chat about whatever you’re interested in.
+[ERROR] [2025-09-30T02:44:02.684Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db20f42e70434286dd4172') }
+[DEBUG] [2025-09-30T02:44:02.684Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:44:02.686Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:44:04.826Z] Received completion response for message undefined: Hello! Nice to see you again. What would you like to do today? I can answer questions, explain concepts, help with writing or brainstorming, or assist with a task—just tell me what you need.
+[ERROR] [2025-09-30T02:44:04.828Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db2138556d2a6a1f906ea1') }
+[DEBUG] [2025-09-30T02:44:04.828Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:44:04.831Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:44:06.880Z] Received completion response for message undefined: Hello! Great to hear from you again. How can I help today? I can answer questions, help with writing, brainstorm ideas, explain topics, or just chat—whatever you’d like.
+[ERROR] [2025-09-30T02:44:06.881Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db413796fabcc1c2a43200') }
+[INFO] [2025-09-30T02:44:06.881Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:45:00.006Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-09-30T02:45:00.006Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:45:00.006Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:45:00.009Z] 3 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:45:00.009Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:45:00.010Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:45:02.891Z] Received completion response for message undefined: Hello! Nice to see you again. How can I help today? You can ask me to explain something, draft or edit text, brainstorm ideas, write or debug code, plan something, or anything else you have in mind. What would you like to do?
+[ERROR] [2025-09-30T02:45:02.893Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db20f42e70434286dd4172') }
+[DEBUG] [2025-09-30T02:45:02.893Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:45:02.894Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:45:05.040Z] Received completion response for message undefined: Hello! Great to hear from you again. How can I help today? I can answer questions, explain topics, help with writing or coding, brainstorm ideas, or just chat. What would you like to do?
+[ERROR] [2025-09-30T02:45:05.041Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db2138556d2a6a1f906ea1') }
+[DEBUG] [2025-09-30T02:45:05.042Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:45:05.043Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:45:07.705Z] Received completion response for message undefined: Hello! Great to chat with you. How can I help today? You can ask me a question, get help with writing or coding, brainstorm ideas, plan something, or just chat. What would you like to do?
+[ERROR] [2025-09-30T02:45:07.707Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db413796fabcc1c2a43200') }
+[INFO] [2025-09-30T02:45:07.707Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:45:15.357Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-30T02:45:15.358Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759200314.144969',
+  client_msg_id: '5D20135E-F836-4AE4-BB48-0D67CE246980',
+  text: 'Hello ',
+  team: 'T08999XM3LY',
+  thread_ts: '1759188762.455939',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'XI7+f',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [ { type: 'text', text: 'Hello ' } ]
+        }
+      ]
+    }
+  ],
+  channel: 'D09HC5Z01TP',
+  event_ts: '1759200314.144969',
+  channel_type: 'im'
+}
+[INFO] [2025-09-30T02:45:15.360Z] Message saved to DB
+[INFO] [2025-09-30T02:46:00.011Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-09-30T02:46:00.011Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:46:00.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:46:00.013Z] 4 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:46:00.013Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:46:00.014Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:46:02.654Z] Received completion response for message undefined: Hello! Nice to meet you. How can I help today? If you’d like, tell me what you’re looking to do—explain something, brainstorm ideas, get help with coding, write something, or just chat. What would you like to dive into?
+[ERROR] [2025-09-30T02:46:02.655Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db20f42e70434286dd4172') }
+[DEBUG] [2025-09-30T02:46:02.655Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:46:02.657Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:46:04.455Z] Received completion response for message undefined: Hello! Nice to meet you. How can I help today? I can answer questions, brainstorm ideas, help with writing or coding, reason through problems, or just chat. What would you like to do?
+[ERROR] [2025-09-30T02:46:04.456Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db2138556d2a6a1f906ea1') }
+[DEBUG] [2025-09-30T02:46:04.457Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:46:04.458Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:46:07.103Z] Received completion response for message undefined: Hi there! Nice to hear from you. What would you like to do today? I can answer questions, help with a task, brainstorm ideas, or just chat. Tell me a topic or question and we’ll dive in.
+[ERROR] [2025-09-30T02:46:07.104Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db413796fabcc1c2a43200') }
+[DEBUG] [2025-09-30T02:46:07.105Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:46:07.106Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:46:09.254Z] Received completion response for message undefined: Hello! Nice to meet you. How can I help today? I can answer questions, help with writing or coding, explain ideas, brainstorm, plan something, or just chat. What would you like to do?
+[ERROR] [2025-09-30T02:46:09.255Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db443b66b9009ce810e836') }
+[INFO] [2025-09-30T02:46:09.255Z] Finished periodic message processing check
+[INFO] [2025-09-30T02:46:38.722Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:46:38.723Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[ERROR] [2025-09-30T02:46:39.032Z] Error sending message to Slack Error: An API error occurred: not_authed
+    at platformErrorFromResult (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/errors.ts:119:5)
+    at WebClient.<anonymous> (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/WebClient.ts:406:36)
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/dist/WebClient.js:38:58)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  code: 'slack_webapi_platform_error',
+  data: {
+    ok: false,
+    error: 'not_authed',
+    response_metadata: { acceptedScopes: [ 'chat:write:bot' ] }
+  }
+}
+[INFO] [2025-09-30T02:46:39.032Z] Sent test Slack message on startup
+[INFO] [2025-09-30T02:46:39.036Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:46:39.040Z] Starting periodic message checker
+[INFO] [2025-09-30T02:46:39.063Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:46:39.063Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:46:40.524Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:46:40.524Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[ERROR] [2025-09-30T02:46:40.817Z] Error sending message to Slack Error: An API error occurred: not_authed
+    at platformErrorFromResult (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/errors.ts:119:5)
+    at WebClient.<anonymous> (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/WebClient.ts:406:36)
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/dist/WebClient.js:38:58)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  code: 'slack_webapi_platform_error',
+  data: {
+    ok: false,
+    error: 'not_authed',
+    response_metadata: { acceptedScopes: [ 'chat:write:bot' ] }
+  }
+}
+[INFO] [2025-09-30T02:46:40.817Z] Sent test Slack message on startup
+[INFO] [2025-09-30T02:46:40.821Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:46:40.825Z] Starting periodic message checker
+[INFO] [2025-09-30T02:46:40.847Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:46:40.847Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:46:42.132Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:46:42.132Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[ERROR] [2025-09-30T02:46:42.412Z] Error sending message to Slack Error: An API error occurred: not_authed
+    at platformErrorFromResult (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/errors.ts:119:5)
+    at WebClient.<anonymous> (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/WebClient.ts:406:36)
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/dist/WebClient.js:38:58)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  code: 'slack_webapi_platform_error',
+  data: {
+    ok: false,
+    error: 'not_authed',
+    response_metadata: { acceptedScopes: [ 'chat:write:bot' ] }
+  }
+}
+[INFO] [2025-09-30T02:46:42.412Z] Sent test Slack message on startup
+[INFO] [2025-09-30T02:46:42.416Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:46:42.420Z] Starting periodic message checker
+[INFO] [2025-09-30T02:46:42.440Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:46:42.440Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:46:57.613Z] Connected to MongoDB database: ergo
+[INFO] [2025-09-30T02:46:57.613Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[ERROR] [2025-09-30T02:46:57.902Z] Error sending message to Slack Error: An API error occurred: not_authed
+    at platformErrorFromResult (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/errors.ts:119:5)
+    at WebClient.<anonymous> (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/src/WebClient.ts:406:36)
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/tj/Projects/rest-api-v2/node_modules/@slack/web-api/dist/WebClient.js:38:58)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  code: 'slack_webapi_platform_error',
+  data: {
+    ok: false,
+    error: 'not_authed',
+    response_metadata: { acceptedScopes: [ 'chat:write:bot' ] }
+  }
+}
+[INFO] [2025-09-30T02:46:57.902Z] Sent test Slack message on startup
+[INFO] [2025-09-30T02:46:57.906Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-30T02:46:57.910Z] Starting periodic message checker
+[INFO] [2025-09-30T02:46:57.929Z] HTTP server running on port 1986
+[INFO] [2025-09-30T02:46:57.930Z] HTTPS server running on port 1987
+[INFO] [2025-09-30T02:47:00.007Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-09-30T02:47:00.008Z] Starting periodic message processing check
+[INFO] [2025-09-30T02:47:00.008Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:47:00.011Z] 4 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:47:00.011Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:47:00.013Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:47:03.003Z] Received completion response for message undefined: Hi there! Nice to hear from you. How can I help today? You can ask me to explain something, draft or edit text, solve a problem, or just chat. What would you like to do?
+[ERROR] [2025-09-30T02:47:03.005Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db20f42e70434286dd4172') }
+[DEBUG] [2025-09-30T02:47:03.005Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:47:03.008Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-09-30T02:47:04.958Z] Received completion response for message undefined: Hello! Nice to chat with you. How can I help today? I can answer questions, explain things, help with writing or coding, brainstorm ideas, or plan something.
+[ERROR] [2025-09-30T02:47:04.960Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db2138556d2a6a1f906ea1') }
+[DEBUG] [2025-09-30T02:47:04.960Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-09-30T02:47:04.962Z] Processing message undefined from sender U088DSKB9NJ

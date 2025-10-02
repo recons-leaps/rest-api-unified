@@ -1,0 +1,454 @@
+[INFO] [2025-10-02T08:30:36.484Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T08:30:36.485Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T08:30:37.088Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:30:37.088Z] Sent test Slack message on startup
+[INFO] [2025-10-02T08:30:37.101Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T08:30:37.115Z] Starting periodic message checker
+[INFO] [2025-10-02T08:30:37.239Z] HTTP server running on port 1986
+[INFO] [2025-10-02T08:30:37.240Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T08:31:00.020Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:31:00.021Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:31:00.022Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:31:00.030Z] 4 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:31:00.030Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:31:00.039Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:31:02.724Z] Received completion response for message undefined: Hello! How can I help you today? Tell me what you’d like to do—answer a question, brainstorm, write, translate, code, or learn something.
+[ERROR] [2025-10-02T08:31:02.730Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db20f42e70434286dd4172') }
+[DEBUG] [2025-10-02T08:31:02.730Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:31:02.737Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:31:05.171Z] Received completion response for message undefined: Hi there! Nice to hear from you. What would you like to do today? I can answer questions, explain topics, help with writing or brainstorming, or just chat about whatever you’re interested in.
+[ERROR] [2025-10-02T08:31:05.175Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db2138556d2a6a1f906ea1') }
+[DEBUG] [2025-10-02T08:31:05.175Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:31:05.182Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:31:07.629Z] Received completion response for message undefined: Hello! Nice to meet you. What would you like help with today? I can answer questions, explain things, draft or edit text, brainstorm ideas, solve problems, or just chat. Tell me what's on your mind.
+[ERROR] [2025-10-02T08:31:07.633Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db413796fabcc1c2a43200') }
+[DEBUG] [2025-10-02T08:31:07.633Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:31:07.638Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:31:09.779Z] Received completion response for message undefined: Hi there! How can I help today? I can answer questions, help with writing or editing, brainstorm ideas, explain concepts, or assist with code and problems. What would you like to do?
+[ERROR] [2025-10-02T08:31:09.782Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db443b66b9009ce810e836') }
+[INFO] [2025-10-02T08:31:09.783Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:32:00.015Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:32:00.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:32:00.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:32:00.021Z] 4 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:32:00.021Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:32:00.026Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:32:02.822Z] Received completion response for message undefined: Hello! Nice to chat with you again. What would you like to do today? If you’re not sure, tell me a topic you’re interested in or a task you need help with, and I’ll jump right in.
+[ERROR] [2025-10-02T08:32:02.825Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db20f42e70434286dd4172') }
+[DEBUG] [2025-10-02T08:32:02.826Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:32:02.831Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:32:05.073Z] Received completion response for message undefined: Hello! Great to see you. How can I help today? I can explain concepts, help with writing or coding, solve problems, brainstorm ideas, plan projects, or just chat. What would you like to do?
+[ERROR] [2025-10-02T08:32:05.077Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db2138556d2a6a1f906ea1') }
+[DEBUG] [2025-10-02T08:32:05.077Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:32:05.082Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:32:07.736Z] Received completion response for message undefined: Hello! Nice to meet you. How can I help today? If you’re not sure, tell me a topic you’re interested in or what task you’d like help with (writing, coding, math, questions, planning, etc.), and I’ll jump in.
+[ERROR] [2025-10-02T08:32:07.739Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db413796fabcc1c2a43200') }
+[DEBUG] [2025-10-02T08:32:07.739Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:32:07.744Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:32:10.091Z] Received completion response for message undefined: Hello! How can I help you today? I can answer questions, explain topics, help with writing or coding, brainstorm ideas, or chat about anything you’d like. What would you like to do?
+[ERROR] [2025-10-02T08:32:10.095Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db443b66b9009ce810e836') }
+[INFO] [2025-10-02T08:32:10.096Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:33:00.014Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:33:00.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:33:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:33:00.018Z] 4 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:33:00.019Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:33:00.023Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:33:03.549Z] Received completion response for message undefined: Hello! Nice to meet you. How can I help today? 
+
+A few things I can do:
+- Answer questions or explain concepts
+- Help with writing, editing, or brainstorming
+- Teach or practice a skill step by step
+- Write or debug code
+- Translate or summarize text
+- Plan projects or organize ideas
+- Solve math problems
+
+Tell me what you’re interested in or what you’d like to accomplish, and we’ll get started.
+[ERROR] [2025-10-02T08:33:03.554Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db20f42e70434286dd4172') }
+[DEBUG] [2025-10-02T08:33:03.555Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:33:03.559Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:33:06.637Z] Received completion response for message undefined: Hi there! Nice to see you again. How can I help today? I can answer questions, help with writing, math, or coding, plan something, or just chat. What would you like to do?
+[ERROR] [2025-10-02T08:33:06.640Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db2138556d2a6a1f906ea1') }
+[DEBUG] [2025-10-02T08:33:06.640Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:33:06.643Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:33:08.976Z] Received completion response for message undefined: Hello! Nice to hear from you again. How can I help today? I can:
+- answer questions and explain things
+- help with writing, coding, math, and study topics
+- brainstorm ideas or plan a project
+- have a casual chat
+
+What would you like to do?
+[ERROR] [2025-10-02T08:33:08.979Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db413796fabcc1c2a43200') }
+[DEBUG] [2025-10-02T08:33:08.979Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:33:08.983Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:33:11.124Z] Received completion response for message undefined: Hi there! Great to chat with you. How can I help today? I can answer questions, explain concepts, assist with writing or coding, brainstorm ideas, plan a project, or just chat. What would you like to do?
+[ERROR] [2025-10-02T08:33:11.127Z] Error processing message <unknown> E11000 duplicate key error collection: ergo.messages index: _id_ dup key: { _id: ObjectId('68db443b66b9009ce810e836') }
+[INFO] [2025-10-02T08:33:11.128Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:40:54.475Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T08:40:54.476Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T08:40:54.932Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:40:54.933Z] Sent test Slack message on startup
+[INFO] [2025-10-02T08:40:54.942Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T08:40:54.951Z] Starting periodic message checker
+[INFO] [2025-10-02T08:40:55.028Z] HTTP server running on port 1986
+[INFO] [2025-10-02T08:40:55.029Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T08:41:00.022Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:41:00.024Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:41:00.026Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:41:00.038Z] 4 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:41:00.038Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:41:00.050Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:41:02.818Z] Received completion response for message undefined: Hello! Nice to meet you. How can I help today? I can explain ideas, answer questions, help with writing or coding, brainstorm, or just chat. What would you like to do?
+[DEBUG] [2025-10-02T08:41:02.824Z] Saved processed state for message undefined
+[INFO] [2025-10-02T08:41:02.830Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T08:41:03.137Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:41:03.138Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T08:41:04.140Z] Waiting for 1000ms before processing the next message
+[DEBUG] [2025-10-02T08:41:04.140Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:41:04.148Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:41:07.205Z] Received completion response for message undefined: Hi there! Nice to meet you. How can I help today? We can answer questions, brainstorm ideas, write or edit text, explain concepts, learn something new, or just chat. What would you like to do?
+[DEBUG] [2025-10-02T08:41:07.214Z] Saved processed state for message undefined
+[INFO] [2025-10-02T08:41:07.219Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T08:41:07.519Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:41:07.519Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T08:41:08.521Z] Waiting for 1000ms before processing the next message
+[DEBUG] [2025-10-02T08:41:08.521Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:41:08.526Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:41:10.994Z] Received completion response for message undefined: Hello! Great to chat with you. How can I help today? I can answer questions, explain topics, help with planning or writing, code, practice a language, or just chat. What would you like to do?
+[DEBUG] [2025-10-02T08:41:10.997Z] Saved processed state for message undefined
+[INFO] [2025-10-02T08:41:11.000Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T08:41:11.304Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:41:11.305Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T08:41:12.306Z] Waiting for 1000ms before processing the next message
+[DEBUG] [2025-10-02T08:41:12.306Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:41:12.311Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:41:14.258Z] Received completion response for message undefined: Hello! Great to chat with you. What would you like to do today? I can answer questions, help with writing or coding, brainstorm ideas, explain concepts, plan something, or just chat. What should we start with?
+[DEBUG] [2025-10-02T08:41:14.262Z] Saved processed state for message undefined
+[INFO] [2025-10-02T08:41:14.265Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T08:41:14.482Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:41:14.483Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T08:41:15.484Z] Waiting for 1000ms before processing the next message
+[INFO] [2025-10-02T08:41:15.484Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:41:32.611Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T08:41:32.615Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1759394492.131199'
+    },
+    event_ts: '1759394492.144891'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09J85VC38V',
+  event_time: 1759394492,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-10-02T08:42:00.027Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:42:00.032Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:42:00.033Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:42:00.041Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:42:00.041Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:43:00.016Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:43:00.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:43:00.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:43:00.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:43:00.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:43:50.631Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T08:43:50.631Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T08:43:51.168Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:43:51.168Z] Sent test Slack message on startup
+[INFO] [2025-10-02T08:43:51.177Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T08:43:51.187Z] Starting periodic message checker
+[INFO] [2025-10-02T08:43:51.255Z] HTTP server running on port 1986
+[INFO] [2025-10-02T08:43:51.256Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T08:44:00.015Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:44:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:44:00.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:44:00.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:44:00.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:44:55.949Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T08:44:55.950Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T08:44:56.437Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:44:56.438Z] Sent test Slack message on startup
+[INFO] [2025-10-02T08:44:56.448Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T08:44:56.458Z] Starting periodic message checker
+[INFO] [2025-10-02T08:44:56.532Z] HTTP server running on port 1986
+[INFO] [2025-10-02T08:44:56.533Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T08:45:00.016Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:45:00.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:45:00.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:45:00.025Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:45:00.025Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:45:12.982Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T08:45:12.985Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1759394349.122209'
+    },
+    event_ts: '1759394349.135473'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09JBKRP5FU',
+  event_time: 1759394349,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-10-02T08:45:14.305Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T08:45:14.307Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1759394353.050869'
+    },
+    event_ts: '1759394353.063829'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09JBKNG9K4',
+  event_time: 1759394353,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-10-02T08:46:00.018Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:46:00.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:46:00.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:46:00.024Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:46:00.024Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:47:00.009Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:47:00.010Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:47:00.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:47:00.014Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:47:00.014Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:48:00.011Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:48:00.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:48:00.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:48:00.015Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:48:00.015Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:48:20.765Z] Incoming request: GET /
+[INFO] [2025-10-02T08:48:20.912Z] Incoming request: GET /favicon.ico
+[INFO] [2025-10-02T08:49:00.015Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:49:00.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:49:00.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:49:00.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:49:00.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:49:14.465Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T08:49:14.466Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1759394954.118779'
+    },
+    event_ts: '1759394954.141844'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09HW7DF33R',
+  event_time: 1759394954,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-10-02T08:49:21.113Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T08:49:21.114Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759394959.911789',
+  client_msg_id: '325E6248-D960-493B-B8AD-C3C92360289F',
+  text: 'Hi there ',
+  team: 'T08999XM3LY',
+  thread_ts: '1759394954.118779',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'Bu9UQ',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [ { type: 'text', text: 'Hi there ' } ]
+        }
+      ]
+    }
+  ],
+  channel: 'D09HC5Z01TP',
+  event_ts: '1759394959.911789',
+  channel_type: 'im'
+}
+[INFO] [2025-10-02T08:49:21.120Z] Message saved to DB
+[INFO] [2025-10-02T08:49:21.172Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T08:49:21.172Z] Received Slack message event: {
+  type: 'message',
+  subtype: 'message_changed',
+  message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    edited: { user: 'U09HC5YSMK7', ts: '1759394960.000000' },
+    team: 'T08999XM3LY',
+    thread_ts: '1759394954.118779',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1759394959.911789',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [
+      {
+        type: 'rich_text',
+        block_id: '4izIZ',
+        elements: [
+          {
+            type: 'rich_text_section',
+            elements: [ { type: 'text', text: 'New Assistant Thread' } ]
+          }
+        ]
+      }
+    ],
+    assistant_app_thread: {
+      title: 'Hi there ',
+      title_blocks: [
+        {
+          type: 'rich_text',
+          block_id: 'LIZK',
+          elements: [
+            {
+              type: 'rich_text_section',
+              elements: [ { type: 'text', text: 'Hi there' } ]
+            }
+          ]
+        }
+      ],
+      artifacts: [],
+      context: {}
+    },
+    ts: '1759394954.118779'
+  },
+  previous_message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    ts: '1759394954.118779',
+    team: 'T08999XM3LY',
+    thread_ts: '1759394954.118779',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1759394959.911789',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [
+      {
+        type: 'rich_text',
+        block_id: 'baB',
+        elements: [
+          {
+            type: 'rich_text_section',
+            elements: [ { type: 'text', text: 'New Assistant Thread' } ]
+          }
+        ]
+      }
+    ]
+  },
+  channel: 'D09HC5Z01TP',
+  hidden: true,
+  ts: '1759394960.000500',
+  event_ts: '1759394960.000500',
+  channel_type: 'im'
+}
+[INFO] [2025-10-02T08:49:21.174Z] Message saved to DB
+[INFO] [2025-10-02T08:50:00.011Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:50:00.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:50:00.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:50:00.015Z] 1 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:50:00.016Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:50:00.020Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T08:50:03.767Z] Received completion response for message undefined: Hello! How can I help you today?
+[DEBUG] [2025-10-02T08:50:03.769Z] Saved processed state for message undefined
+[INFO] [2025-10-02T08:50:03.771Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T08:50:04.176Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:50:04.176Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T08:50:05.178Z] Waiting for 1000ms before processing the next message
+[INFO] [2025-10-02T08:50:05.178Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:51:00.009Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:51:00.009Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:51:00.009Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:51:00.012Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:51:00.013Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:52:00.010Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:52:00.010Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:52:00.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:52:00.014Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:52:00.014Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:52:13.190Z] Incoming request: PROPFIND /
+[INFO] [2025-10-02T08:53:00.013Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:53:00.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:53:00.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:53:00.015Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:53:00.015Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:54:00.010Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:54:00.010Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:54:00.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:54:00.012Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:54:00.012Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:55:00.011Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:55:00.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:55:00.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:55:00.014Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:55:00.014Z] Finished periodic message processing check

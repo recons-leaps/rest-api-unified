@@ -1,10 +1,15 @@
 // User type capturing identity and role
 export type UserType = 'assistant' | 'user'
 
+export interface SlackUser {
+   userId: string
+   teams: string[]
+}
+
 export interface User {
    id?: string // Optional DB id
    email?: string
-   slackUserId?: string
+   slack?: SlackUser
    discordUserId?: string // for future platform support
    type: UserType
    name?: string
@@ -28,6 +33,7 @@ export interface Message {
    rawEvent?: any // Original platform event JSON for audit
    platformData?: Record<string, any> // Parsed platform-specific details
    metadata?: Record<string, any> // Additional flags or properties
+   processedBy?: string[] // List of model/agent names that have processed this message
 }
 
 // Memory type for persistent agent context data managed independently

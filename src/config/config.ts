@@ -1,5 +1,5 @@
 export const config = {
-   mongoUri: 'your_mongo_connection_string_here',
+   mongoUri: 'mongodb://localhost:27017/ergo',
    sslKeyPath: './certificates/api.tjcoder.com.privkey.pem',
    sslCertPath: './certificates/api.tjcoder.com.fullchain.pem',
    httpPort: 1986,
@@ -23,4 +23,6 @@ export const config = {
       tj_user_id: 'U088DSKB9NJ',
    },
    logPath: './logs/',
+
+   processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
 }

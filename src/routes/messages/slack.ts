@@ -28,7 +28,7 @@ router.post('/', async (req: Request, res: Response) => {
          threadId: event.thread_ts,
          channelId: event.channel,
          sender: {
-            slackUserId: event.user,
+            slack: event.user,
             type: 'user',
          },
          recipients: [],

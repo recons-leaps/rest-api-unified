@@ -171,3 +171,373 @@
 [INFO] [2025-09-27T06:08:45.773Z] HTTP server running on port 1986
 [INFO] [2025-09-27T06:08:45.773Z] HTTPS server running on port 1987
 [INFO] [2025-09-27T06:12:49.796Z] Incoming request: GET /
+[INFO] [2025-09-27T06:21:03.661Z] Incoming request: GET /
+[ERROR] [2025-09-27T06:22:37.035Z] Failed to start servers: MongoParseError: Invalid scheme, expected connection string to start with "mongodb://" or "mongodb+srv://"
+[INFO] [2025-09-27T06:24:52.418Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T06:24:52.425Z] HTTP server running on port 1986
+[INFO] [2025-09-27T06:24:52.425Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T06:26:08.695Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T06:26:08.695Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T06:26:08.751Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T06:26:08.756Z] HTTP server running on port 1986
+[INFO] [2025-09-27T06:26:08.756Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T06:27:03.535Z] Incoming request: PROPFIND /
+[INFO] [2025-09-27T07:11:27.045Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:11:27.045Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:11:27.090Z] Executing startup script: terminate_ssh_tunnel
+[INFO] [2025-09-27T07:11:27.095Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:11:27.100Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:11:27.100Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:11:27.124Z] Script terminate_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:11:27.125Z] Error in script terminate_ssh_tunnel: Command failed: pkill -f 'ssh -N -R 443:localhost:1987'
+
+[INFO] [2025-09-27T07:11:27.125Z] Script reverse_ssh_tunnel exited with code null
+[INFO] [2025-09-27T07:12:56.971Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T07:12:56.972Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1758956814.298749'
+    },
+    event_ts: '1758956814.311581'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09HAPYU7DH',
+  event_time: 1758956814,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-09-27T07:13:09.680Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:13:09.680Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:13:09.722Z] Executing startup script: terminate_ssh_tunnel
+[INFO] [2025-09-27T07:13:09.727Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:13:09.731Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:13:09.732Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:13:09.754Z] Script terminate_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:13:09.754Z] Error in script terminate_ssh_tunnel: Command failed: pkill -f 'ssh -N -R 443:localhost:1987'
+
+[INFO] [2025-09-27T07:13:09.755Z] Script reverse_ssh_tunnel exited with code null
+[INFO] [2025-09-27T07:13:59.070Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T07:13:59.071Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1758956876.746069'
+    },
+    event_ts: '1758956876.758903'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09HFVA3XNE',
+  event_time: 1758956876,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-09-27T07:14:07.181Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T07:14:07.182Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1758956884.006979',
+  client_msg_id: '275894B2-8FB1-4BDB-B1BC-BF35CCA58139',
+  text: 'Hello ',
+  team: 'T08999XM3LY',
+  thread_ts: '1758956876.746069',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'XI7+f',
+      elements: [ { type: 'rich_text_section', elements: [Array] } ]
+    }
+  ],
+  channel: 'D09HC5Z01TP',
+  event_ts: '1758956884.006979',
+  channel_type: 'im'
+}
+[INFO] [2025-09-27T07:14:07.223Z] Message saved to DB
+[INFO] [2025-09-27T07:14:07.474Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T07:14:07.475Z] Received Slack message event: {
+  type: 'message',
+  subtype: 'message_changed',
+  message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    edited: { user: 'U09HC5YSMK7', ts: '1758956884.000000' },
+    team: 'T08999XM3LY',
+    thread_ts: '1758956876.746069',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1758956884.006979',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [
+      { type: 'rich_text', block_id: 'H9JOp', elements: [ [Object] ] }
+    ],
+    assistant_app_thread: {
+      title: 'Hello ',
+      title_blocks: [ { type: 'rich_text', block_id: 'GWDa', elements: [Array] } ],
+      artifacts: [],
+      context: {}
+    },
+    ts: '1758956876.746069'
+  },
+  previous_message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    ts: '1758956876.746069',
+    team: 'T08999XM3LY',
+    thread_ts: '1758956876.746069',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1758956884.006979',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [ { type: 'rich_text', block_id: '/R0', elements: [ [Object] ] } ]
+  },
+  channel: 'D09HC5Z01TP',
+  hidden: true,
+  ts: '1758956884.000200',
+  event_ts: '1758956884.000200',
+  channel_type: 'im'
+}
+[INFO] [2025-09-27T07:14:07.477Z] Message saved to DB
+[INFO] [2025-09-27T07:14:22.989Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:14:22.990Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:14:23.030Z] Executing startup script: terminate_ssh_tunnel
+[INFO] [2025-09-27T07:14:23.035Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:14:23.038Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:14:23.038Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:14:23.061Z] Script reverse_ssh_tunnel exited with code null
+[INFO] [2025-09-27T07:14:23.063Z] Script terminate_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:14:23.064Z] Error in script terminate_ssh_tunnel, continuing: Command failed: pkill -f 'ssh -N -R 443:localhost:1987'
+
+[INFO] [2025-09-27T07:14:50.797Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:14:50.797Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:14:50.842Z] Executing startup script: terminate_ssh_tunnel
+[INFO] [2025-09-27T07:14:50.849Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:14:50.852Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:14:50.852Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:14:50.876Z] Script terminate_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:14:50.876Z] Error in script terminate_ssh_tunnel, continuing: Command failed: pkill -f 'ssh -N -R 443:localhost:1987'
+
+[INFO] [2025-09-27T07:14:50.877Z] Script reverse_ssh_tunnel exited with code null
+[INFO] [2025-09-27T07:17:46.915Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:17:46.916Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:17:46.965Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:17:46.971Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:17:46.971Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:17:46.999Z] Script reverse_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:17:47.000Z] Error in script reverse_ssh_tunnel, continuing: Command failed: pkill -f "ssh -N -R 443:localhost:1987" && ssh -N -R 443:localhost:1987 root@api.tjcoder.com
+
+[INFO] [2025-09-27T07:17:48.588Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:17:48.589Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:17:48.638Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:17:48.643Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:17:48.645Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:17:48.674Z] Script reverse_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:17:48.674Z] Error in script reverse_ssh_tunnel, continuing: Command failed: pkill -f "ssh -N -R 443:localhost:1987" && ssh -N -R 443:localhost:1987 root@api.tjcoder.com
+
+[INFO] [2025-09-27T07:20:23.706Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:20:23.706Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:20:23.753Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:20:23.757Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:20:23.757Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:20:23.784Z] Script reverse_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:20:23.784Z] Error in script reverse_ssh_tunnel, continuing: Command failed: pkill -f "ssh -N -R 443:localhost:1987" && ssh -N -R 443:localhost:1987 root@api.tjcoder.com
+
+[INFO] [2025-09-27T07:21:30.832Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:21:30.832Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:21:30.876Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:21:30.881Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:21:30.881Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:21:44.807Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:21:44.807Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:21:44.853Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:21:44.859Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:21:44.860Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:21:44.889Z] Script reverse_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:21:44.889Z] Error in script reverse_ssh_tunnel, continuing: Command failed: pkill -f 'ssh -N -R 443:localhost:1987' || true && ssh -N -R 443:localhost:1987 root@api.tjcoder.com
+
+[INFO] [2025-09-27T07:21:49.685Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:21:49.685Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:21:49.741Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:21:49.747Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:21:49.747Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:21:49.781Z] Script reverse_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:21:49.782Z] Error in script reverse_ssh_tunnel, continuing: Command failed: pkill -f 'ssh -N -R 443:localhost:1987' || true && ssh -N -R 443:localhost:1987 root@api.tjcoder.com
+
+[INFO] [2025-09-27T07:23:53.495Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:23:53.495Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:23:53.536Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:23:53.541Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:23:53.541Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:23:53.568Z] Script reverse_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:23:53.568Z] Error in script reverse_ssh_tunnel, continuing: Command failed: pkill -f 'ssh -N -R 443:localhost:1987' || true; ssh -N -R 443:localhost:1987 root@api.tjcoder.com
+
+[INFO] [2025-09-27T07:23:59.741Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:23:59.741Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:23:59.785Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:23:59.790Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:23:59.790Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:23:59.818Z] Script reverse_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:23:59.818Z] Error in script reverse_ssh_tunnel, continuing: Command failed: pkill -f 'ssh -N -R 443:localhost:1987' || true; ssh -N -R 443:localhost:1987 root@api.tjcoder.com
+
+[INFO] [2025-09-27T07:25:34.179Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:25:34.179Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:25:34.225Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:25:34.230Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:25:34.230Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:25:34.262Z] Script reverse_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:25:34.266Z] Error in script reverse_ssh_tunnel, continuing: Command failed: sh -c "pkill -f 'ssh -N -R 443:localhost:1987' || true; ssh -N -R 443:localhost:1987 root@api.tjcoder.com"
+
+[INFO] [2025-09-27T07:25:40.742Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:25:40.743Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:25:40.793Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:25:40.798Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:25:40.798Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:25:40.825Z] Script reverse_ssh_tunnel exited with code null
+[ERROR] [2025-09-27T07:25:40.826Z] Error in script reverse_ssh_tunnel, continuing: Command failed: sh -c "pkill -f 'ssh -N -R 443:localhost:1987' || true; ssh -N -R 443:localhost:1987 root@api.tjcoder.com"
+
+[INFO] [2025-09-27T07:26:43.804Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:26:43.804Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:26:43.849Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:26:43.855Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:26:43.855Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:26:53.202Z] Connected to MongoDB database: test
+[INFO] [2025-09-27T07:26:53.202Z] MongoDB connection string: mongodb://localhost:27017
+[INFO] [2025-09-27T07:26:53.250Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-09-27T07:26:53.257Z] HTTP server running on port 1986
+[INFO] [2025-09-27T07:26:53.257Z] HTTPS server running on port 1987
+[INFO] [2025-09-27T07:27:19.191Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T07:27:19.193Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1758958038.781749'
+    },
+    event_ts: '1758958038.802801'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09HG0WCS1G',
+  event_time: 1758958038,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-09-27T07:27:25.948Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T07:27:25.949Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1758958044.507479',
+  client_msg_id: '6EAF1557-2C82-427A-9783-BB6A2208A8C1',
+  text: 'Hey there',
+  team: 'T08999XM3LY',
+  thread_ts: '1758958038.781749',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'dGytP',
+      elements: [ { type: 'rich_text_section', elements: [Array] } ]
+    }
+  ],
+  channel: 'D09HC5Z01TP',
+  event_ts: '1758958044.507479',
+  channel_type: 'im'
+}
+[INFO] [2025-09-27T07:27:25.952Z] Message saved to DB
+[INFO] [2025-09-27T07:27:26.308Z] Incoming request: POST /messages/slack
+[INFO] [2025-09-27T07:27:26.309Z] Received Slack message event: {
+  type: 'message',
+  subtype: 'message_changed',
+  message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    edited: { user: 'U09HC5YSMK7', ts: '1758958045.000000' },
+    team: 'T08999XM3LY',
+    thread_ts: '1758958038.781749',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1758958044.507479',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [ { type: 'rich_text', block_id: 'lSIL', elements: [ [Object] ] } ],
+    assistant_app_thread: {
+      title: 'Hey there',
+      title_blocks: [ { type: 'rich_text', block_id: 'H+2', elements: [Array] } ],
+      artifacts: [],
+      context: {}
+    },
+    ts: '1758958038.781749'
+  },
+  previous_message: {
+    text: 'New Assistant Thread',
+    subtype: 'assistant_app_thread',
+    user: 'U09HC5YSMK7',
+    type: 'message',
+    ts: '1758958038.781749',
+    team: 'T08999XM3LY',
+    thread_ts: '1758958038.781749',
+    reply_count: 1,
+    reply_users_count: 1,
+    latest_reply: '1758958044.507479',
+    reply_users: [ 'U088DSKB9NJ' ],
+    is_locked: false,
+    blocks: [ { type: 'rich_text', block_id: 'WBGl', elements: [ [Object] ] } ]
+  },
+  channel: 'D09HC5Z01TP',
+  hidden: true,
+  ts: '1758958045.000400',
+  event_ts: '1758958045.000400',
+  channel_type: 'im'
+}
+[INFO] [2025-09-27T07:27:26.310Z] Message saved to DB
+[INFO] [2025-09-27T07:28:37.159Z] Incoming request: PROPFIND /
+[INFO] [2025-09-27T07:28:58.322Z] Incoming request: GET /
+[INFO] [2025-09-27T07:29:01.144Z] Incoming request: GET /favicon.ico

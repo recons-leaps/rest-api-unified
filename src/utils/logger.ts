@@ -38,7 +38,7 @@ export function writeLog(level: LogLevel, ...args: any[]) {
    const content = args
       .map((arg) => {
          if (typeof arg === 'object') {
-            return util.inspect(arg, { colors: false, depth: 4 })
+            return util.inspect(arg, { colors: false, depth: 10 })
          }
          return arg.toString()
       })
@@ -60,4 +60,15 @@ export function logMessage(level: LogLevel, ...args: any[]) {
    })
    console.log(coloredLevel, ...formattedArgs)
    writeLog(level, ...args)
+}
+
+export interface PrintOptions {
+   level: LogLevel
+   verbose?: boolean
+   args: any[]
+}
+
+export const print = ({ level, verbose, args }: PrintOptions) => {
+   // Currently ignoring verbose but can be extended
+   logMessage(level, ...args)
 }

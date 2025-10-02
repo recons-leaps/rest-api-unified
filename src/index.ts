@@ -8,6 +8,11 @@ import { exec } from 'child_process'
 import messagesRouter from './routes/messages'
 import { loggingMiddleware } from './middleware/logging'
 import { logMessage, LogLevel } from './utils/logger'
+import { prepopulateDatabase } from './data/prepopulate'
+import { connectToMongo } from './data'
+import { startPeriodicChecker } from './utils/periodicChecker'
+import { sendToSlack } from './utils/slack'
+import { Message } from './types/database'
 
 const app: Application = express()
 
@@ -41,8 +46,9 @@ const executeStartupScripts = () => {
          if (error) {
             logMessage(
                LogLevel.Error,
-               `Error in script ${script.name}: ${error.message}`
+               `Error in script ${script.name}, continuing: ${error.message}`
             )
+            // Do NOT terminate process on error
             return
          }
          if (stdout)
@@ -78,6 +84,35 @@ const startServer = async () => {
          cert: fs.readFileSync(certPath),
       }
 
+      // Connect to MongoDB and log status
+      const db = await connectToMongo()
+      logMessage(
+         LogLevel.Info,
+         'Connected to MongoDB database:',
+         db.databaseName
+      )
+      logMessage(LogLevel.Info, `MongoDB connection string: ${config.mongoUri}`)
+
+      // Prepopulate DB with users
+      await prepopulateDatabase()
+
+      // Send a test message to Slack on startup
+      const testMessage: Message = {
+         sender: { type: 'assistant' },
+         recipients: [],
+         role: 'assistant',
+         content: 'Test message: Slack sending functionality is operational',
+         timestamp: new Date(),
+         platform: 'slack',
+         processedBy: ['system'],
+         metadata: {},
+         platformData: { channelId: config.slack.channels.general },
+         rawEvent: {},
+      }
+
+      await sendToSlack(testMessage)
+      logMessage(LogLevel.Info, 'Sent test Slack message on startup')
+
       // Start HTTP server
       http.createServer(app).listen(config.httpPort, () => {
          logMessage(
@@ -95,6 +130,10 @@ const startServer = async () => {
       })
 
       executeStartupScripts()
+
+      // Start periodicChecker after startup
+      logMessage(LogLevel.Info, 'Starting periodic message checker')
+      startPeriodicChecker()
    } catch (error) {
       logMessage(LogLevel.Error, `Failed to start servers: ${error}`)
       process.exit(1)

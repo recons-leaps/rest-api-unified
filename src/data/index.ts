@@ -1,6 +1,6 @@
-import { MongoClient, Db, Collection } from 'mongodb'
+import { MongoClient, Db, Collection, ObjectId } from 'mongodb'
 import { config } from '../config/config'
-import { Message, Memory } from '../types/database'
+import { Message, Memory, User } from '../types/database'
 
 let client: MongoClient | null = null
 let db: Db | null = null
@@ -23,11 +23,27 @@ export async function getMemoryCollection(): Promise<Collection<Memory>> {
    return database.collection<Memory>('memories')
 }
 
-// Example: insert a message document
+export async function getUserCollection(): Promise<Collection<User>> {
+   const database = await connectToMongo()
+   return database.collection<User>('users')
+}
+
+// Example: insert or update a message document
 export async function saveMessage(message: Message) {
    const collection = await getMessageCollection()
-   const result = await collection.insertOne(message)
-   return result.insertedId
+   const { _id, ...messageToSave } = message as any
+
+   if (_id) {
+      await collection.updateOne(
+         { _id: new ObjectId(_id) },
+         { $set: messageToSave },
+         { upsert: true }
+      )
+      return _id
+   } else {
+      const result = await collection.insertOne(messageToSave)
+      return result.insertedId
+   }
 }
 
 // Example: fetch messages by channel
@@ -37,3 +53,85 @@ export async function getMessagesByChannel(
    const collection = await getMessageCollection()
    return collection.find({ channelId }).toArray()
 }
+
+export async function saveUser(user: User) {
+   const collection = await getUserCollection()
+   const result = await collection.updateOne(
+      { email: user.email },
+      { $set: user },
+      { upsert: true }
+   )
+   return result.upsertedId
+}
+
+export async function prepopulateDatabase() {
+   const db = await connectToMongo()
+   const usersCollection = db.collection<User>('users')
+
+   await usersCollection.updateOne(
+      { email: 'tj@tjcoder.com' },
+      {
+         $set: {
+            email: 'tj@tjcoder.com',
+            slack: {
+               userId: 'U088DSKB9NJ',
+               teams: ['T08999XM3LY'],
+            },
+            name: 'TJ Maghni',
+            type: 'user',
+         },
+      },
+      { upsert: true }
+   )
+
+   await usersCollection.updateOne(
+      { 'slack.userId': 'U09HC5YSMK7' },
+      {
+         $set: {
+            slack: {
+               userId: 'U09HC5YSMK7',
+               teams: ['T08999XM3LY'],
+            },
+            name: 'Ergo',
+            type: 'assistant',
+         },
+      },
+      { upsert: true }
+   )
+
+   console.log('Prepopulated users TJ and Ergo into database')
+}
+
+export async function getUnprocessedMessagesBySender(
+   senderSlackId: string,
+   processorName: string
+): Promise<Message[]> {
+   const database = await connectToMongo()
+   const collection = database.collection<Message>('messages')
+   return collection
+      .find({
+         'sender.slack': senderSlackId,
+         '$or': [
+            { processedBy: { $exists: false } },
+            { processedBy: { $not: { $elemMatch: { $eq: processorName } } } },
+         ],
+      })
+      .toArray()
+}
+
+export async function getLastMessagesBySender(
+   senderSlackId: string,
+   limit = 100
+): Promise<Message[]> {
+   const database = await connectToMongo()
+   const collection = database.collection<Message>('messages')
+   return collection
+      .find({ 'sender.slack': senderSlackId })
+      .sort({ timestamp: -1 })
+      .limit(limit)
+      .toArray()
+}
+
+export { config }
+export * from '../types/database'
+export * from './index'
