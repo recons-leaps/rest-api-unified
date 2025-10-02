@@ -58,7 +58,8 @@ async function processMessagesForSender(senderUserId: string) {
          // Fetch last 100 messages including processed for context
          const last100Messages = await getLastMessagesBySender(
             senderUserId,
-            100
+            100,
+            msg.threadId
          )
 
          // Create a payload for the model: context plus oldest unprocessed message

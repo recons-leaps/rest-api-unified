@@ -121,12 +121,17 @@ export async function getUnprocessedMessagesBySender(
 
 export async function getLastMessagesBySender(
    senderSlackId: string,
-   limit = 100
+   limit = 100,
+   threadId?: string
 ): Promise<Message[]> {
    const database = await connectToMongo()
    const collection = database.collection<Message>('messages')
+   const query: any = { 'sender.slack': senderSlackId }
+   if (threadId) {
+      query.threadId = threadId
+   }
    return collection
-      .find({ 'sender.slack': senderSlackId })
+      .find(query)
       .sort({ timestamp: -1 })
       .limit(limit)
       .toArray()

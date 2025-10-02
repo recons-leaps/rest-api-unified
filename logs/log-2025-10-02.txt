@@ -452,3 +452,676 @@ What would you like to do?
 [INFO] [2025-10-02T08:55:00.012Z] Starting processing messages for sender U088DSKB9NJ
 [INFO] [2025-10-02T08:55:00.014Z] No new messages to process for sender U088DSKB9NJ
 [INFO] [2025-10-02T08:55:00.014Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:56:00.014Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:56:00.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:56:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:56:00.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:56:00.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:57:00.011Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:57:00.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:57:00.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:57:00.015Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:57:00.015Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:57:27.788Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T08:57:27.788Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T08:57:40.776Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T08:57:40.776Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T08:57:41.179Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T08:57:41.180Z] Sent test Slack message on startup
+[INFO] [2025-10-02T08:57:41.186Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T08:57:41.190Z] Starting periodic message checker
+[INFO] [2025-10-02T08:57:41.215Z] HTTP server running on port 1986
+[INFO] [2025-10-02T08:57:41.216Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T08:58:00.026Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:58:00.027Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:58:00.028Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:58:00.034Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:58:00.034Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:58:25.193Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T08:58:34.655Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1759395504.820839'
+    },
+    event_ts: '1759395504.840113'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09JF8VSY04',
+  event_time: 1759395504,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-10-02T08:59:00.019Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T08:59:00.019Z] Starting periodic message processing check
+[INFO] [2025-10-02T08:59:00.020Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:59:00.025Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T08:59:00.025Z] Finished periodic message processing check
+[INFO] [2025-10-02T08:59:31.580Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T08:59:44.442Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1759395504.820839'
+    },
+    event_ts: '1759395504.840113'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09JF8VSY04',
+  event_time: 1759395504,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-10-02T09:00:00.018Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:00:00.019Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:00:00.020Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:00:00.024Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:00:00.025Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:01:00.008Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:01:00.009Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:01:00.009Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:01:00.012Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:01:00.012Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:01:00.322Z] Incoming request: GET /
+[INFO] [2025-10-02T09:02:00.014Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:02:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:02:00.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:02:00.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:02:00.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:03:00.009Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:03:00.009Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:03:00.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:03:00.015Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:03:00.015Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:04:00.009Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:04:00.009Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:04:00.009Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:04:00.014Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:04:00.015Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:04:35.653Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:04:35.654Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    type: 'assistant_thread_started',
+    assistant_thread: {
+      user_id: 'U088DSKB9NJ',
+      context: { force_search: false },
+      channel_id: 'D09HC5Z01TP',
+      thread_ts: '1759395504.820839'
+    },
+    event_ts: '1759395504.840113'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09JF8VSY04',
+  event_time: 1759395504,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false
+}
+[INFO] [2025-10-02T09:05:00.010Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:05:00.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:05:00.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:05:00.015Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:05:00.015Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:06:00.015Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:06:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:06:00.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:06:00.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:06:00.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:07:00.015Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:07:00.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:07:00.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:07:00.023Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:07:00.024Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:07:47.347Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:07:47.349Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    user: 'U088DSKB9NJ',
+    type: 'app_mention',
+    ts: '1759396065.437679',
+    client_msg_id: '30A64AB5-F578-4F5C-B319-9CE66AD7EEDC',
+    text: '<@U09HC5YSMK7> Could we talk about the moon?',
+    team: 'T08999XM3LY',
+    thread_ts: '1759395486.366719',
+    parent_user_id: 'U088DSKB9NJ',
+    blocks: [
+      {
+        type: 'rich_text',
+        block_id: 'jJTWs',
+        elements: [
+          {
+            type: 'rich_text_section',
+            elements: [
+              { type: 'user', user_id: 'U09HC5YSMK7' },
+              { type: 'text', text: ' Could we talk about the moon?' }
+            ]
+          }
+        ]
+      }
+    ],
+    channel: 'C088LCR3AP5',
+    event_ts: '1759396065.437679'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09HWANCFCP',
+  event_time: 1759396065,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false,
+  event_context: '4-eyJldCI6ImFwcF9tZW50aW9uIiwidGlkIjoiVDA4OTk5WE0zTFkiLCJhaWQiOiJBMDlKOEVKMTY0OCIsImNpZCI6IkMwODhMQ1IzQVA1In0'
+}
+[INFO] [2025-10-02T09:07:47.409Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:07:47.411Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759396065.437679',
+  client_msg_id: '30A64AB5-F578-4F5C-B319-9CE66AD7EEDC',
+  text: '<@U09HC5YSMK7> Could we talk about the moon?',
+  team: 'T08999XM3LY',
+  thread_ts: '1759395486.366719',
+  parent_user_id: 'U088DSKB9NJ',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'jJTWs',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            { type: 'user', user_id: 'U09HC5YSMK7' },
+            { type: 'text', text: ' Could we talk about the moon?' }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759396065.437679',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:07:47.419Z] Message saved to DB
+[INFO] [2025-10-02T09:08:00.013Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:08:00.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:08:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:08:00.022Z] 1 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:08:00.022Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:08:00.028Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:08:07.791Z] Received completion response for message undefined: Absolutely—moon talk sounds great. Do you want a quick overview or a deep dive into something specific? Here are a few angles to choose from:
+
+- Phases and observing: why the Moon changes shape and the best times to see surface features.
+- Moon geology: maria vs. highlands, craters, and how the Moon formed (giant impact theory).
+- Missions: highlights from Apollo, and what Artemis aims to do next.
+- Orbits and tides: why the Moon always shows the same face, sidereal vs. synodic months.
+- Eclipses: how solar and lunar eclipses occur and safe viewing tips.
+- The far side and resources: what we know about the far side and water ice at the poles.
+- Fun facts and FAQs: anything you’re curious about.
+
+Tell me which topic interests you, or ask a specific question and I’ll dive in.
+[DEBUG] [2025-10-02T09:08:07.795Z] Saved processed state for message undefined
+[INFO] [2025-10-02T09:08:16.327Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T09:08:16.693Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:08:16.693Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T09:08:17.695Z] Waiting for 1000ms before processing the next message
+[INFO] [2025-10-02T09:08:17.696Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:08:18.557Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:08:18.560Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759396096.568239',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Absolutely—moon talk sounds great. Do you want a quick overview or a deep dive into something specific? Here are a few angles to choose from:\n' +
+    '\n' +
+    '- Phases and observing: why the Moon changes shape and the best times to see surface features.\n' +
+    '- Moon geology: maria vs. highlands, craters, and how the Moon formed (giant impact theory).\n' +
+    '- Missions: highlights from Apollo, and what Artemis aims to do next.\n' +
+    '- Orbits and tides: why the Moon always shows the same face, sidereal vs. synodic months.\n' +
+    '- Eclipses: how solar and lunar eclipses occur and safe viewing tips.\n' +
+    '- The far side and resources: what we know about the far side and water ice at the poles.\n' +
+    '- Fun facts and FAQs: anything you’re curious about.\n' +
+    '\n' +
+    'Tell me which topic interests you, or ask a specific question and I’ll dive in.',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '1Cou',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Absolutely—moon talk sounds great. Do you want a quick overview or a deep dive into something specific? Here are a few angles to choose from:\n' +
+                '\n' +
+                '- Phases and observing: why the Moon changes shape and the best times to see surface features.\n' +
+                '- Moon geology: maria vs. highlands, craters, and how the Moon formed (giant impact theory).\n' +
+                '- Missions: highlights from Apollo, and what Artemis aims to do next.\n' +
+                '- Orbits and tides: why the Moon always shows the same face, sidereal vs. synodic months.\n' +
+                '- Eclipses: how solar and lunar eclipses occur and safe viewing tips.\n' +
+                '- The far side and resources: what we know about the far side and water ice at the poles.\n' +
+                '- Fun facts and FAQs: anything you’re curious about.\n' +
+                '\n' +
+                'Tell me which topic interests you, or ask a specific question and I’ll dive in.'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759396096.568239',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:08:18.565Z] Message saved to DB
+[INFO] [2025-10-02T09:09:00.010Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:09:00.010Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:09:00.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:09:00.013Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:09:00.013Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:10:00.012Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:10:00.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:10:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:10:00.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:10:00.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:11:00.012Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:11:00.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:11:00.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:11:00.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:11:00.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:12:00.011Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:12:00.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:12:00.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:12:00.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:12:00.016Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:13:00.010Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:13:00.010Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:13:00.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:13:00.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:13:00.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:14:00.011Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:14:00.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:14:00.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:14:00.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:14:00.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:15:00.012Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:15:00.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:15:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:15:00.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:15:00.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:15:53.108Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:15:53.109Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:15:53.511Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:15:53.512Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:15:53.518Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:15:53.522Z] Starting periodic message checker
+[INFO] [2025-10-02T09:15:53.543Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:15:53.543Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:15:54.679Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:15:54.681Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759396553.421889',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'teB',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759396553.421889',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:15:54.684Z] Message saved to DB
+[INFO] [2025-10-02T09:16:00.012Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:16:00.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:16:00.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:16:00.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:16:00.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:17:00.019Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:17:00.019Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:17:00.020Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:17:00.024Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:17:00.025Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:18:00.012Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:18:00.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:18:00.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:18:00.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:18:00.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:18:30.211Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:18:30.212Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:18:30.651Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:18:30.652Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:18:30.657Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:18:30.661Z] Starting periodic message checker
+[INFO] [2025-10-02T09:18:30.681Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:18:30.681Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:18:31.968Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:18:31.970Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759396710.545079',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'i7xai',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759396710.545079',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:18:31.973Z] Message saved to DB
+[INFO] [2025-10-02T09:18:44.379Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:18:44.379Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:18:44.840Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:18:44.840Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:18:44.845Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:18:44.848Z] Starting periodic message checker
+[INFO] [2025-10-02T09:18:44.868Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:18:44.868Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:18:46.306Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:18:46.308Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759396724.668909',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'Fqzv',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759396724.668909',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:18:46.311Z] Message saved to DB
+[INFO] [2025-10-02T09:19:00.022Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:19:00.023Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:19:00.025Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:19:00.037Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:19:00.038Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:19:42.549Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:19:42.550Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:19:43.000Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:19:43.001Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:19:43.006Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:19:43.012Z] Starting periodic message checker
+[INFO] [2025-10-02T09:19:43.041Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:19:43.042Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:19:44.999Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:19:45.001Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759396782.856979',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'TK3o',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759396782.856979',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:19:45.004Z] Message saved to DB
+[INFO] [2025-10-02T09:20:00.017Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:20:00.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:20:00.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:20:00.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:20:00.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:21:00.015Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:21:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:21:00.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:21:00.021Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:21:00.021Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:22:00.014Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:22:00.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:22:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:22:00.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:22:00.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:23:00.016Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:23:00.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:23:00.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:23:00.021Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:23:00.021Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:24:00.015Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:24:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:24:00.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:24:00.028Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:24:00.028Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:25:00.019Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:25:00.019Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:25:00.019Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:25:00.025Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:25:00.025Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:25:39.130Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:25:39.131Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:25:39.590Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:25:39.591Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:25:39.598Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:25:39.604Z] Starting periodic message checker
+[INFO] [2025-10-02T09:25:39.639Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:25:39.639Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:25:40.689Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:25:40.694Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397139.489909',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'wq+35',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397139.489909',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:25:40.701Z] Message saved to DB
