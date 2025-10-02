@@ -25,4 +25,5 @@ export const config = {
    logPath: './logs/',
 
    processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
+   cronSchedule: '*/10 * * * * *', // Cron schedule for periodic message checker
 }

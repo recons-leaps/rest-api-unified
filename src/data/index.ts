@@ -130,11 +130,7 @@ export async function getLastMessagesBySender(
    if (threadId) {
       query.threadId = threadId
    }
-   return collection
-      .find(query)
-      .sort({ timestamp: -1 })
-      .limit(limit)
-      .toArray()
+   return collection.find(query).sort({ timestamp: -1 }).limit(limit).toArray()
 }
 
 export { config }

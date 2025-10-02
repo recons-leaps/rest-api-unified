@@ -1125,3 +1125,2120 @@ Tell me which topic interests you, or ask a specific question and I’ll dive in
   channel_type: 'channel'
 }
 [INFO] [2025-10-02T09:25:40.701Z] Message saved to DB
+[INFO] [2025-10-02T09:26:00.017Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:26:00.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:26:00.019Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:26:00.025Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:26:00.025Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:26:36.371Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:26:36.372Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:26:36.788Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:26:36.789Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:26:36.798Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:26:36.812Z] Starting periodic message checker
+[INFO] [2025-10-02T09:26:36.882Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:26:36.883Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:26:38.021Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:26:38.026Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397196.674519',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'pYj',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397196.674519',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:26:38.033Z] Message saved to DB
+[INFO] [2025-10-02T09:27:00.019Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:27:00.019Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:27:00.020Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:27:00.027Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:27:00.027Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:27:41.421Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:27:41.422Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759397259.945459',
+  client_msg_id: '0F8C2DA3-506F-45FA-89D0-AE70D661841A',
+  text: 'What about the sun?',
+  team: 'T08999XM3LY',
+  thread_ts: '1759396096.568239',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '1CUCV',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [ { type: 'text', text: 'What about the sun?' } ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397259.945459',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:27:41.426Z] Message saved to DB
+[INFO] [2025-10-02T09:28:00.013Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:28:00.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:28:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:28:00.020Z] 1 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:28:00.021Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:28:00.026Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:28:08.461Z] Received completion response for message undefined: Here’s a quick primer on the Sun. If you want details on a specific part, tell me and I’ll go deeper.
+
+- What it is: The Sun is a G-type main-sequence star at the center of our solar system. It’s a giant ball of hot plasma that provides light and heat essential for life on Earth.
+- Basic facts:
+  - Age: about 4.6 billion years old
+  - Distance from Earth: about 93 million miles (1 astronomical unit, or AU)
+  - Size: radius about 696,000 km; mass about 330,000 times that of Earth
+- Composition: roughly 74% hydrogen, 24% helium, and about 2% heavier elements
+- Energy source: Nuclear fusion in the core converts hydrogen into helium via the proton–proton chain. The energy released travels outward and ultimately radiates into space as light and heat. The Sun’s total power output (luminosity) is about 3.8 x 10^26 watts.
+- Internal structure (from inside out):
+  - Core: where fusion happens; temperatures around 15 million °C
+  - Radiative zone: energy moves outward by photons
+  - Convective zone: energy transported by convection currents
+  - Photosphere: the visible “surface” with a temperature around 5,500 °C
+  - Chromosphere and corona: outer layers visible during eclipses; much hotter than the surface in the corona
+- Surface features and activity:
+  - Sunspots: cooler, darker areas caused by magnetic activity
+  - Solar cycle: roughly 11-year cycle of magnetic activity
+  - Solar flares and coronal mass ejections: eruptions that release energy and charged particles into space
+- Life cycle: the Sun is in the middle of its main-sequence phase. In about 5 billion years it will exhaust core hydrogen, expand into a red giant, shed outer layers, and end as a white-dwarf remnant.
+- Why it matters to Earth:
+  - Provides nearly all our planet’s heat and light
+  - Powers climate and weather
+  - Its magnetic activity drives space weather, affecting satellites, astronauts, and even power grids
+- How we study it: ground-based telescopes and space missions (e.g., SOHO, SDO, Parker Solar Probe, Solar Orbiter) observe its light across the spectrum and its magnetic field to understand its behavior and impact.
+
+If you’re curious about something specific—like solar energy production, the solar wind, how solar eclipses work, or how scientists forecast space weather—say the word and I’ll expand.
+[DEBUG] [2025-10-02T09:28:08.469Z] Saved processed state for message undefined
+[INFO] [2025-10-02T09:28:08.472Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T09:28:08.860Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:28:08.861Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T09:28:09.862Z] Waiting for 1000ms before processing the next message
+[INFO] [2025-10-02T09:28:09.862Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:28:10.679Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:28:10.681Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397288.726479',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Here’s a quick primer on the Sun. If you want details on a specific part, tell me and I’ll go deeper.\n' +
+    '\n' +
+    '- What it is: The Sun is a G-type main-sequence star at the center of our solar system. It’s a giant ball of hot plasma that provides light and heat essential for life on Earth.\n' +
+    '- Basic facts:\n' +
+    '  - Age: about 4.6 billion years old\n' +
+    '  - Distance from Earth: about 93 million miles (1 astronomical unit, or AU)\n' +
+    '  - Size: radius about 696,000 km; mass about 330,000 times that of Earth\n' +
+    '- Composition: roughly 74% hydrogen, 24% helium, and about 2% heavier elements\n' +
+    '- Energy source: Nuclear fusion in the core converts hydrogen into helium via the proton–proton chain. The energy released travels outward and ultimately radiates into space as light and heat. The Sun’s total power output (luminosity) is about 3.8 x 10^26 watts.\n' +
+    '- Internal structure (from inside out):\n' +
+    '  - Core: where fusion happens; temperatures around 15 million °C\n' +
+    '  - Radiative zone: energy moves outward by photons\n' +
+    '  - Convective zone: energy transported by convection currents\n' +
+    '  - Photosphere: the visible “surface” with a temperature around 5,500 °C\n' +
+    '  - Chromosphere and corona: outer layers visible during eclipses; much hotter than the surface in the corona\n' +
+    '- Surface features and activity:\n' +
+    '  - Sunspots: cooler, darker areas caused by magnetic activity\n' +
+    '  - Solar cycle: roughly 11-year cycle of magnetic activity\n' +
+    '  - Solar flares and coronal mass ejections: eruptions that release energy and charged particles into space\n' +
+    '- Life cycle: the Sun is in the middle of its main-sequence phase. In about 5 billion years it will exhaust core hydrogen, expand into a red giant, shed outer layers, and end as a white-dwarf remnant.\n' +
+    '- Why it matters to Earth:\n' +
+    '  - Provides nearly all our planet’s heat and light\n' +
+    '  - Powers climate and weather\n' +
+    '  - Its magnetic activity drives space weather, affecting satellites, astronauts, and even power grids\n' +
+    '- How we study it: ground-based telescopes and space missions (e.g., SOHO, SDO, Parker Solar Probe, Solar Orbiter) observe its light across the spectrum and its magnetic field to understand its behavior and impact.\n' +
+    '\n' +
+    'If you’re curious about something specific—like solar energy production, the solar wind, how solar eclipses work, or how scientists forecast space weather—say the word and I’ll expand.',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '4v3b',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Here’s a quick primer on the Sun. If you want details on a specific part, tell me and I’ll go deeper.\n' +
+                '\n' +
+                '- What it is: The Sun is a G-type main-sequence star at the center of our solar system. It’s a giant ball of hot plasma that provides light and heat essential for life on Earth.\n' +
+                '- Basic facts:\n' +
+                '  - Age: about 4.6 billion years old\n' +
+                '  - Distance from Earth: about 93 million miles (1 astronomical unit, or AU)\n' +
+                '  - Size: radius about 696,000 km; mass about 330,000 times that of Earth\n' +
+                '- Composition: roughly 74% hydrogen, 24% helium, and about 2% heavier elements\n' +
+                '- Energy source: Nuclear fusion in the core converts hydrogen into helium via the proton–proton chain. The energy released travels outward and ultimately radiates into space as light and heat. The Sun’s total power output (luminosity) is about 3.8 x 10^26 watts.\n' +
+                '- Internal structure (from inside out):\n' +
+                '  - Core: where fusion happens; temperatures around 15 million °C\n' +
+                '  - Radiative zone: energy moves outward by photons\n' +
+                '  - Convective zone: energy transported by convection currents\n' +
+                '  - Photosphere: the visible “surface” with a temperature around 5,500 °C\n' +
+                '  - Chromosphere and corona: outer layers visible during eclipses; much hotter than the surface in the corona\n' +
+                '- Surface features and activity:\n' +
+                '  - Sunspots: cooler, darker areas caused by magnetic activity\n' +
+                '  - Solar cycle: roughly 11-year cycle of magnetic activity\n' +
+                '  - Solar flares and coronal mass ejections: eruptions that release energy and charged particles into space\n' +
+                '- Life cycle: the Sun is in the middle of its main-sequence phase. In about 5 billion years it will exhaust core hydrogen, expand into a red giant, shed outer layers, and end as a white-dwarf remnant.\n' +
+                '- Why it matters to Earth:\n' +
+                '  - Provides nearly all our planet’s heat and light\n' +
+                '  - Powers climate and weather\n' +
+                '  - Its magnetic activity drives space weather, affecting satellites, astronauts, and even power grids\n' +
+                '- How we study it: ground-based telescopes and space missions (e.g., SOHO, SDO, Parker Solar Probe, Solar Orbiter) observe its light across the spectrum and its magnetic field to understand its behavior and impact.\n' +
+                '\n' +
+                'If you’re curious about something specific—like solar energy production, the solar wind, how solar eclipses work, or how scientists forecast space weather—say the word and I’ll expand.'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397288.726479',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:28:10.686Z] Message saved to DB
+[INFO] [2025-10-02T09:29:00.017Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:29:00.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:29:00.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:29:00.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:29:00.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:29:17.497Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:29:17.498Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:29:17.877Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:29:17.877Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:29:17.888Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:29:17.901Z] Starting periodic message checker
+[INFO] [2025-10-02T09:29:17.976Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:29:17.977Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:29:19.257Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:29:19.262Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397357.776549',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '0vy/=',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397357.776549',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:29:19.269Z] Message saved to DB
+[INFO] [2025-10-02T09:30:00.020Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:30:00.021Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:30:00.022Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:30:00.027Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:30:00.028Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:30:01.465Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:30:01.466Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759397399.402789',
+  client_msg_id: '6C9916DF-9B6A-4012-A662-65BF93641087',
+  text: 'What were we just talking about? ',
+  team: 'T08999XM3LY',
+  thread_ts: '1759396096.568239',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '19BUq',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            { type: 'text', text: 'What were we just talking about? ' }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397399.402789',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:30:01.471Z] Message saved to DB
+[INFO] [2025-10-02T09:30:19.296Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:30:19.296Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:30:19.742Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:30:19.743Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:30:19.753Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:30:19.767Z] Starting periodic message checker
+[INFO] [2025-10-02T09:30:19.837Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:30:19.838Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:30:20.982Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:30:20.987Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397419.592069',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '6Zg',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397419.592069',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:30:20.993Z] Message saved to DB
+[INFO] [2025-10-02T09:31:00.020Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:31:00.021Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:31:00.022Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:31:00.030Z] 1 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:31:00.030Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:31:00.037Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:31:11.291Z] Received completion response for message undefined: We were talking about the sun.
+
+Would you like a quick overview or a deeper dive into a specific aspect? Here’s a brief snapshot:
+- The sun is a G-type main-sequence star (G2V), about 4.6 billion years old.
+- It’s mostly hydrogen (~75%) and helium (~24%), with heavier elements making up the rest.
+- Energy comes from nuclear fusion in the core (hydrogen → helium); surface temperature is about 5,500°C.
+- Size and distance: radius ≈ 696,000 km; average distance to Earth ≈ 1 AU ≈ 150 million km.
+- Solar activity includes sunspots, solar flares, and coronal mass ejections, which affect space weather.
+- Fate: in about 5 billion years it will become a red giant, then shed its outer layers and leave behind a white dwarf.
+
+If you have a specific question (e.g., solar energy, solar system influence, or future evolution), ask away.
+[DEBUG] [2025-10-02T09:31:11.294Z] Saved processed state for message undefined
+[INFO] [2025-10-02T09:31:11.296Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T09:31:11.653Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:31:11.653Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T09:31:12.655Z] Waiting for 1000ms before processing the next message
+[INFO] [2025-10-02T09:31:12.655Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:31:13.103Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:31:13.105Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397471.550429',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'We were talking about the sun.\n' +
+    '\n' +
+    'Would you like a quick overview or a deeper dive into a specific aspect? Here’s a brief snapshot:\n' +
+    '- The sun is a G-type main-sequence star (G2V), about 4.6 billion years old.\n' +
+    '- It’s mostly hydrogen (~75%) and helium (~24%), with heavier elements making up the rest.\n' +
+    '- Energy comes from nuclear fusion in the core (hydrogen → helium); surface temperature is about 5,500°C.\n' +
+    '- Size and distance: radius ≈ 696,000 km; average distance to Earth ≈ 1 AU ≈ 150 million km.\n' +
+    '- Solar activity includes sunspots, solar flares, and coronal mass ejections, which affect space weather.\n' +
+    '- Fate: in about 5 billion years it will become a red giant, then shed its outer layers and leave behind a white dwarf.\n' +
+    '\n' +
+    'If you have a specific question (e.g., solar energy, solar system influence, or future evolution), ask away.',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '=UK',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'We were talking about the sun.\n' +
+                '\n' +
+                'Would you like a quick overview or a deeper dive into a specific aspect? Here’s a brief snapshot:\n' +
+                '- The sun is a G-type main-sequence star (G2V), about 4.6 billion years old.\n' +
+                '- It’s mostly hydrogen (~75%) and helium (~24%), with heavier elements making up the rest.\n' +
+                '- Energy comes from nuclear fusion in the core (hydrogen → helium); surface temperature is about 5,500°C.\n' +
+                '- Size and distance: radius ≈ 696,000 km; average distance to Earth ≈ 1 AU ≈ 150 million km.\n' +
+                '- Solar activity includes sunspots, solar flares, and coronal mass ejections, which affect space weather.\n' +
+                '- Fate: in about 5 billion years it will become a red giant, then shed its outer layers and leave behind a white dwarf.\n' +
+                '\n' +
+                'If you have a specific question (e.g., solar energy, solar system influence, or future evolution), ask away.'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397471.550429',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:31:13.111Z] Message saved to DB
+[INFO] [2025-10-02T09:31:17.943Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:31:17.943Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:31:18.324Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:31:18.325Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:31:18.329Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:31:18.335Z] Starting periodic message checker
+[INFO] [2025-10-02T09:31:18.374Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:31:18.376Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:31:19.069Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:31:19.073Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397478.231839',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'UuO',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397478.231839',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:31:19.076Z] Message saved to DB
+[INFO] [2025-10-02T09:31:27.278Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:31:27.278Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:31:27.684Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:31:27.684Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:31:27.688Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:31:27.693Z] Starting periodic message checker
+[INFO] [2025-10-02T09:31:27.725Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:31:27.726Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:31:28.844Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:31:28.848Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397487.562529',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'hXD',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397487.562529',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:31:28.854Z] Message saved to DB
+[INFO] [2025-10-02T09:31:33.355Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:31:33.355Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:31:33.882Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:31:33.882Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:31:33.893Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:31:33.904Z] Starting periodic message checker
+[INFO] [2025-10-02T09:31:33.974Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:31:33.975Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:31:35.215Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:31:35.215Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:31:35.726Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:31:35.727Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:31:35.737Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:31:35.749Z] Starting periodic message checker
+[INFO] [2025-10-02T09:31:35.827Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:31:35.828Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:31:36.802Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:31:36.806Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397495.525559',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'M4q',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397495.525559',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:31:36.812Z] Message saved to DB
+[INFO] [2025-10-02T09:32:00.019Z] Running periodic message checker with interval * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:32:00.020Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:32:00.021Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:32:00.028Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:32:00.028Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:32:37.075Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:32:37.077Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397493.661589',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'Wuhs',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397493.661589',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:32:37.081Z] Message saved to DB
+[INFO] [2025-10-02T09:32:42.926Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:32:42.927Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:32:43.308Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:32:43.308Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:32:43.314Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:32:43.321Z] Starting periodic message checker
+[INFO] [2025-10-02T09:32:43.363Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:32:43.364Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:32:44.370Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:32:44.375Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397563.212989',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'BSG2',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397563.212989',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:32:44.382Z] Message saved to DB
+[INFO] [2025-10-02T09:32:50.017Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:32:50.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:32:50.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:32:50.024Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:32:50.024Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:33:00.020Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:33:00.020Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:33:00.021Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:00.026Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:00.027Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:33:10.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:33:10.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:33:10.020Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:10.026Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:10.026Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:33:20.017Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:33:20.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:33:20.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:20.021Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:20.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:33:29.072Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:33:29.073Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759397607.748429',
+  client_msg_id: '6054F31A-6C35-4489-874C-5EE43029B55A',
+  text: 'Do you have the ability to respond to threads? ',
+  team: 'T08999XM3LY',
+  thread_ts: '1759397471.550429',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'qe40v',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Do you have the ability to respond to threads? '
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397607.748429',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:33:29.078Z] Message saved to DB
+[INFO] [2025-10-02T09:33:30.012Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:33:30.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:33:30.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:30.018Z] 1 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:33:30.018Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:30.023Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:33:34.716Z] Received completion response for message undefined: Yes. In this chat I can follow along and respond to follow-up messages, keeping track of the thread within the current conversation.
+
+If you want me to respond to a thread elsewhere, I don’t automatically access it. You’d need to paste the thread or summarize its content here, and I can respond to it, summarize it, or continue the discussion. I don’t retain memory between separate sessions unless your app provides that capability.
+[DEBUG] [2025-10-02T09:33:34.721Z] Saved processed state for message undefined
+[INFO] [2025-10-02T09:33:34.724Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T09:33:35.222Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:33:35.222Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T09:33:35.833Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:33:35.834Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397614.959859',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Yes. In this chat I can follow along and respond to follow-up messages, keeping track of the thread within the current conversation.\n' +
+    '\n' +
+    'If you want me to respond to a thread elsewhere, I don’t automatically access it. You’d need to paste the thread or summarize its content here, and I can respond to it, summarize it, or continue the discussion. I don’t retain memory between separate sessions unless your app provides that capability.',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'uvv',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Yes. In this chat I can follow along and respond to follow-up messages, keeping track of the thread within the current conversation.\n' +
+                '\n' +
+                'If you want me to respond to a thread elsewhere, I don’t automatically access it. You’d need to paste the thread or summarize its content here, and I can respond to it, summarize it, or continue the discussion. I don’t retain memory between separate sessions unless your app provides that capability.'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397614.959859',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:33:35.837Z] Message saved to DB
+[INFO] [2025-10-02T09:33:36.223Z] Waiting for 1000ms before processing the next message
+[INFO] [2025-10-02T09:33:36.224Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:33:40.010Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:33:40.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:33:40.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:40.015Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:40.015Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:33:50.018Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:33:50.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:33:50.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:50.023Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:33:50.023Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:34:00.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:34:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:34:00.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:00.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:00.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:34:10.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:34:10.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:34:10.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:10.021Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:10.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:34:20.010Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:34:20.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:34:20.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:20.015Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:20.015Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:34:30.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:34:30.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:34:30.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:30.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:30.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:34:40.018Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:34:40.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:34:40.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:40.024Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:40.024Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:34:50.017Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:34:50.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:34:50.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:50.021Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:34:50.021Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:35:00.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:35:00.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:35:00.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:35:00.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:35:00.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:35:10.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:35:10.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:35:10.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:35:10.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:35:10.021Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:35:20.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:35:20.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:35:20.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:35:20.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:35:20.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:35:30.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:35:30.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:35:30.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:35:30.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:35:30.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:37:00.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:37:00.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:37:00.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:00.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:00.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:37:10.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:37:10.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:37:10.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:10.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:10.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:37:20.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:37:20.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:37:20.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:20.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:20.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:37:30.012Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:37:30.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:37:30.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:30.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:30.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:37:40.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:37:40.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:37:40.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:40.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:40.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:37:47.064Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:37:47.064Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:37:47.496Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:37:47.497Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:37:47.509Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:37:47.519Z] Starting periodic message checker
+[INFO] [2025-10-02T09:37:47.592Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:37:47.593Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:37:50.017Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:37:50.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:37:50.019Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:50.024Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:37:50.025Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:37:58.126Z] Incoming request: GET /
+[INFO] [2025-10-02T09:38:00.017Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:38:00.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:38:00.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:00.024Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:00.025Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:38:10.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:38:10.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:38:10.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:10.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:10.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:38:14.341Z] Connected to MongoDB database: ergo
+[INFO] [2025-10-02T09:38:14.341Z] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] [2025-10-02T09:38:14.721Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:38:14.721Z] Sent test Slack message on startup
+[INFO] [2025-10-02T09:38:14.731Z] Executing startup script: reverse_ssh_tunnel
+[INFO] [2025-10-02T09:38:14.744Z] Starting periodic message checker
+[INFO] [2025-10-02T09:38:14.813Z] HTTP server running on port 1986
+[INFO] [2025-10-02T09:38:14.815Z] HTTPS server running on port 1987
+[INFO] [2025-10-02T09:38:15.631Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:38:15.636Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397895.392279',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '7j=',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397895.392279',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:38:15.643Z] Message saved to DB
+[INFO] [2025-10-02T09:38:20.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:38:20.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:38:20.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:20.021Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:20.021Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:38:29.773Z] Incoming request: PROPFIND /
+[INFO] [2025-10-02T09:38:30.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:38:30.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:38:30.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:30.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:30.023Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:38:39.928Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:38:39.930Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759397919.313839',
+  client_msg_id: '5A75B219-315B-4ADB-9B5C-5349A7CB4416',
+  text: 'Ok great ',
+  team: 'T08999XM3LY',
+  thread_ts: '1759397614.959859',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '1OFCC',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [ { type: 'text', text: 'Ok great ' } ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397919.313839',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:38:39.934Z] Message saved to DB
+[INFO] [2025-10-02T09:38:40.012Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:38:40.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:38:40.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:40.017Z] 1 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:38:40.017Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:40.024Z] Processing message undefined from sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:38:44.326Z] Received completion response for message undefined: Awesome! What would you like to work on today?
+
+I can help with:
+- Explaining concepts or answering questions
+- Writing, editing, or polishing text
+- Coding help, debugging, or code explanations
+- Brainstorming, planning, or project ideas
+- Data analysis, math, or summaries
+- Translations or learning new topics
+
+If you have a task, share details (goal, constraints, deadline). Or tell me your goal and I’ll propose a plan. For example:
+- “Summarize this document in 3 bullets.”
+- “Help me debug this code snippet.”
+- “I need a 5-slide outline about climate change.”
+[DEBUG] [2025-10-02T09:38:44.332Z] Saved processed state for message undefined
+[INFO] [2025-10-02T09:38:44.335Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T09:38:44.727Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:38:44.727Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T09:38:45.729Z] Waiting for 1000ms before processing the next message
+[INFO] [2025-10-02T09:38:45.729Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:38:45.972Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:38:45.974Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397925.324319',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Awesome! What would you like to work on today?\n' +
+    '\n' +
+    'I can help with:\n' +
+    '- Explaining concepts or answering questions\n' +
+    '- Writing, editing, or polishing text\n' +
+    '- Coding help, debugging, or code explanations\n' +
+    '- Brainstorming, planning, or project ideas\n' +
+    '- Data analysis, math, or summaries\n' +
+    '- Translations or learning new topics\n' +
+    '\n' +
+    'If you have a task, share details (goal, constraints, deadline). Or tell me your goal and I’ll propose a plan. For example:\n' +
+    '- “Summarize this document in 3 bullets.”\n' +
+    '- “Help me debug this code snippet.”\n' +
+    '- “I need a 5-slide outline about climate change.”',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  thread_ts: '1759397614.959859',
+  parent_user_id: 'U09HC5YSMK7',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'npDVU',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Awesome! What would you like to work on today?\n' +
+                '\n' +
+                'I can help with:\n' +
+                '- Explaining concepts or answering questions\n' +
+                '- Writing, editing, or polishing text\n' +
+                '- Coding help, debugging, or code explanations\n' +
+                '- Brainstorming, planning, or project ideas\n' +
+                '- Data analysis, math, or summaries\n' +
+                '- Translations or learning new topics\n' +
+                '\n' +
+                'If you have a task, share details (goal, constraints, deadline). Or tell me your goal and I’ll propose a plan. For example:\n' +
+                '- “Summarize this document in 3 bullets.”\n' +
+                '- “Help me debug this code snippet.”\n' +
+                '- “I need a 5-slide outline about climate change.”'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397925.324319',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:38:45.977Z] Message saved to DB
+[INFO] [2025-10-02T09:38:50.012Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:38:50.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:38:50.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:50.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:38:50.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:38:55.998Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:38:55.999Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759397868.139819',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Test message: Slack sending functionality is operational',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'wSSmV',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Test message: Slack sending functionality is operational'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759397868.139819',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:38:56.002Z] Message saved to DB
+[INFO] [2025-10-02T09:39:00.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:39:00.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:39:00.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:00.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:00.023Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:39:10.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:39:10.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:39:10.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:10.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:10.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:39:20.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:39:20.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:39:20.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:20.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:20.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:39:30.020Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:39:30.021Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:39:30.021Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:30.026Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:30.026Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:39:40.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:39:40.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:39:40.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:40.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:40.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:39:50.017Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:39:50.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:39:50.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:50.021Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:39:50.021Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:40:00.018Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:40:00.019Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:40:00.019Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:00.025Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:00.026Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:40:10.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:40:10.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:40:10.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:10.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:10.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:40:20.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:40:20.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:40:20.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:20.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:20.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:40:30.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:40:30.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:40:30.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:30.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:30.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:40:40.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:40:40.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:40:40.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:40.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:40.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:40:50.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:40:50.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:40:50.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:50.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:40:50.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:41:00.018Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:41:00.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:41:00.019Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:00.026Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:00.026Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:41:10.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:41:10.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:41:10.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:10.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:10.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:41:20.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:41:20.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:41:20.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:20.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:20.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:41:30.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:41:30.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:41:30.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:30.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:30.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:41:40.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:41:40.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:41:40.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:40.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:40.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:41:50.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:41:50.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:41:50.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:50.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:41:50.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:42:00.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:42:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:42:00.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:00.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:00.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:42:10.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:42:10.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:42:10.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:10.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:10.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:42:20.012Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:42:20.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:42:20.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:20.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:20.016Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:42:30.017Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:42:30.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:42:30.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:30.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:30.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:42:40.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:42:40.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:42:40.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:40.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:40.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:42:50.011Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:42:50.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:42:50.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:50.015Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:42:50.015Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:43:00.011Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:43:00.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:43:00.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:00.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:00.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:43:10.011Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:43:10.011Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:43:10.011Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:10.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:10.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:43:20.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:43:20.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:43:20.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:20.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:20.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:43:30.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:43:30.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:43:30.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:30.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:30.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:43:36.720Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:43:36.720Z] Received Slack message event: {
+  user: 'U088DSKB9NJ',
+  type: 'message',
+  ts: '1759398215.765639',
+  client_msg_id: '26486FE9-3789-473A-8A4F-DC8722E8B084',
+  text: '<@U09HC5YSMK7> Let’s explore the theory of mind as it relates to model orchestration, sub-agent delegation, specialists, and how these concepts could be employed to implement an autonomous agent which can learn, adapt and act. ',
+  team: 'T08999XM3LY',
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: '9NpV6',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            { type: 'user', user_id: 'U09HC5YSMK7' },
+            { type: 'text', text: ' ' },
+            { type: 'text', text: 'Let’s' },
+            {
+              type: 'text',
+              text: ' explore the theory of mind as it relates to model orchestration, sub-agent delegation, specialists, and how these concepts could be employed to implement an autonomous agent which can learn, adapt and act'
+            },
+            { type: 'text', text: '.' },
+            { type: 'text', text: ' ' }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759398215.765639',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:43:36.722Z] Message saved to DB
+[INFO] [2025-10-02T09:43:37.158Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:43:37.159Z] Received Slack event or message {
+  token: 'KpZUd2JRmNCMU4KfHdAOOUPx',
+  team_id: 'T08999XM3LY',
+  api_app_id: 'A09J8EJ1648',
+  event: {
+    user: 'U088DSKB9NJ',
+    type: 'app_mention',
+    ts: '1759398215.765639',
+    client_msg_id: '26486FE9-3789-473A-8A4F-DC8722E8B084',
+    text: '<@U09HC5YSMK7> Let’s explore the theory of mind as it relates to model orchestration, sub-agent delegation, specialists, and how these concepts could be employed to implement an autonomous agent which can learn, adapt and act. ',
+    team: 'T08999XM3LY',
+    blocks: [
+      {
+        type: 'rich_text',
+        block_id: '9NpV6',
+        elements: [
+          {
+            type: 'rich_text_section',
+            elements: [
+              { type: 'user', user_id: 'U09HC5YSMK7' },
+              { type: 'text', text: ' ' },
+              { type: 'text', text: 'Let’s' },
+              {
+                type: 'text',
+                text: ' explore the theory of mind as it relates to model orchestration, sub-agent delegation, specialists, and how these concepts could be employed to implement an autonomous agent which can learn, adapt and act'
+              },
+              { type: 'text', text: '.' },
+              { type: 'text', text: ' ' }
+            ]
+          }
+        ]
+      }
+    ],
+    channel: 'C088LCR3AP5',
+    event_ts: '1759398215.765639'
+  },
+  type: 'event_callback',
+  event_id: 'Ev09JC0PNYUA',
+  event_time: 1759398215,
+  authorizations: [
+    {
+      enterprise_id: null,
+      team_id: 'T08999XM3LY',
+      user_id: 'U09HC5YSMK7',
+      is_bot: true,
+      is_enterprise_install: false
+    }
+  ],
+  is_ext_shared_channel: false,
+  event_context: '4-eyJldCI6ImFwcF9tZW50aW9uIiwidGlkIjoiVDA4OTk5WE0zTFkiLCJhaWQiOiJBMDlKOEVKMTY0OCIsImNpZCI6IkMwODhMQ1IzQVA1In0'
+}
+[INFO] [2025-10-02T09:43:40.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:43:40.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:43:40.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:40.018Z] 1 unprocessed messages found for sender U088DSKB9NJ
+[DEBUG] [2025-10-02T09:43:40.018Z] Fetching last 100 messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:40.026Z] Processing message undefined from sender U088DSKB9NJ
+[INFO] [2025-10-02T09:43:50.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:43:50.013Z] Skipping periodic check as a previous run is still in progress.
+[DEBUG] [2025-10-02T09:43:53.873Z] Received completion response for message undefined: Great topic. Here’s a structured way to think about theory of mind (ToM) in AI as it relates to model orchestration, sub-agent delegation, and specialists, and how these ideas can help build an autonomous, learning, adapting agent.
+
+1) What “theory of mind” means in AI for agent orchestration
+- Core idea: the system maintains models of other agents (including subagents or specialists) — their goals, knowledge, capabilities, limitations, and likely future actions.
+- Why it helps: by predicting what a sub-agent will do, when it might fail, and what it needs to succeed, the orchestrator can allocate tasks more effectively, avoid duplicate work, and anticipate bottlenecks.
+- Beyond humans: ToM in AI also includes modeling the environment as if it had agents (e.g., other actors, tools, or competing systems) and modeling the internal state of the system’s own components for better coordination.
+
+2) Key architectural components
+- Global belief/intent model (the “ToM core”)
+  - Maintains a beliefs database about the world and about subagents: capabilities, reliability, current focus, and probable next actions.
+  - Holds intentions or goals at the system level and a plan for achieving them.
+- Sub-agent layer (the specialists)
+  - A pool of specialized modules or models (e.g., planning, perception, code synthesis, numerical optimization, dialogue, safety monitoring).
+  - Each sub-agent exposes a clear interface: input schema, output schema, success/failure signals, resource limits, and confidence estimates.
+- Orchestrator (the meta-controller)
+  - Decides which sub-agent to invoke for a given task or subtask, how to sequence calls, and how to fuse results.
+  - Uses routing policies (gating) and planning to create and adapt plans on the fly.
+- World model and memory
+  - A persistent, evolving model of the environment and the system’s own state.
+  - Supports continual learning, task-relevant memory, and revision of beliefs about other agents.
+- Communication protocol
+  - Defined message types for goals, plans, sub-agent status, proposals, objections, and explanations.
+  - Includes confidence estimates, failure diagnoses, and fallback options.
+
+3) Orchestration strategies you can deploy
+- Mixture of Experts (MoE) with a learned gate
+  - A gating network selects the most appropriate sub-agent or combination based on context, task features, and past performance.
+- Planning + Execution with ToM feedback
+  - A planner proposes a plan using subagents as primitives; the ToM core continuously updates beliefs about subagents and adjusts the plan when subagents encounter unexpected states.
+- Blackboard-style coordination
+  - Subagents write to a shared memory (blackboard) with partial results; the orchestrator or ToM core reads and composes final actions.
+- Hierarchical reinforcement learning
+  - High-level policies decide subgoals; sub-agents execute subgoals via lower-level policies. ToM informs the high-level policy about the reliability of each subgoal under current context.
+- Dynamic specialization
+  - Subagents can be reconfigured or retrained on the fly if the domain shifts; the ToM core evaluates when a specialization is no longer effective.
+
+4) Sub-agent delegation and specializations
+- Task decomposition
+  - Break tasks into subproblems that map to subagents with known strengths (e.g., “reason about plan,” “search/document,” “code generation,” “robot control,” “safety check”).
+- Interfaces and contracts
+  - Define strict input/output formats, expected latency, and confidence metrics.
+  - Include failure modes and precise recovery steps.
+- Reliability and confidence
+  - Each sub-agent returns a confidence score and a diagnostic log. The orchestrator uses these to decide whether to proceed, re-route, or escalate to a higher-level planner.
+- Learning and adaptation
+  - Subagents can be fine-tuned or retrained on task-relevant data.
+  - The ToM core tracks which subagents are most effective for which tasks and adapts routing accordingly (meta-learning over subagent performance).
+
+5) How to implement an autonomous agent that learns, adapts, and acts
+- Basic loop
+  - Sensing: gather data from the environment.
+  - Belief formation: update world model and ToM about others/subagents.
+  - Planning: generate or revise a plan using subagents as tools.
+  - Action: execute plan via subagents/controllers.
+  - Learning: update models, refine ToM beliefs, improve routing decisions based on outcomes.
+- Continual learning and adaptation
+  - Online/offline hybrid learning: do small updates online when safe; periodically retrain on accumulated experience.
+  - Meta-learning: enable fast adaptation to new tasks by leveraging prior experience with related tasks.
+  - Memory management: maintain long-term memory for stable skills and episodic memory for task-specific details.
+- Safety and alignment
+  - Guardrails: constraints to prevent unsafe actions; runtime checks before action execution.
+  - Explainability: the ToM core can provide rationale for decisions or route choices, aiding accountability and debugging.
+  - Human-in-the-loop: design for observer override or intervention when needed.
+
+6) Concrete architectural sketch (textual)
+- Modules
+  - Perception/World interface: raw observations, sensor data, tool outputs.
+  - ToM Core: beliefs, goals, subagent models, plan generator, conflict resolver.
+  - Sub-agent Pool: a collection of specialists (e.g., Planner, Language Model Expert, Data Retriever, Code Synthesizer, Simulator Controller, Safety Auditor).
+  - Route/Planner: decides which subagents to involve, sequences calls, handles parallelism.
+  - Memory/Knowledge Base: long-term and short-term memory, task logs, performance history.
+  - Action Executor: translates plan steps into concrete actions (API calls, code changes, robot commands, etc.).
+  - Learning and Adaptation: updates to subagents, ToM beliefs, routing policies.
+  - Safety and Compliance: monitors for policy violations, risk, and escalation.
+- Interfaces
+  - Standardized message schema: task_id, goal, context, required capabilities, requested outputs, confidence, latency targets.
+  - Sub-agent contracts: capability tag, expected input/output, timeout, retry policy, and exit conditions.
+  - Belief updates: structured summaries of what the ToM believes about the world and about each subagent’s state.
+
+7) Practical considerations and pitfalls
+- Complexity management
+  - Start with a small set of well-defined subagents and a simple gating policy; gradually add more specialists.
+- Consistency and drift
+  - ToM beliefs can drift if subagents change behavior; implement regular sanity checks and auto-calibration routines.
+- Latency vs. accuracy
+  - Balance the desire for accurate orchestration with real-time constraints; use asynchronous planning and parallel subagent calls when possible.
+- Evaluation
+  - Track metrics like task success rate, time-to-solution, subagent reliability, plan stability, learning efficiency, and safety incidents.
+- Alignment and safety
+  - Ensure that the ToM core cannot be exploited to cause unsafe or undesired actions; implement hard constraints and human oversight where appropriate.
+
+8) Example scenarios
+- Scenario 1: Document synthesis
+  - ToM identifies that the user needs a report summary and cites. Sub-agents include: data extractor, summarizer, style adapter, and citation checker. The orchestrator routes tasks, monitors confidence, and re-allocates subagents if the output violates constraints.
+- Scenario 2: Autonomous robotics navigation
+  - ToM models environmental dynamics and the goals (reach target safely). Subagents include path planner, obstacle detector, motion controller, simulator verifier, and safety auditor. The ToM continuously updates beliefs about obstacles and adjusts the plan in real time.
+- Scenario 3: Software tripwire for compliance
+  - ToM maintains knowledge about regulatory requirements, subagents include rule-checker, code linter, test harness, and report generator. Routing ensures compliance before deployment.
+
+9) Next steps if you want to build this
+- Define the scope
+  - What tasks should the first version handle? What are the success criteria?
+- Design the ToM core
+  - Decide on belief representation (symbolic, probabilistic, or hybrid) and the needed capabilities (prediction, planning, explanation).
+- Assemble the subagent pool
+  - Start with a handful of robust specialists with clear contracts.
+- Create the orchestration protocol
+  - Define how decisions are made, how subagents are selected, and how results are fused.
+- Implement safety rails
+  - Hard constraints, supervisor oversight, and audit trails.
+- Plan evaluation
+  - Create test tasks, measure adaptation speed, resilience to distribution shifts, and safety incidents.
+
+If you want, we can tailor this to a particular domain (e.g., robotics, software automation, data analytics, or game AI) and sketch a concrete architecture with example interfaces and data flows. Do you have a preferred domain or a target capability (e.g., rapid adaptation to new tasks, robust safety, or explainable decision-making) to focus on?
+[DEBUG] [2025-10-02T09:43:53.878Z] Saved processed state for message undefined
+[INFO] [2025-10-02T09:43:53.882Z] Saved bot reply message for original message undefined
+[INFO] [2025-10-02T09:43:54.389Z] Sent message to Slack channel C088LCR3AP5
+[INFO] [2025-10-02T09:43:54.391Z] Sent bot reply message to Slack for message undefined
+[INFO] [2025-10-02T09:43:55.392Z] Waiting for 1000ms before processing the next message
+[INFO] [2025-10-02T09:43:55.392Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:43:55.631Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:43:55.632Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759398234.990529',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: 'Great topic. Here’s a structured way to think about theory of mind (ToM) in AI as it relates to model orchestration, sub-agent delegation, and specialists, and how these ideas can help build an autonomous, learning, adapting agent.\n' +
+    '\n' +
+    '1) What “theory of mind” means in AI for agent orchestration\n' +
+    '- Core idea: the system maintains models of other agents (including subagents or specialists) — their goals, knowledge, capabilities, limitations, and likely future actions.\n' +
+    '- Why it helps: by predicting what a sub-agent will do, when it might fail, and what it needs to succeed, the orchestrator can allocate tasks more effectively, avoid duplicate work, and anticipate bottlenecks.\n' +
+    '- Beyond humans: ToM in AI also includes modeling the environment as if it had agents (e.g., other actors, tools, or competing systems) and modeling the internal state of the system’s own components for better coordination.\n' +
+    '\n' +
+    '2) Key architectural components\n' +
+    '- Global belief/intent model (the “ToM core”)\n' +
+    '  - Maintains a beliefs database about the world and about subagents: capabilities, reliability, current focus, and probable next actions.\n' +
+    '  - Holds intentions or goals at the system level and a plan for achieving them.\n' +
+    '- Sub-agent layer (the specialists)\n' +
+    '  - A pool of specialized modules or models (e.g., planning, perception, code synthesis, numerical optimization, dialogue, safety monitoring).\n' +
+    '  - Each sub-agent exposes a clear interface: input schema, output schema, success/failure signals, resource limits, and confidence estimates.\n' +
+    '- Orchestrator (the meta-controller)\n' +
+    '  - Decides which sub-agent to invoke for a given task or subtask, how to sequence calls, and how to fuse results.\n' +
+    '  - Uses routing policies (gating) and planning to create and adapt plans on the fly.\n' +
+    '- World model and memory\n' +
+    '  - A persistent, evolving model of the environment and the system’s own state.\n' +
+    '  - Supports continual learning, task-relevant memory, and revision of beliefs about other agents.\n' +
+    '- Communication protocol\n' +
+    '  - Defined message types for goals, plans, sub-agent status, proposals, objections, and explanations.\n' +
+    '  - Includes confidence estimates, failure diagnoses, and fallback options.\n' +
+    '\n' +
+    '3) Orchestration strategies you can deploy\n' +
+    '- Mixture of Experts (MoE) with a learned gate\n' +
+    '  - A gating network selects the most appropriate sub-agent or combination based on context, task features, and past performance.\n' +
+    '- Planning + Execution with ToM feedback\n' +
+    '  - A planner proposes a plan using subagents as primitives; the ToM core continuously updates beliefs about subagents and adjusts the plan when subagents encounter unexpected states.\n' +
+    '- Blackboard-style coordination\n' +
+    '  - Subagents write to a shared memory (blackboard) with partial results; the orchestrator or ToM core reads and composes final actions.\n' +
+    '- Hierarchical reinforcement learning\n' +
+    '  - High-level policies decide subgoals; sub-agents execute subgoals via lower-level policies. ToM informs the high-level policy about the reliability of each subgoal under current context.\n' +
+    '- Dynamic specialization\n' +
+    '  - Subagents can be reconfigured or retrained on the fly if the domain shifts; the ToM core evaluates when a specialization is no longer effective.\n' +
+    '\n' +
+    '4) Sub-agent delegation and specializations\n' +
+    '- Task decomposition\n' +
+    '  - Break tasks into subproblems that map to subagents with known strengths (e.g., “reason about plan,” “search/document,” “code generation,” “robot control,” “safety check”).\n' +
+    '- Interfaces and contracts\n' +
+    '  - Define strict input/output formats, expected latency, and confidence metrics.\n' +
+    '  - Include failure modes and precise recovery steps.\n' +
+    '- Reliability and confidence\n' +
+    '  - Each sub-agent returns a confidence score and a diagnostic log. The orchestrator uses these to decide whether to proceed, re-route, or escalate to a higher-level planner.\n' +
+    '- Learning and adaptation\n' +
+    '  - Subagents can be fine-tuned or retrained on task-relevant data.',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'zvSBS',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: 'Great topic. Here’s a structured way to think about theory of mind (ToM) in AI as it relates to model orchestration, sub-agent delegation, and specialists, and how these ideas can help build an autonomous, learning, adapting agent.\n' +
+                '\n' +
+                '1) What “theory of mind” means in AI for agent orchestration\n' +
+                '- Core idea: the system maintains models of other agents (including subagents or specialists) — their goals, knowledge, capabilities, limitations, and likely future actions.\n' +
+                '- Why it helps: by predicting what a sub-agent will do, when it might fail, and what it needs to succeed, the orchestrator can allocate tasks more effectively, avoid duplicate work, and anticipate bottlenecks.\n' +
+                '- Beyond humans: ToM in AI also includes modeling the environment as if it had agents (e.g., other actors, tools, or competing systems) and modeling the internal state of the system’s own components for better coordination.\n' +
+                '\n' +
+                '2) Key architectural components\n' +
+                '- Global belief/intent model (the “ToM core”)\n' +
+                '  - Maintains a beliefs database about the world and about subagents: capabilities, reliability, current focus, and probable next actions.\n' +
+                '  - Holds intentions or goals at the system level and a plan for achieving them.\n' +
+                '- Sub-agent layer (the specialists)\n' +
+                '  - A pool of specialized modules or models (e.g., planning, perception, code synthesis, numerical optimization, dialogue, safety monitoring).\n' +
+                '  - Each sub-agent exposes a clear interface: input schema, output schema, success/failure signals, resource limits, and confidence estimates.\n' +
+                '- Orchestrator (the meta-controller)\n' +
+                '  - Decides which sub-agent to invoke for a given task or subtask, how to sequence calls, and how to fuse results.\n' +
+                '  - Uses routing policies (gating) and planning to create and adapt plans on the fly.\n' +
+                '- World model and memory\n' +
+                '  - A persistent, evolving model of the environment and the system’s own state.\n' +
+                '  - Supports continual learning, task-relevant memory, and revision of beliefs about other agents.\n' +
+                '- Communication protocol\n' +
+                '  - Defined message types for goals, plans, sub-agent status, proposals, objections, and explanations.\n' +
+                '  - Includes confidence estimates, failure diagnoses, and fallback options.\n' +
+                '\n' +
+                '3) Orchestration strategies you can deploy\n' +
+                '- Mixture of Experts (MoE) with a learned gate\n' +
+                '  - A gating network selects the most appropriate sub-agent or combination based on context, task features, and past performance.\n' +
+                '- Planning + Execution with ToM feedback\n' +
+                '  - A planner proposes a plan using subagents as primitives; the ToM core continuously updates beliefs about subagents and adjusts the plan when subagents encounter unexpected states.\n' +
+                '- Blackboard-style coordination\n' +
+                '  - Subagents write to a shared memory (blackboard) with partial results; the orchestrator or ToM core reads and composes final actions.\n' +
+                '- Hierarchical reinforcement learning\n' +
+                '  - High-level policies decide subgoals; sub-agents execute subgoals via lower-level policies. ToM informs the high-level policy about the reliability of each subgoal under current context.\n' +
+                '- Dynamic specialization\n' +
+                '  - Subagents can be reconfigured or retrained on the fly if the domain shifts; the ToM core evaluates when a specialization is no longer effective.\n' +
+                '\n' +
+                '4) Sub-agent delegation and specializations\n' +
+                '- Task decomposition\n' +
+                '  - Break tasks into subproblems that map to subagents with known strengths (e.g., “reason about plan,” “search/document,” “code generation,” “robot control,” “safety check”).\n' +
+                '- Interfaces and contracts\n' +
+                '  - Define strict input/output formats, expected latency, and confidence metrics.\n' +
+                '  - Include failure modes and precise recovery steps.\n' +
+                '- Reliability and confidence\n' +
+                '  - Each sub-agent returns a confidence score and a diagnostic log. The orchestrator uses these to decide whether to proceed, re-route, or escalate to a higher-level planner.\n' +
+                '- Learning and adaptation\n' +
+                '  - Subagents can be fine-tuned or retrained on task-relevant data.'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759398234.990529',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:43:55.636Z] Message saved to DB
+[INFO] [2025-10-02T09:43:56.398Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:43:56.400Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759398235.015479',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: '  - The ToM core tracks which subagents are most effective for which tasks and adapts routing accordingly (meta-learning over subagent performance).\n' +
+    '\n' +
+    '5) How to implement an autonomous agent that learns, adapts, and acts\n' +
+    '- Basic loop\n' +
+    '  - Sensing: gather data from the environment.\n' +
+    '  - Belief formation: update world model and ToM about others/subagents.\n' +
+    '  - Planning: generate or revise a plan using subagents as tools.\n' +
+    '  - Action: execute plan via subagents/controllers.\n' +
+    '  - Learning: update models, refine ToM beliefs, improve routing decisions based on outcomes.\n' +
+    '- Continual learning and adaptation\n' +
+    '  - Online/offline hybrid learning: do small updates online when safe; periodically retrain on accumulated experience.\n' +
+    '  - Meta-learning: enable fast adaptation to new tasks by leveraging prior experience with related tasks.\n' +
+    '  - Memory management: maintain long-term memory for stable skills and episodic memory for task-specific details.\n' +
+    '- Safety and alignment\n' +
+    '  - Guardrails: constraints to prevent unsafe actions; runtime checks before action execution.\n' +
+    '  - Explainability: the ToM core can provide rationale for decisions or route choices, aiding accountability and debugging.\n' +
+    '  - Human-in-the-loop: design for observer override or intervention when needed.\n' +
+    '\n' +
+    '6) Concrete architectural sketch (textual)\n' +
+    '- Modules\n' +
+    '  - Perception/World interface: raw observations, sensor data, tool outputs.\n' +
+    '  - ToM Core: beliefs, goals, subagent models, plan generator, conflict resolver.\n' +
+    '  - Sub-agent Pool: a collection of specialists (e.g., Planner, Language Model Expert, Data Retriever, Code Synthesizer, Simulator Controller, Safety Auditor).\n' +
+    '  - Route/Planner: decides which subagents to involve, sequences calls, handles parallelism.\n' +
+    '  - Memory/Knowledge Base: long-term and short-term memory, task logs, performance history.\n' +
+    '  - Action Executor: translates plan steps into concrete actions (API calls, code changes, robot commands, etc.).\n' +
+    '  - Learning and Adaptation: updates to subagents, ToM beliefs, routing policies.\n' +
+    '  - Safety and Compliance: monitors for policy violations, risk, and escalation.\n' +
+    '- Interfaces\n' +
+    '  - Standardized message schema: task_id, goal, context, required capabilities, requested outputs, confidence, latency targets.\n' +
+    '  - Sub-agent contracts: capability tag, expected input/output, timeout, retry policy, and exit conditions.\n' +
+    '  - Belief updates: structured summaries of what the ToM believes about the world and about each subagent’s state.\n' +
+    '\n' +
+    '7) Practical considerations and pitfalls\n' +
+    '- Complexity management\n' +
+    '  - Start with a small set of well-defined subagents and a simple gating policy; gradually add more specialists.\n' +
+    '- Consistency and drift\n' +
+    '  - ToM beliefs can drift if subagents change behavior; implement regular sanity checks and auto-calibration routines.\n' +
+    '- Latency vs. accuracy\n' +
+    '  - Balance the desire for accurate orchestration with real-time constraints; use asynchronous planning and parallel subagent calls when possible.\n' +
+    '- Evaluation\n' +
+    '  - Track metrics like task success rate, time-to-solution, subagent reliability, plan stability, learning efficiency, and safety incidents.\n' +
+    '- Alignment and safety\n' +
+    '  - Ensure that the ToM core cannot be exploited to cause unsafe or undesired actions; implement hard constraints and human oversight where appropriate.\n' +
+    '\n' +
+    '8) Example scenarios\n' +
+    '- Scenario 1: Document synthesis\n' +
+    '  - ToM identifies that the user needs a report summary and cites. Sub-agents include: data extractor, summarizer, style adapter, and citation checker. The orchestrator routes tasks, monitors confidence, and re-allocates subagents if the output violates constraints.\n' +
+    '- Scenario 2: Autonomous robotics navigation\n' +
+    '  - ToM models environmental dynamics and the goals (reach target safely). Subagents include path planner, obstacle detector, motion controller, simulator verifier, and safety auditor. The ToM continuously updates beliefs about obstacles and adjusts the plan in real time.\n' +
+    '- Scenario 3: Software tripwire for compliance',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'xXMT',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: '- The ToM core tracks which subagents are most effective for which tasks and adapts routing accordingly (meta-learning over subagent performance).\n' +
+                '\n' +
+                '5) How to implement an autonomous agent that learns, adapts, and acts\n' +
+                '- Basic loop\n' +
+                '  - Sensing: gather data from the environment.\n' +
+                '  - Belief formation: update world model and ToM about others/subagents.\n' +
+                '  - Planning: generate or revise a plan using subagents as tools.\n' +
+                '  - Action: execute plan via subagents/controllers.\n' +
+                '  - Learning: update models, refine ToM beliefs, improve routing decisions based on outcomes.\n' +
+                '- Continual learning and adaptation\n' +
+                '  - Online/offline hybrid learning: do small updates online when safe; periodically retrain on accumulated experience.\n' +
+                '  - Meta-learning: enable fast adaptation to new tasks by leveraging prior experience with related tasks.\n' +
+                '  - Memory management: maintain long-term memory for stable skills and episodic memory for task-specific details.\n' +
+                '- Safety and alignment\n' +
+                '  - Guardrails: constraints to prevent unsafe actions; runtime checks before action execution.\n' +
+                '  - Explainability: the ToM core can provide rationale for decisions or route choices, aiding accountability and debugging.\n' +
+                '  - Human-in-the-loop: design for observer override or intervention when needed.\n' +
+                '\n' +
+                '6) Concrete architectural sketch (textual)\n' +
+                '- Modules\n' +
+                '  - Perception/World interface: raw observations, sensor data, tool outputs.\n' +
+                '  - ToM Core: beliefs, goals, subagent models, plan generator, conflict resolver.\n' +
+                '  - Sub-agent Pool: a collection of specialists (e.g., Planner, Language Model Expert, Data Retriever, Code Synthesizer, Simulator Controller, Safety Auditor).\n' +
+                '  - Route/Planner: decides which subagents to involve, sequences calls, handles parallelism.\n' +
+                '  - Memory/Knowledge Base: long-term and short-term memory, task logs, performance history.\n' +
+                '  - Action Executor: translates plan steps into concrete actions (API calls, code changes, robot commands, etc.).\n' +
+                '  - Learning and Adaptation: updates to subagents, ToM beliefs, routing policies.\n' +
+                '  - Safety and Compliance: monitors for policy violations, risk, and escalation.\n' +
+                '- Interfaces\n' +
+                '  - Standardized message schema: task_id, goal, context, required capabilities, requested outputs, confidence, latency targets.\n' +
+                '  - Sub-agent contracts: capability tag, expected input/output, timeout, retry policy, and exit conditions.\n' +
+                '  - Belief updates: structured summaries of what the ToM believes about the world and about each subagent’s state.\n' +
+                '\n' +
+                '7) Practical considerations and pitfalls\n' +
+                '- Complexity management\n' +
+                '  - Start with a small set of well-defined subagents and a simple gating policy; gradually add more specialists.\n' +
+                '- Consistency and drift\n' +
+                '  - ToM beliefs can drift if subagents change behavior; implement regular sanity checks and auto-calibration routines.\n' +
+                '- Latency vs. accuracy\n' +
+                '  - Balance the desire for accurate orchestration with real-time constraints; use asynchronous planning and parallel subagent calls when possible.\n' +
+                '- Evaluation\n' +
+                '  - Track metrics like task success rate, time-to-solution, subagent reliability, plan stability, learning efficiency, and safety incidents.\n' +
+                '- Alignment and safety\n' +
+                '  - Ensure that the ToM core cannot be exploited to cause unsafe or undesired actions; implement hard constraints and human oversight where appropriate.\n' +
+                '\n' +
+                '8) Example scenarios\n' +
+                '- Scenario 1: Document synthesis\n' +
+                '  - ToM identifies that the user needs a report summary and cites. Sub-agents include: data extractor, summarizer, style adapter, and citation checker. The orchestrator routes tasks, monitors confidence, and re-allocates subagents if the output violates constraints.\n' +
+                '- Scenario 2: Autonomous robotics navigation\n' +
+                '  - ToM models environmental dynamics and the goals (reach target safely). Subagents include path planner, obstacle detector, motion controller, simulator verifier, and safety auditor. The ToM continuously updates beliefs about obstacles and adjusts the plan in real time.\n' +
+                '- Scenario 3: Software tripwire for compliance'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759398235.015479',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:43:56.404Z] Message saved to DB
+[INFO] [2025-10-02T09:43:56.413Z] Incoming request: POST /messages/slack
+[INFO] [2025-10-02T09:43:56.414Z] Received Slack message event: {
+  user: 'U09HC5YSMK7',
+  type: 'message',
+  ts: '1759398235.034469',
+  bot_id: 'B09HC5YSGH3',
+  app_id: 'A09J8EJ1648',
+  text: '  - ToM maintains knowledge about regulatory requirements, subagents include rule-checker, code linter, test harness, and report generator. Routing ensures compliance before deployment.\n' +
+    '\n' +
+    '9) Next steps if you want to build this\n' +
+    '- Define the scope\n' +
+    '  - What tasks should the first version handle? What are the success criteria?\n' +
+    '- Design the ToM core\n' +
+    '  - Decide on belief representation (symbolic, probabilistic, or hybrid) and the needed capabilities (prediction, planning, explanation).\n' +
+    '- Assemble the subagent pool\n' +
+    '  - Start with a handful of robust specialists with clear contracts.\n' +
+    '- Create the orchestration protocol\n' +
+    '  - Define how decisions are made, how subagents are selected, and how results are fused.\n' +
+    '- Implement safety rails\n' +
+    '  - Hard constraints, supervisor oversight, and audit trails.\n' +
+    '- Plan evaluation\n' +
+    '  - Create test tasks, measure adaptation speed, resilience to distribution shifts, and safety incidents.\n' +
+    '\n' +
+    'If you want, we can tailor this to a particular domain (e.g., robotics, software automation, data analytics, or game AI) and sketch a concrete architecture with example interfaces and data flows. Do you have a preferred domain or a target capability (e.g., rapid adaptation to new tasks, robust safety, or explainable decision-making) to focus on?',
+  team: 'T08999XM3LY',
+  bot_profile: {
+    id: 'B09HC5YSGH3',
+    deleted: false,
+    name: 'Ergo',
+    updated: 1758946194,
+    app_id: 'A09J8EJ1648',
+    user_id: 'U09HC5YSMK7',
+    icons: {
+      image_36: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg',
+      image_48: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg',
+      image_72: 'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'
+    },
+    team_id: 'T08999XM3LY'
+  },
+  blocks: [
+    {
+      type: 'rich_text',
+      block_id: 'CBEDp',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'text',
+              text: '- ToM maintains knowledge about regulatory requirements, subagents include rule-checker, code linter, test harness, and report generator. Routing ensures compliance before deployment.\n' +
+                '\n' +
+                '9) Next steps if you want to build this\n' +
+                '- Define the scope\n' +
+                '  - What tasks should the first version handle? What are the success criteria?\n' +
+                '- Design the ToM core\n' +
+                '  - Decide on belief representation (symbolic, probabilistic, or hybrid) and the needed capabilities (prediction, planning, explanation).\n' +
+                '- Assemble the subagent pool\n' +
+                '  - Start with a handful of robust specialists with clear contracts.\n' +
+                '- Create the orchestration protocol\n' +
+                '  - Define how decisions are made, how subagents are selected, and how results are fused.\n' +
+                '- Implement safety rails\n' +
+                '  - Hard constraints, supervisor oversight, and audit trails.\n' +
+                '- Plan evaluation\n' +
+                '  - Create test tasks, measure adaptation speed, resilience to distribution shifts, and safety incidents.\n' +
+                '\n' +
+                'If you want, we can tailor this to a particular domain (e.g., robotics, software automation, data analytics, or game AI) and sketch a concrete architecture with example interfaces and data flows. Do you have a preferred domain or a target capability (e.g., rapid adaptation to new tasks, robust safety, or explainable decision-making) to focus on?'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: 'C088LCR3AP5',
+  event_ts: '1759398235.034469',
+  channel_type: 'channel'
+}
+[INFO] [2025-10-02T09:43:56.417Z] Message saved to DB
+[INFO] [2025-10-02T09:44:00.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:44:00.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:44:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:00.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:00.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:44:10.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:44:10.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:44:10.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:10.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:10.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:44:20.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:44:20.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:44:20.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:20.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:20.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:44:30.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:44:30.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:44:30.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:30.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:30.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:44:40.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:44:40.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:44:40.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:40.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:40.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:44:50.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:44:50.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:44:50.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:50.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:44:50.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:45:00.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:45:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:45:00.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:00.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:00.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:45:10.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:45:10.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:45:10.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:10.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:10.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:45:17.841Z] Incoming request: GET /
+[INFO] [2025-10-02T09:45:20.008Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:45:20.008Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:45:20.008Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:20.010Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:20.010Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:45:30.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:45:30.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:45:30.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:30.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:30.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:45:40.012Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:45:40.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:45:40.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:40.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:40.016Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:45:50.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:45:50.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:45:50.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:50.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:45:50.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:46:00.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:46:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:46:00.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:00.021Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:00.021Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:46:10.009Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:46:10.009Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:46:10.009Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:10.012Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:10.013Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:46:20.038Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:46:20.040Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:46:20.041Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:20.052Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:20.054Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:46:30.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:46:30.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:46:30.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:30.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:30.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:46:40.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:46:40.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:46:40.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:40.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:40.022Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:46:50.017Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:46:50.017Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:46:50.017Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:50.021Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:46:50.021Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:47:00.015Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:47:00.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:47:00.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:00.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:00.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:47:10.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:47:10.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:47:10.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:10.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:10.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:47:20.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:47:20.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:47:20.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:20.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:20.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:47:30.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:47:30.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:47:30.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:30.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:30.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:47:40.010Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:47:40.010Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:47:40.010Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:40.012Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:40.012Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:47:50.009Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:47:50.009Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:47:50.009Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:50.011Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:47:50.012Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:48:00.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:48:00.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:48:00.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:00.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:00.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:48:10.012Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:48:10.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:48:10.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:10.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:10.016Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:48:20.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:48:20.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:48:20.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:20.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:20.023Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:48:30.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:48:30.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:48:30.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:30.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:30.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:48:40.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:48:40.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:48:40.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:40.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:40.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:48:50.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:48:50.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:48:50.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:50.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:48:50.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:49:00.011Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:49:00.012Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:49:00.012Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:00.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:00.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:49:10.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:49:10.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:49:10.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:10.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:10.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:49:20.017Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:49:20.018Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:49:20.018Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:20.022Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:20.023Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:49:30.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:49:30.015Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:49:30.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:30.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:30.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:49:40.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:49:40.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:49:40.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:40.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:40.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:49:50.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:49:50.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:49:50.015Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:50.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:49:50.020Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:50:00.014Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:50:00.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:50:00.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:00.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:00.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:50:10.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:50:10.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:50:10.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:10.019Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:10.019Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:50:20.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:50:20.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:50:20.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:20.017Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:20.017Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:50:30.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:50:30.013Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:50:30.013Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:30.016Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:30.016Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:50:40.013Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:50:40.014Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:50:40.014Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:40.018Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:40.018Z] Finished periodic message processing check
+[INFO] [2025-10-02T09:50:50.016Z] Running periodic message checker with interval */10 * * * * * and wait time 1000ms
+[INFO] [2025-10-02T09:50:50.016Z] Starting periodic message processing check
+[INFO] [2025-10-02T09:50:50.016Z] Starting processing messages for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:50.020Z] No new messages to process for sender U088DSKB9NJ
+[INFO] [2025-10-02T09:50:50.020Z] Finished periodic message processing check

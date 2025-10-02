@@ -11,8 +11,10 @@ export async function sendToSlack(message: Message): Promise<void> {
       // Determine the channel and thread to post in
       // Default to general channel from config if none available
       const channel =
-         message.platformData?.channelId || config.slack.channels.general
-      const threadTs = message.channelId || undefined // use channelId as thread timestamp if appropriate
+         message.platformData?.channelId ||
+         message.channelId ||
+         config.slack.channels.general
+      const threadTs = message.threadId || undefined // Use message.threadId for threading
 
       await slackClient.chat.postMessage({
          channel: channel,

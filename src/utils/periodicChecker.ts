@@ -16,7 +16,7 @@ let isProcessing = false // Lock to prevent overlapping runs
 const PROCESSOR_NAME = 'ergo'
 
 // Interval schedule string: runs every minute
-const CRON_SCHEDULE = '* * * * *'
+const CRON_SCHEDULE = config.cronSchedule
 
 const client = new UnifiedAIClient({ provider: 'azure' })
 
@@ -112,6 +112,7 @@ async function processMessagesForSender(senderUserId: string) {
             platform: msg.platform, // Add platform property from original message
             platformData: {},
             rawEvent: response.raw ?? {},
+            threadId: msg.threadId, // Ensure threaded reply
             // Store tools returned by model if any
             ...(response.tools ? { metadata: { tools: response.tools } } : {}),
          }
