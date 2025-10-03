@@ -27,26 +27,28 @@ const levelColors = {
 export function writeLog(level: LogLevel, ...args: any[]) {
    const logsDir = path.resolve(config.logPath)
 
-   if (!fs.existsSync(logsDir)) {
-      fs.mkdirSync(logsDir, { recursive: true })
+   if (config?.loggingEnabled) {
+      if (!fs.existsSync(logsDir)) {
+         fs.mkdirSync(logsDir, { recursive: true })
+      }
+
+      const dateStamp = new Date().toISOString().slice(0, 10) // YYYY-MM-DD
+      const filename = `log-${dateStamp}.txt`
+      const filePath = path.join(logsDir, filename)
+
+      const content = args
+         .map((arg) => {
+            if (typeof arg === 'object') {
+               return util.inspect(arg, { colors: false, depth: 10 })
+            }
+            return arg.toString()
+         })
+         .join(' ')
+
+      const logEntry = `[${level.toUpperCase()}] [${new Date().toISOString()}] ${content}\n`
+
+      fs.appendFileSync(filePath, logEntry)
    }
-
-   const dateStamp = new Date().toISOString().slice(0, 10) // YYYY-MM-DD
-   const filename = `log-${dateStamp}.txt`
-   const filePath = path.join(logsDir, filename)
-
-   const content = args
-      .map((arg) => {
-         if (typeof arg === 'object') {
-            return util.inspect(arg, { colors: false, depth: 10 })
-         }
-         return arg.toString()
-      })
-      .join(' ')
-
-   const logEntry = `[${level.toUpperCase()}] [${new Date().toISOString()}] ${content}\n`
-
-   fs.appendFileSync(filePath, logEntry)
 }
 
 export function logMessage(level: LogLevel, ...args: any[]) {
@@ -54,7 +56,7 @@ export function logMessage(level: LogLevel, ...args: any[]) {
    const coloredLevel = color(`[${level.toUpperCase()}]`)
    const formattedArgs = args.map((arg) => {
       if (typeof arg === 'object') {
-         return util.inspect(arg, { colors: true, depth: 4 })
+         return util.inspect(arg, { colors: true, depth: 10 })
       }
       return arg
    })

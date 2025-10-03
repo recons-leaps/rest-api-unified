@@ -23,7 +23,8 @@ export const config = {
       tj_user_id: 'U088DSKB9NJ',
    },
    logPath: './logs/',
-
+   loggingEnabled: false,
+   promptFile: './src/config/agents/ergo.md',
    processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
-   cronSchedule: '*/10 * * * * *', // Cron schedule for periodic message checker
+   cronSchedule: '*/1 * * * * *', // Cron schedule for periodic message checker
 }

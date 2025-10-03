@@ -5,8 +5,10 @@ import {
 import GoogleGenAIClient from './GoogleGenAIClient'
 import { LogLevel, print } from '../utils/logger'
 import { Message } from '../data'
+import { loadTools, getToolDefinitions } from '../utils/toolRegistry'
 
 export type UnifiedClientProvider = 'azure' | 'google' | 'auto'
+export type UnifiedToolCallMode = 'auto' | 'required' | 'none'
 
 export type UnifiedChatMessage = Message
 
@@ -23,6 +25,7 @@ export type UnifiedClientOptions = {
    google?: { apiKey?: string; model?: string }
    inject?: { azure?: AzureOpenAIClient; google?: GoogleGenAIClient }
    verbose?: boolean
+   toolCallMode?: UnifiedToolCallMode
 }
 
 export type UnifiedClientErrorOptions = {
@@ -89,13 +92,20 @@ export class UnifiedAIClient {
    // cache of registered tools (basic record)
    private registeredTools: any[] = []
    // stored tool call mode
-   private toolCallMode?: any
+   private toolCallMode?: UnifiedToolCallMode
 
    constructor(opts: UnifiedClientOptions = {}) {
       this.opts = opts
       this.injected = opts.inject
       this.provider = this.resolveProvider(opts.provider)
       this.verbose = Boolean(opts.verbose)
+      this.toolCallMode = opts.toolCallMode
+      this.initializeTools()
+   }
+
+   private async initializeTools(): Promise<void> {
+      // Load tools but do not register them automatically
+      await loadTools()
    }
 
    private resolveProvider(
@@ -111,7 +121,7 @@ export class UnifiedAIClient {
       )
       if (hasAzure && !hasGoogle) return 'azure'
       if (hasGoogle && !hasAzure) return 'google'
-      if (hasAzure && hasGoogle) return 'azure'
+      if (hasAzure && hasGoogle) return 'google'
 
       // Fallback to explicit override env vars (legacy AI_PROVIDER or AIML_PROVIDER)
       const envProv =
@@ -147,7 +157,7 @@ export class UnifiedAIClient {
       const googleOpts = this.opts.google ?? {}
       this.googleClient = new GoogleGenAIClient({
          apiKey: googleOpts.apiKey,
-         model: googleOpts.model,
+         model: googleOpts.model ?? process.env.GOOGLE_MODEL,
       })
       try {
          ;(this.googleClient as any).verbose = this.verbose
@@ -256,49 +266,8 @@ export class UnifiedAIClient {
     * ToolDef shape is intentionally loose here; provider clients will validate.
     */
    async registerTools(toolDefs: any[], mode?: any): Promise<void> {
-      // Basic dedupe by name
-      const newOnes = (toolDefs ?? []).filter(
-         (t) => !this.registeredTools.some((r) => r.name === t.name)
-      )
-      if (newOnes.length === 0) return
-      this.registeredTools.push(...newOnes)
-      this.toolCallMode = mode // Store the mode
-
-      const provider =
-         this.provider === 'auto'
-            ? this.detectProviderAtRuntime()
-            : this.provider
-      if (provider === 'google') {
-         const g = await this.initGoogle()
-         if (typeof (g as any).registerTools === 'function') {
-            try {
-               await (g as any).registerTools(newOnes, mode)
-            } catch (e) {
-               throw new UnifiedClientError({
-                  message: 'Google client registerTools failed',
-                  cause: e,
-                  provider: 'google',
-               })
-            }
-         }
-         return
-      }
-
-      if (provider === 'azure') {
-         const a = await this.initAzure()
-         if (typeof (a as any).registerTools === 'function') {
-            try {
-               await (a as any).registerTools(newOnes, mode)
-            } catch (e) {
-               throw new UnifiedClientError({
-                  message: 'Azure client registerTools failed',
-                  cause: e,
-                  provider: 'azure',
-               })
-            }
-         }
-         return
-      }
+      // This method is now a no-op, as tools are passed with each request.
+      return
    }
 
    async textCompletion(
@@ -337,15 +306,26 @@ export class UnifiedAIClient {
       })
    }
 
-   async createCompletion(req: any): Promise<UnifiedCompletionResult> {
+   async createCompletion(
+      req: any & { toolCallMode?: UnifiedToolCallMode }
+   ): Promise<UnifiedCompletionResult> {
       const provider =
          this.provider === 'auto'
             ? this.detectProviderAtRuntime()
             : this.provider
+      const mode = req.toolCallMode ?? this.toolCallMode
 
       if (provider === 'azure') {
          const a = await this.initAzure()
-         const res = await a.createCompletion(req)
+         // Pass the tools with the request
+         const azureOptions: any = {
+            ...req,
+            tools: getToolDefinitions(),
+         }
+         if (mode && mode !== 'auto') {
+            azureOptions.tool_choice = mode
+         }
+         const res = await a.createCompletion(azureOptions)
          const tools: Array<{ name: string; args?: any; raw?: any }> = []
          try {
             const raw = res?.raw ?? res
@@ -377,11 +357,85 @@ export class UnifiedAIClient {
                role: m.role,
                content: m.content,
             }))
+
+            let toolConfig: any
+            if (mode) {
+               toolConfig = {
+                  functionCallingConfig: {
+                     mode: mode === 'required' ? 'ANY' : mode.toUpperCase(),
+                  },
+               }
+            }
+
             const gres = await (g as any).chatCompletion(gmsgs, {
                maxTokens: req.maxTokens,
                temperature: req.temperature,
+               tools: getToolDefinitions(),
+               toolConfig,
             })
-            return { content: gres.text, text: gres.text, raw: gres.raw }
+            const tools: Array<{ name: string; args?: any; raw?: any }> = []
+            try {
+               const raw = gres?.raw ?? gres
+               const choices = raw?.choices ?? []
+               for (const c of choices) {
+                  const fn = c?.message?.function_call ?? c?.function_call
+                  if (fn && fn.name) {
+                     let args = undefined
+                     try {
+                        if (typeof fn.arguments === 'string')
+                           args = JSON.parse(fn.arguments)
+                        else args = fn.arguments
+                     } catch (e) {
+                        args = fn.arguments
+                     }
+                     tools.push({ name: fn.name, args, raw: fn })
+                  }
+               }
+            } catch (e) {
+               /* ignore */
+            }
+
+            // Fallback for <execute_tool> tags
+            if (gres.text) {
+               const toolRegex = /<execute_tool>([\s\S]*?)<\/execute_tool>/g
+               let match
+               const newContentParts = []
+               let lastIndex = 0
+
+               while ((match = toolRegex.exec(gres.text)) !== null) {
+                  newContentParts.push(gres.text.substring(lastIndex, match.index))
+                  lastIndex = toolRegex.lastIndex
+
+                  try {
+                     let jsonString = match[1].trim()
+                     jsonString = jsonString
+                        .replace(/^```(json)?\s*/, '')
+                        .replace(/\s*```$/, '')
+                        .trim()
+
+                     const toolData = JSON.parse(jsonString)
+
+                     if (toolData.tool_name) {
+                        const toolName = toolData.tool_name
+                        delete toolData.tool_name
+                        tools.push({
+                           name: toolName,
+                           args: toolData,
+                           raw: match[0],
+                        })
+                     }
+                  } catch (e) {
+                     newContentParts.push(match[0])
+                  }
+               }
+               newContentParts.push(gres.text.substring(lastIndex))
+               gres.text = newContentParts.join('').trim()
+               if (gres.content) {
+                  gres.content = gres.text
+               }
+            }
+
+            return { content: gres.text, text: gres.text, raw: gres.raw, tools }
          } else {
             const prompt = String(req.prompt ?? '')
             const gres = await g.textCompletion(prompt, {
@@ -409,7 +463,7 @@ export class UnifiedAIClient {
       )
       if (hasAzure && !hasGoogle) return 'azure'
       if (hasGoogle && !hasAzure) return 'google'
-      if (hasAzure && hasGoogle) return 'azure'
+      if (hasAzure && hasGoogle) return 'google'
       throw new UnifiedClientError({
          message:
             'UnifiedAIClient: provider=auto but no provider-specific env vars found. Set options.provider or AI_PROVIDER.',

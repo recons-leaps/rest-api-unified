@@ -1,5 +1,7 @@
+import { ObjectId } from 'mongodb'
+
 // User type capturing identity and role
-export type UserType = 'assistant' | 'user'
+export type UserType = 'assistant' | 'user' | 'system' | 'tool'
 
 export interface SlackUser {
    userId: string
@@ -18,22 +20,26 @@ export interface User {
 // Supported platforms enumeration
 export type Platform = 'slack' | 'discord' | 'microsoft-teams' | 'other'
 
+// Define sender and recipient types for clarity in the Message interface
+export type Sender = { type: 'assistant' } | User
+export type Recipient = User
+
 // Message type capturing flexible, multi-platform messaging data
 export interface Message {
-   id?: string // DB document id
-   platform: Platform // Source platform
-   messageId?: string // Platform message id
-   threadId?: string // Thread/conversation id
-   channelId?: string // Channel/conversation id
-   sender: User // Message sender
-   recipients: User[] // One or more recipients
-   role: UserType // Role for LLM context: 'assistant' | 'user'
-   content: string // Message content text
-   timestamp: Date // When message was sent
+   id?: string // Optional DB id
+   _id?: ObjectId
+   sender: Sender
+   recipients: Recipient[]
+   role: 'user' | 'assistant' | 'system' | 'tool'
+   content: string
+   timestamp: Date
+   processedBy?: string[]
    rawEvent?: any // Original platform event JSON for audit
+   platform: Platform
    platformData?: Record<string, any> // Parsed platform-specific details
    metadata?: Record<string, any> // Additional flags or properties
-   processedBy?: string[] // List of model/agent names that have processed this message
+   threadId?: string
+   channelId?: string
 }
 
 // Memory type for persistent agent context data managed independently

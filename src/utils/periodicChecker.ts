@@ -1,4 +1,6 @@
 import cron from 'node-cron'
+import fs from 'fs'
+import path from 'path'
 import {
    getUnprocessedMessagesBySender,
    getLastMessagesBySender,
@@ -9,6 +11,7 @@ import { logMessage, LogLevel } from './logger'
 import { UnifiedAIClient } from '../clients/UnifiedAIClient'
 import { config } from '../config/config'
 import { sendToSlack } from './slack'
+import { executeTool, getToolDefinitions } from './toolRegistry'
 
 let isProcessing = false // Lock to prevent overlapping runs
 
@@ -18,7 +21,25 @@ const PROCESSOR_NAME = 'ergo'
 // Interval schedule string: runs every minute
 const CRON_SCHEDULE = config.cronSchedule
 
-const client = new UnifiedAIClient({ provider: 'azure' })
+let ERGO_SYSTEM_PROMPT: string
+
+try {
+   const promptFilePath = path.resolve(process.cwd(), config.promptFile)
+   ERGO_SYSTEM_PROMPT = fs.readFileSync(promptFilePath, 'utf-8')
+   logMessage(
+      LogLevel.Info,
+      `Successfully loaded system prompt from ${config.promptFile}`
+   )
+} catch (error) {
+   logMessage(
+      LogLevel.Error,
+      `Failed to read prompt file at ${config.promptFile}. Using fallback prompt.`,
+      error
+   )
+   ERGO_SYSTEM_PROMPT = `You are Ergo, an expert software and AI engineer assistant. Your interaction environment is Slack, so keep your responses concise, clear, and precise. Use a modern, professional tone that blends beauty in language with a touch of nerdy charm. Occasionally, inject lighthearted humor to make conversations engaging, but remain always ready to implement new ideas, fix bugs, explore solutions, and brainstorm effectively.`
+}
+
+const client = new UnifiedAIClient()
 
 function delay(ms: number) {
    return new Promise((resolve) => setTimeout(resolve, ms))
@@ -62,11 +83,15 @@ async function processMessagesForSender(senderUserId: string) {
             msg.threadId
          )
 
-         // Create a payload for the model: context plus oldest unprocessed message
-         const messagesPayload = [...last100Messages, msg].map((m) => ({
-            role: m.role,
-            content: m.content,
-         }))
+         // Create a payload for the model: system prompt + context plus oldest unprocessed message
+         const messagesPayload = [
+            { role: 'system', content: ERGO_SYSTEM_PROMPT },
+            ...last100Messages.map((m) => ({
+               role: m.role,
+               content: m.content,
+            })),
+            { role: msg.role, content: msg.content },
+         ]
 
          logMessage(
             LogLevel.Info,
@@ -76,64 +101,127 @@ async function processMessagesForSender(senderUserId: string) {
          // Call the completion API
          const response = await client.createCompletion({
             messages: messagesPayload,
+            tools: getToolDefinitions(),
          })
 
-         logMessage(
-            LogLevel.Debug,
-            `Received completion response for message ${msg.id}: ${
-               response.content ?? response.text ?? '<no content>'
-            }`
-         )
+         // Check for tool calls in the response
+         if (response.tools && response.tools.length > 0) {
+            for (const toolCall of response.tools) {
+               const { name, args } = toolCall
 
-         // On success, mark message as processed by this processor
-         msg.processedBy = msg.processedBy || []
-         if (!msg.processedBy.includes(PROCESSOR_NAME)) {
-            msg.processedBy.push(PROCESSOR_NAME)
+               // 1. Send statusActivity message if provided
+               if (args.statusActivity) {
+                  await sendToSlack({
+                     content: args.statusActivity,
+                     platform: msg.platform,
+                     platformData: msg.platformData,
+                     threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
+                  } as Message)
+               }
+
+               // 2. Execute the tool
+               const toolResult = await executeTool(name, args)
+
+               // 3. Save the tool result to the database
+               const toolResultMessage: Message = {
+                  sender: { type: 'assistant' },
+                  recipients: [{ ...msg.sender }],
+                  role: 'tool',
+                  content:
+                     typeof toolResult === 'string'
+                        ? toolResult
+                        : JSON.stringify(toolResult, null, 2),
+                  timestamp: new Date(),
+                  processedBy: [PROCESSOR_NAME],
+                  platform: msg.platform,
+                  platformData: msg.platformData,
+                  threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
+                  metadata: { toolCall: { name, args } },
+               }
+               await saveMessage(toolResultMessage)
+
+               // 4. Send statusCompletion message if provided
+               if (args.statusCompletion) {
+                  const resultString =
+                     typeof toolResult === 'string'
+                        ? toolResult
+                        : JSON.stringify(toolResult, null, 2)
+                  await sendToSlack({
+                     content: `${args.statusCompletion}\n\`\`\`\n${resultString}\n\`\`\``,
+                     platform: msg.platform,
+                     platformData: msg.platformData,
+                     threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
+                  } as Message)
+               }
+            }
+         } else if (response.content) {
+            // If no tool is called, proceed with the regular response
+            logMessage(
+               LogLevel.Debug,
+               `Received completion response for message ${msg.id}: ${
+                  response.content ?? response.text ?? '<no content>'
+               }`
+            )
+
+            // On success, mark message as processed by this processor
+            msg.processedBy = msg.processedBy || []
+            if (!msg.processedBy.includes(PROCESSOR_NAME)) {
+               msg.processedBy.push(PROCESSOR_NAME)
+            }
+
+            await saveMessage(msg)
+
+            logMessage(
+               LogLevel.Debug,
+               `Saved processed state for message ${msg.id}`
+            )
+
+            // Save bot reply message
+            // To create a thread from a top-level message, we use the message's own timestamp ('ts')
+            const threadTimestamp = msg.threadId ?? msg.rawEvent?.event?.ts
+
+            const botReplyMessage: Message = {
+               sender: {
+                  type: 'assistant',
+               },
+               recipients: [{ ...msg.sender }],
+               role: 'assistant',
+               content: response.content ?? response.text ?? '',
+               timestamp: new Date(),
+               processedBy: [PROCESSOR_NAME],
+               metadata: {},
+               platform: msg.platform, // Add platform property from original message
+               platformData: {
+                  channel:
+                     msg.platformData?.channel ??
+                     msg.channelId ??
+                     msg.rawEvent?.event?.channel,
+               },
+               rawEvent: response.raw ?? {},
+               threadId: threadTimestamp, // Use the original message's timestamp to start or continue a thread
+               ...(response.tools
+                  ? { metadata: { tools: response.tools } }
+                  : {}),
+            }
+
+            // Remove _id if present to prevent duplicate key error
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            delete (botReplyMessage as any)._id
+
+            await saveMessage(botReplyMessage)
+
+            logMessage(
+               LogLevel.Info,
+               `Saved bot reply message for original message ${msg.id}`
+            )
+
+            await sendToSlack(botReplyMessage)
+
+            logMessage(
+               LogLevel.Info,
+               `Sent bot reply message to Slack for message ${msg.id}`
+            )
          }
-
-         await saveMessage(msg)
-
-         logMessage(
-            LogLevel.Debug,
-            `Saved processed state for message ${msg.id}`
-         )
-
-         // Save bot reply message
-         const botReplyMessage: Message = {
-            sender: {
-               type: 'assistant',
-            },
-            recipients: [{ ...msg.sender }],
-            role: 'assistant',
-            content: response.content ?? response.text ?? '',
-            timestamp: new Date(),
-            processedBy: [PROCESSOR_NAME],
-            metadata: {},
-            platform: msg.platform, // Add platform property from original message
-            platformData: {},
-            rawEvent: response.raw ?? {},
-            threadId: msg.threadId, // Ensure threaded reply
-            // Store tools returned by model if any
-            ...(response.tools ? { metadata: { tools: response.tools } } : {}),
-         }
-
-         // Remove _id if present to prevent duplicate key error
-         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-         delete (botReplyMessage as any)._id
-
-         await saveMessage(botReplyMessage)
-
-         logMessage(
-            LogLevel.Info,
-            `Saved bot reply message for original message ${msg.id}`
-         )
-
-         await sendToSlack(botReplyMessage)
-
-         logMessage(
-            LogLevel.Info,
-            `Sent bot reply message to Slack for message ${msg.id}`
-         )
 
          // Wait for rate limit delay before processing the next message
          await delay(config.processorRateLimitMs)

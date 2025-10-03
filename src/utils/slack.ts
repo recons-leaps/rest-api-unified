@@ -6,21 +6,40 @@ import { logMessage, LogLevel } from './logger'
 const slackToken = process.env.SLACK_BOT_TOKEN || ''
 const slackClient = new WebClient(slackToken)
 
+// Helper to validate Slack timestamp format
+function isValidSlackTs(ts: unknown): boolean {
+   if (typeof ts !== 'string') return false
+   // Slack ts is typically a float string with format "1234567890.123456"
+   return /^\d{10}\.\d{6}$/.test(ts)
+}
+
 export async function sendToSlack(message: Message): Promise<void> {
    try {
-      // Determine the channel and thread to post in
-      // Default to general channel from config if none available
+      // Fallback to config.slack.channels.general for default channel
       const channel =
-         message.platformData?.channelId ||
-         message.channelId ||
-         config.slack.channels.general
-      const threadTs = message.threadId || undefined // Use message.threadId for threading
+         message.platformData?.channel ?? config.slack.channels.general
+      if (!channel) {
+         logMessage(LogLevel.Error, 'Slack channel not configured')
+         return
+      }
 
-      await slackClient.chat.postMessage({
+      // Validate threadId for thread_ts usage
+      const thread_ts = isValidSlackTs(message.threadId)
+         ? message.threadId
+         : undefined // Use message.threadId for threading
+
+      const res = await slackClient.chat.postMessage({
          channel: channel,
          text: message.content,
-         thread_ts: threadTs,
+         thread_ts, // Only set if valid
       })
+
+      if (!res.ok) {
+         logMessage(
+            LogLevel.Error,
+            `Slack API error: ${res.error ?? 'unknown error'}`
+         )
+      }
 
       logMessage(LogLevel.Info, `Sent message to Slack channel ${channel}`)
    } catch (error) {

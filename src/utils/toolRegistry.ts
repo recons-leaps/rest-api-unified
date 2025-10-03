@@ -1,0 +1,113 @@
+import fs from 'fs'
+import path from 'path'
+import { logMessage, LogLevel } from './logger'
+
+export interface Tool {
+   name: string
+   definition: any // JSON schema for the tool definition
+   execute: (args: any) => Promise<any>
+}
+
+const tools: Tool[] = []
+let toolsLoaded = false
+
+/**
+ * Scans the tools directory, imports each tool, and registers it.
+ * This function is idempotent and will only load tools once.
+ */
+export async function loadTools(): Promise<Tool[]> {
+   if (toolsLoaded) {
+      return tools
+   }
+
+   const toolsDir = path.resolve(process.cwd(), 'src/config/agents/tools')
+   logMessage(LogLevel.Info, `Loading tools from: ${toolsDir}`)
+
+   try {
+      const toolFiles = fs
+         .readdirSync(toolsDir)
+         .filter((file) => file.endsWith('.ts'))
+
+      for (const file of toolFiles) {
+         const toolName = path.basename(file, '.ts')
+         try {
+            const toolModule = await import(path.join(toolsDir, file))
+            const execute = toolModule[toolName]
+            const definition = toolModule.definition
+
+            if (
+               typeof execute === 'function' &&
+               definition &&
+               definition.name
+            ) {
+               tools.push({
+                  name: definition.name,
+                  definition,
+                  execute,
+               })
+               logMessage(
+                  LogLevel.Info,
+                  `Successfully loaded tool: ${definition.name}`
+               )
+            } else {
+               logMessage(
+                  LogLevel.Info,
+                  `Tool ${toolName} from ${file} is missing its function export or a valid 'definition' export.`
+               )
+            }
+         } catch (error) {
+            logMessage(
+               LogLevel.Error,
+               `Error loading tool from ${file}:`,
+               error
+            )
+         }
+      }
+   } catch (error: any) {
+      // If the directory doesn't exist, it's not a critical error.
+      if (error.code === 'ENOENT') {
+         logMessage(
+            LogLevel.Info,
+            `Tools directory not found at ${toolsDir}. No tools will be loaded.`
+         )
+      } else {
+         logMessage(
+            LogLevel.Error,
+            `Error reading tools directory at ${toolsDir}:`,
+            error
+         )
+      }
+   }
+
+   toolsLoaded = true
+   return tools
+}
+
+/**
+ * Returns the JSON schema definitions for all loaded tools.
+ */
+export function getToolDefinitions(): any[] {
+   return tools.map((tool) => tool.definition)
+}
+
+/**
+ * Executes a tool by name with the given arguments.
+ * @param name The name of the tool to execute.
+ * @param args The arguments to pass to the tool.
+ * @returns The result of the tool's execution.
+ */
+export async function executeTool(name: string, args: any): Promise<any> {
+   const tool = tools.find((t) => t.name === name)
+   if (!tool) {
+      const errorMsg = `Tool not found: ${name}`
+      logMessage(LogLevel.Error, errorMsg)
+      return { error: errorMsg }
+   }
+   try {
+      return await tool.execute(args)
+   } catch (error) {
+      const errorMsg = `Error executing tool ${name}:`
+      logMessage(LogLevel.Error, errorMsg, error)
+      return { error: errorMsg, details: error }
+   }
+}
