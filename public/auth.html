@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Sudo Authentication</title>
+   </head>
+   <body>
+      <h1>Sudo Password Required</h1>
+      <form id="passwordForm">
+         <label for="password">Password:</label>
+         <input type="password" id="password" name="password" required />
+         <button type="submit">Submit</button>
+      </form>
+      <script>
+         document
+            .getElementById('passwordForm')
+            .addEventListener('submit', async (event) => {
+               event.preventDefault()
+               const password = document.getElementById('password').value
+               const response = await fetch('/auth/sudo', {
+                  method: 'POST',
+                  headers: {
+                     'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({ password }),
+               })
+               if (response.ok) {
+                  alert('Password submitted successfully.')
+                  window.close()
+               } else {
+                  alert('Failed to submit password.')
+               }
+            })
+      </script>
+   </body>
+</html>

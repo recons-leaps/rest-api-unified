@@ -1,5 +1,6 @@
 import { exec } from 'child_process'
 import { promisify } from 'util'
+import { waitForSudoPassword } from '../../../routes/auth/sudo'
 
 const execAsync = promisify(exec)
 
@@ -43,6 +44,33 @@ export async function run_in_terminal({
 }: {
    command: string
 }): Promise<string> {
+   if (command.trim().startsWith('sudo')) {
+      console.log('Sudo command detected. Waiting for remote authentication...')
+      // Here you would trigger the UI to open.
+      // For now, we'll just log to the console.
+      console.log('Please go to the web interface to enter the sudo password.')
+
+      const password = await waitForSudoPassword()
+      const commandWithPassword = `echo ${password} | sudo -S ${command.replace(
+         'sudo',
+         ''
+      )}`
+
+      try {
+         const { stdout, stderr } = await execAsync(commandWithPassword)
+         let result = ''
+         if (stdout) {
+            result += `Stdout:\n${stdout}`
+         }
+         if (stderr) {
+            result += `\nStderr:\n${stderr}`
+         }
+         return result.trim()
+      } catch (error: any) {
+         return `Error executing command: ${error.message}`
+      }
+   }
+
    try {
       const { stdout, stderr } = await execAsync(command)
       let result = ''

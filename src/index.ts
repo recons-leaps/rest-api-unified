@@ -6,6 +6,7 @@ import path from 'path'
 import { config } from './config/config'
 import { exec } from 'child_process'
 import messagesRouter from './routes/messages'
+import authRouter from './routes/auth'
 import { loggingMiddleware } from './middleware/logging'
 import { logMessage, LogLevel } from './utils/logger'
 import { prepopulateDatabase } from './data/prepopulate'
@@ -17,6 +18,7 @@ import { Message } from './types/database'
 const app: Application = express()
 
 app.use(express.json())
+app.use(express.static('public'))
 app.use(loggingMiddleware)
 
 // Basic route for health check
@@ -31,6 +33,9 @@ app.get('/', (req: Request, res: Response) => {
 
 // Mount messages router at /messages
 app.use('/messages', messagesRouter)
+
+// Mount auth router at /auth
+app.use('/auth', authRouter)
 
 // Define interface for startup scripts
 interface StartupScript {

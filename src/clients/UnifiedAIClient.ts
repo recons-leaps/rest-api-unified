@@ -100,7 +100,10 @@ export class UnifiedAIClient {
       this.provider = this.resolveProvider(opts.provider)
       this.verbose = Boolean(opts.verbose)
       this.toolCallMode = opts.toolCallMode
-      this.initializeTools()
+   }
+
+   async init(): Promise<void> {
+      await this.initializeTools()
    }
 
    private async initializeTools(): Promise<void> {
@@ -403,7 +406,9 @@ export class UnifiedAIClient {
                let lastIndex = 0
 
                while ((match = toolRegex.exec(gres.text)) !== null) {
-                  newContentParts.push(gres.text.substring(lastIndex, match.index))
+                  newContentParts.push(
+                     gres.text.substring(lastIndex, match.index)
+                  )
                   lastIndex = toolRegex.lastIndex
 
                   try {
@@ -429,9 +434,14 @@ export class UnifiedAIClient {
                   }
                }
                newContentParts.push(gres.text.substring(lastIndex))
-               gres.text = newContentParts.join('').trim()
-               if (gres.content) {
-                  gres.content = gres.text
+               const newText = newContentParts.join('').trim()
+
+               // Only update if changes were made
+               if (tools.length > 0 && newText !== gres.text) {
+                  gres.text = newText
+                  if (gres.content) {
+                     gres.content = newText
+                  }
                }
             }
 

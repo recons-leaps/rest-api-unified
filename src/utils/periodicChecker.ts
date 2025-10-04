@@ -40,6 +40,7 @@ try {
 }
 
 const client = new UnifiedAIClient()
+client.init()
 
 function delay(ms: number) {
    return new Promise((resolve) => setTimeout(resolve, ms))
@@ -120,6 +121,7 @@ async function processMessagesForSender(senderUserId: string) {
                }
 
                // 2. Execute the tool
+               logMessage(LogLevel.Info, `Executing tool: ${name}`, args)
                const toolResult = await executeTool(name, args)
 
                // 3. Save the tool result to the database
@@ -154,7 +156,8 @@ async function processMessagesForSender(senderUserId: string) {
                   } as Message)
                }
             }
-         } else if (response.content) {
+         }
+         if (response.content) {
             // If no tool is called, proceed with the regular response
             logMessage(
                LogLevel.Debug,
