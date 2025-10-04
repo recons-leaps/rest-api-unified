@@ -28,6 +28,8 @@ export type Recipient = User
 export interface Message {
    id?: string // Optional DB id
    _id?: ObjectId
+   isProcessing?: boolean
+   processingStartedAt?: Date
    sender: Sender
    recipients: Recipient[]
    role: 'user' | 'assistant' | 'system' | 'tool'

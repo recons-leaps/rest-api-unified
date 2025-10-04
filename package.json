@@ -1,6 +1,6 @@
 {
    "name": "@ergo/data",
-   "version": "1.0.0",
+   "version": "0.7.8",
    "main": "dist/data/index.js",
    "types": "dist/data/index.d.ts",
    "files": [
@@ -11,7 +11,8 @@
    "scripts": {
       "build": "tsc",
       "start": "node dist/index.js",
-      "dev": "ts-node-dev --respawn --transpile-only --watch src/config/agents src/index.ts"
+      "dev": "ts-node-dev --respawn --transpile-only --watch src/config/agents src/index.ts",
+      "prompt": "ts-node scripts/generate-prompt.ts"
    },
    "dependencies": {
       "@azure/identity": "^4.12.0",

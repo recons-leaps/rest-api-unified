@@ -11,7 +11,10 @@ import { loggingMiddleware } from './middleware/logging'
 import { logMessage, LogLevel } from './utils/logger'
 import { prepopulateDatabase } from './data/prepopulate'
 import { connectToMongo } from './data'
-import { startPeriodicChecker } from './utils/periodicChecker'
+import {
+   startPeriodicChecker,
+   isPeriodicCheckerProcessing,
+} from './utils/periodicChecker'
 import { sendToSlack } from './utils/slack'
 import { Message } from './types/database'
 
@@ -146,3 +149,24 @@ const startServer = async () => {
 }
 
 startServer()
+
+const gracefulShutdown = async () => {
+   logMessage(LogLevel.Info, 'Starting graceful shutdown...')
+
+   // Wait for the periodic checker to finish processing
+   if (isPeriodicCheckerProcessing()) {
+      logMessage(LogLevel.Info, 'Waiting for periodic checker to finish...')
+      // You might want to add a timeout here to prevent waiting indefinitely
+      while (isPeriodicCheckerProcessing()) {
+         await new Promise((resolve) => setTimeout(resolve, 1000))
+      }
+      logMessage(LogLevel.Info, 'Periodic checker finished.')
+   }
+
+   // You can add other cleanup tasks here, like closing the MongoDB connection
+   process.exit(0)
+}
+
+// Listen for shutdown signals
+process.on('SIGTERM', gracefulShutdown)
+process.on('SIGINT', gracefulShutdown)

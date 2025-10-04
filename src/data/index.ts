@@ -119,6 +119,48 @@ export async function getUnprocessedMessagesBySender(
       .toArray()
 }
 
+export async function getAndMarkNextUnprocessedMessage(
+   senderSlackId: string,
+   processorName: string
+): Promise<Message | null> {
+   const database = await connectToMongo()
+   const collection = database.collection<Message>('messages')
+   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000)
+
+   const query = {
+      'sender.slack': senderSlackId,
+      '$and': [
+         {
+            $or: [
+               { processedBy: { $exists: false } },
+               {
+                  processedBy: {
+                     $not: { $elemMatch: { $eq: processorName } },
+                  },
+               },
+            ],
+         },
+         {
+            $or: [
+               { isProcessing: { $ne: true } },
+               { processingStartedAt: { $lt: fiveMinutesAgo } }, // Re-process if stuck for 5+ mins
+            ],
+         },
+      ],
+   }
+
+   const update = {
+      $set: { isProcessing: true, processingStartedAt: new Date() },
+   }
+
+   const result = await collection.findOneAndUpdate(query, update, {
+      sort: { timestamp: 1 }, // Process the oldest message first
+      returnDocument: 'after',
+   })
+
+   return result.value
+}
+
 export async function getLastMessagesBySender(
    senderSlackId: string,
    limit = 100,
@@ -126,9 +168,12 @@ export async function getLastMessagesBySender(
 ): Promise<Message[]> {
    const database = await connectToMongo()
    const collection = database.collection<Message>('messages')
-   const query: any = { 'sender.slack': senderSlackId }
+   const query: any = {}
    if (threadId) {
       query.threadId = threadId
+   } else {
+      // If there's no threadId, we'll just get the last messages from this sender
+      query['sender.slack'] = senderSlackId
    }
    return collection.find(query).sort({ timestamp: -1 }).limit(limit).toArray()
 }

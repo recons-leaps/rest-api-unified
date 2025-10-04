@@ -46,3 +46,42 @@ export async function sendToSlack(message: Message): Promise<void> {
       logMessage(LogLevel.Error, 'Error sending message to Slack', error)
    }
 }
+
+export async function sendBlockKitMessage(
+   channel: string,
+   blocks: any[],
+   fallbackText: string,
+   thread_ts?: string
+): Promise<void> {
+   try {
+      if (!channel) {
+         logMessage(LogLevel.Error, 'Slack channel not configured')
+         return
+      }
+
+      const res = await slackClient.chat.postMessage({
+         channel,
+         blocks,
+         text: fallbackText,
+         thread_ts,
+      })
+
+      if (!res.ok) {
+         logMessage(
+            LogLevel.Error,
+            `Slack API error: ${res.error ?? 'unknown error'}`
+         )
+      }
+
+      logMessage(
+         LogLevel.Info,
+         `Sent Block Kit message to Slack channel ${channel}`
+      )
+   } catch (error) {
+      logMessage(
+         LogLevel.Error,
+         'Error sending Block Kit message to Slack',
+         error
+      )
+   }
+}

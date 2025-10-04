@@ -56,23 +56,7 @@ export async function run_in_terminal({
          ''
       )}`
 
-      try {
-         const { stdout, stderr } = await execAsync(commandWithPassword)
-         let result = ''
-         if (stdout) {
-            result += `Stdout:\n${stdout}`
-         }
-         if (stderr) {
-            result += `\nStderr:\n${stderr}`
-         }
-         return result.trim()
-      } catch (error: any) {
-         return `Error executing command: ${error.message}`
-      }
-   }
-
-   try {
-      const { stdout, stderr } = await execAsync(command)
+      const { stdout, stderr } = await execAsync(commandWithPassword)
       let result = ''
       if (stdout) {
          result += `Stdout:\n${stdout}`
@@ -81,7 +65,15 @@ export async function run_in_terminal({
          result += `\nStderr:\n${stderr}`
       }
       return result.trim()
-   } catch (error: any) {
-      return `Error executing command: ${error.message}`
    }
+
+   const { stdout, stderr } = await execAsync(command)
+   let result = ''
+   if (stdout) {
+      result += `Stdout:\n${stdout}`
+   }
+   if (stderr) {
+      result += `\nStderr:\n${stderr}`
+   }
+   return result.trim()
 }

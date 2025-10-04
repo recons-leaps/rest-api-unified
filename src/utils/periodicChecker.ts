@@ -5,6 +5,7 @@ import {
    getUnprocessedMessagesBySender,
    getLastMessagesBySender,
    saveMessage,
+   getAndMarkNextUnprocessedMessage,
 } from '../data'
 import { Message } from '../types/database'
 import { logMessage, LogLevel } from './logger'
@@ -12,32 +13,17 @@ import { UnifiedAIClient } from '../clients/UnifiedAIClient'
 import { config } from '../config/config'
 import { sendToSlack } from './slack'
 import { executeTool, getToolDefinitions } from './toolRegistry'
+import { interpolatePrompt } from './promptInterpolator'
 
 let isProcessing = false // Lock to prevent overlapping runs
+
+export const isPeriodicCheckerProcessing = () => isProcessing
 
 // User/agent name to check processing for
 const PROCESSOR_NAME = 'ergo'
 
 // Interval schedule string: runs every minute
 const CRON_SCHEDULE = config.cronSchedule
-
-let ERGO_SYSTEM_PROMPT: string
-
-try {
-   const promptFilePath = path.resolve(process.cwd(), config.promptFile)
-   ERGO_SYSTEM_PROMPT = fs.readFileSync(promptFilePath, 'utf-8')
-   logMessage(
-      LogLevel.Info,
-      `Successfully loaded system prompt from ${config.promptFile}`
-   )
-} catch (error) {
-   logMessage(
-      LogLevel.Error,
-      `Failed to read prompt file at ${config.promptFile}. Using fallback prompt.`,
-      error
-   )
-   ERGO_SYSTEM_PROMPT = `You are Ergo, an expert software and AI engineer assistant. Your interaction environment is Slack, so keep your responses concise, clear, and precise. Use a modern, professional tone that blends beauty in language with a touch of nerdy charm. Occasionally, inject lighthearted humor to make conversations engaging, but remain always ready to implement new ideas, fix bugs, explore solutions, and brainstorm effectively.`
-}
 
 const client = new UnifiedAIClient()
 client.init()
@@ -46,32 +32,121 @@ function delay(ms: number) {
    return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+async function handleToolCall(
+   toolCall: { name: string; args: any },
+   msg: Message,
+   processorName: string
+) {
+   const { name, args } = toolCall
+
+   // Inject channel and thread_ts from the original message into the tool args
+   args.channel =
+      msg.platformData?.channel ?? msg.channelId ?? msg.rawEvent?.event?.channel
+   args.thread_ts = msg.threadId ?? msg.rawEvent?.event?.ts
+
+   // 1. Send statusActivity message if provided
+   if (args.statusActivity) {
+      await sendToSlack({
+         content: args.statusActivity,
+         platform: msg.platform,
+         platformData: msg.platformData,
+         threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
+      } as Message)
+   }
+
+   let resultString: string
+
+   try {
+      // 2. Execute the tool
+      logMessage(LogLevel.Info, `Executing tool: ${name}`, args)
+      const toolResult = await executeTool(name, args)
+
+      resultString =
+         toolResult === undefined
+            ? 'Tool executed successfully with no return value.'
+            : typeof toolResult === 'string'
+            ? toolResult
+            : JSON.stringify(toolResult, null, 2)
+   } catch (error) {
+      logMessage(LogLevel.Error, `Error executing tool: ${name}`, error)
+      resultString = `Error executing tool "${name}":\n${
+         error instanceof Error ? error.message : String(error)
+      }`
+   }
+
+   // 3. Save the tool result to the database
+   const toolResultMessage: Message = {
+      sender: { type: 'assistant' },
+      recipients: [{ ...msg.sender }],
+      role: 'tool',
+      content: resultString,
+      timestamp: new Date(),
+      processedBy: [processorName],
+      platform: msg.platform,
+      platformData: msg.platformData,
+      threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
+      metadata: { toolCall: { name, args } },
+   }
+   await saveMessage(toolResultMessage)
+
+   // 4. Send statusCompletion message if provided
+   if (args.statusCompletion) {
+      await sendToSlack({
+         content: `${args.statusCompletion}\n\`\`\`\n${resultString}\n\`\`\``,
+         platform: msg.platform,
+         platformData: msg.platformData,
+         threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
+      } as Message)
+   }
+}
+
 // Function to process messages for a sender
 async function processMessagesForSender(senderUserId: string) {
    logMessage(
       LogLevel.Info,
       `Starting processing messages for sender ${senderUserId}`
    )
-   // Get unprocessed messages
-   const unprocessedMessages = await getUnprocessedMessagesBySender(
-      senderUserId,
-      PROCESSOR_NAME
-   )
 
-   if (unprocessedMessages.length === 0) {
-      logMessage(
-         LogLevel.Info,
-         `No new messages to process for sender ${senderUserId}`
-      )
-      return
-   } else {
-      logMessage(
-         LogLevel.Info,
-         `${unprocessedMessages.length} unprocessed messages found for sender ${senderUserId}`
-      )
-   }
+   let systemPrompt: string | undefined
 
-   for (const msg of unprocessedMessages) {
+   // eslint-disable-next-line no-constant-condition
+   while (true) {
+      const msg = await getAndMarkNextUnprocessedMessage(
+         senderUserId,
+         PROCESSOR_NAME
+      )
+
+      if (!msg) {
+         logMessage(
+            LogLevel.Info,
+            `No new messages to process for sender ${senderUserId}`
+         )
+         break // Exit the loop if no message is found
+      }
+
+      // If we have a message, ensure the prompt is generated (only once per run)
+      if (!systemPrompt) {
+         try {
+            const promptFilePath = path.resolve(
+               process.cwd(),
+               config.promptFile
+            )
+            const rawPrompt = fs.readFileSync(promptFilePath, 'utf-8')
+            systemPrompt = await interpolatePrompt(rawPrompt)
+            logMessage(
+               LogLevel.Info,
+               `Successfully loaded and interpolated system prompt for this run.`
+            )
+         } catch (error) {
+            logMessage(
+               LogLevel.Error,
+               `Failed to read/interpolate prompt file at ${config.promptFile}. Using fallback prompt.`,
+               error
+            )
+            systemPrompt = `You are Ergo, an expert software and AI engineer assistant. Your interaction environment is Slack, so keep your responses concise, clear, and precise. Use a modern, professional tone that blends beauty in language with a touch of nerdy charm. Occasionally, inject lighthearted humor to make conversations engaging, but remain always ready to implement new ideas, fix bugs, explore solutions, and brainstorm effectively.`
+         }
+      }
+
       try {
          logMessage(
             LogLevel.Debug,
@@ -86,7 +161,7 @@ async function processMessagesForSender(senderUserId: string) {
 
          // Create a payload for the model: system prompt + context plus oldest unprocessed message
          const messagesPayload = [
-            { role: 'system', content: ERGO_SYSTEM_PROMPT },
+            { role: 'system', content: systemPrompt },
             ...last100Messages.map((m) => ({
                role: m.role,
                content: m.content,
@@ -96,7 +171,9 @@ async function processMessagesForSender(senderUserId: string) {
 
          logMessage(
             LogLevel.Info,
-            `Processing message ${msg.id} from sender ${senderUserId}`
+            `Processing message ${
+               msg._id?.toString() ?? '<unknown>'
+            } from sender ${senderUserId}`
          )
 
          // Call the completion API
@@ -105,65 +182,82 @@ async function processMessagesForSender(senderUserId: string) {
             tools: getToolDefinitions(),
          })
 
-         // Check for tool calls in the response
-         if (response.tools && response.tools.length > 0) {
-            for (const toolCall of response.tools) {
-               const { name, args } = toolCall
+         let responseContent = response.content ?? ''
+         const toolCallsFromContent: { name: string; args: any }[] = []
 
-               // 1. Send statusActivity message if provided
-               if (args.statusActivity) {
-                  await sendToSlack({
-                     content: args.statusActivity,
-                     platform: msg.platform,
-                     platformData: msg.platformData,
-                     threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
-                  } as Message)
-               }
+         // Check for <tool_code> in the response content
+         if (response.content) {
+            const toolCodeRegex = /<tool_code>([\s\S]*?)<\/tool_code>/g
+            const matches = [...response.content.matchAll(toolCodeRegex)]
 
-               // 2. Execute the tool
-               logMessage(LogLevel.Info, `Executing tool: ${name}`, args)
-               const toolResult = await executeTool(name, args)
+            for (const match of matches) {
+               const toolCodeJson = match[1]
+               try {
+                  const parsedToolCall = JSON.parse(toolCodeJson)
+                  let toolName: string | undefined
+                  let toolArgs: any | undefined
 
-               // 3. Save the tool result to the database
-               const toolResultMessage: Message = {
-                  sender: { type: 'assistant' },
-                  recipients: [{ ...msg.sender }],
-                  role: 'tool',
-                  content:
-                     typeof toolResult === 'string'
-                        ? toolResult
-                        : JSON.stringify(toolResult, null, 2),
-                  timestamp: new Date(),
-                  processedBy: [PROCESSOR_NAME],
-                  platform: msg.platform,
-                  platformData: msg.platformData,
-                  threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
-                  metadata: { toolCall: { name, args } },
-               }
-               await saveMessage(toolResultMessage)
+                  if (parsedToolCall.tool_name && parsedToolCall.props) {
+                     // Handles { "tool_name": "...", "props": { ... } }
+                     toolName = parsedToolCall.tool_name
+                     toolArgs = parsedToolCall.props
+                  } else if (parsedToolCall.tool) {
+                     // Handles { "tool": "...", "arg1": "...", "arg2": "..." }
+                     toolName = parsedToolCall.tool
+                     const { tool, ...args } = parsedToolCall
+                     toolArgs = args
+                  }
 
-               // 4. Send statusCompletion message if provided
-               if (args.statusCompletion) {
-                  const resultString =
-                     typeof toolResult === 'string'
-                        ? toolResult
-                        : JSON.stringify(toolResult, null, 2)
-                  await sendToSlack({
-                     content: `${args.statusCompletion}\n\`\`\`\n${resultString}\n\`\`\``,
-                     platform: msg.platform,
-                     platformData: msg.platformData,
-                     threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
-                  } as Message)
+                  if (toolName && toolArgs) {
+                     toolCallsFromContent.push({
+                        name: toolName,
+                        args: toolArgs,
+                     })
+                     // Remove the tool code from the content that will be posted
+                     responseContent = responseContent
+                        .replace(match[0], '')
+                        .trim()
+                  } else {
+                     logMessage(
+                        LogLevel.Warn,
+                        'Could not parse tool from <tool_code> due to unknown format',
+                        parsedToolCall
+                     )
+                  }
+               } catch (error) {
+                  logMessage(
+                     LogLevel.Error,
+                     'Failed to parse tool from <tool_code>',
+                     error
+                  )
                }
             }
          }
-         if (response.content) {
+
+         // Combine tool calls from both sources
+         const allToolCalls = [
+            ...(response.tools || []).map((t) => ({
+               name: t.name,
+               args: t.args,
+            })),
+            ...toolCallsFromContent,
+         ]
+
+         // Execute all found tool calls
+         if (allToolCalls.length > 0) {
+            for (const toolCall of allToolCalls) {
+               await handleToolCall(toolCall, msg, PROCESSOR_NAME)
+            }
+         }
+
+         // If there is remaining content, post it as a message
+         if (responseContent) {
             // If no tool is called, proceed with the regular response
             logMessage(
                LogLevel.Debug,
-               `Received completion response for message ${msg.id}: ${
-                  response.content ?? response.text ?? '<no content>'
-               }`
+               `Received completion response for message ${
+                  msg._id?.toString() ?? '<unknown>'
+               }: ${responseContent ?? '<no content>'}`
             )
 
             // On success, mark message as processed by this processor
@@ -171,6 +265,7 @@ async function processMessagesForSender(senderUserId: string) {
             if (!msg.processedBy.includes(PROCESSOR_NAME)) {
                msg.processedBy.push(PROCESSOR_NAME)
             }
+            delete msg.isProcessing // Remove the processing flag
 
             await saveMessage(msg)
 
@@ -189,7 +284,7 @@ async function processMessagesForSender(senderUserId: string) {
                },
                recipients: [{ ...msg.sender }],
                role: 'assistant',
-               content: response.content ?? response.text ?? '',
+               content: responseContent ?? '',
                timestamp: new Date(),
                processedBy: [PROCESSOR_NAME],
                metadata: {},
@@ -222,7 +317,9 @@ async function processMessagesForSender(senderUserId: string) {
 
             logMessage(
                LogLevel.Info,
-               `Sent bot reply message to Slack for message ${msg.id}`
+               `Sent bot reply message to Slack for message ${
+                  msg._id?.toString() ?? '<unknown>'
+               }`
             )
          }
 
@@ -240,7 +337,10 @@ async function processMessagesForSender(senderUserId: string) {
             (msg as any)?._id?.toString() ?? '<unknown>',
             error instanceof Error ? error.message : error
          )
-         // Continue processing the next message
+
+         // Ensure the processing flag is removed even if an error occurs
+         delete msg.isProcessing
+         await saveMessage(msg)
       }
    }
 }
@@ -250,13 +350,13 @@ async function periodicCheck() {
    if (isProcessing) {
       logMessage(
          LogLevel.Info,
-         'Skipping periodic check as a previous run is still in progress.'
+         'Periodic check already in progress, skipping this interval'
       )
       return
    }
-
    isProcessing = true
    logMessage(LogLevel.Info, 'Starting periodic message processing check')
+
    try {
       // For demonstration, hardcode list of senders
       const sendersToCheck = ['U088DSKB9NJ']
@@ -272,7 +372,7 @@ async function periodicCheck() {
       )
    } finally {
       logMessage(LogLevel.Info, 'Finished periodic message processing check')
-      isProcessing = false // Release the lock
+      isProcessing = false
    }
 }
 

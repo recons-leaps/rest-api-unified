@@ -101,13 +101,13 @@ export async function executeTool(name: string, args: any): Promise<any> {
    if (!tool) {
       const errorMsg = `Tool not found: ${name}`
       logMessage(LogLevel.Error, errorMsg)
-      return { error: errorMsg }
+      throw new Error(errorMsg)
    }
    try {
       return await tool.execute(args)
    } catch (error) {
       const errorMsg = `Error executing tool ${name}:`
       logMessage(LogLevel.Error, errorMsg, error)
-      return { error: errorMsg, details: error }
+      throw error
    }
 }

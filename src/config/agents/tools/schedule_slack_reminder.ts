@@ -59,19 +59,17 @@ export async function schedule_slack_reminder({
    time,
    user,
 }: ScheduleSlackReminderArgs): Promise<string> {
-   try {
-      const response = await slackClient.reminders.add({
-         text,
-         time,
-         user,
-      })
+   const response = await slackClient.reminders.add({
+      text,
+      time,
+      user,
+   })
 
-      if (response.ok) {
-         return `Successfully scheduled reminder: "${text}" for ${time}.`
-      } else {
-         return `Failed to schedule reminder. Slack API error: ${response.error}`
-      }
-   } catch (error: any) {
-      return `Error scheduling reminder: ${error.message}`
+   if (response.ok) {
+      return `Successfully scheduled reminder: "${text}" for ${time}.`
+   } else {
+      throw new Error(
+         `Failed to schedule reminder. Slack API error: ${response.error}`
+      )
    }
 }
