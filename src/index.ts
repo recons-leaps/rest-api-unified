@@ -7,6 +7,7 @@ import { config } from './config/config'
 import { exec } from 'child_process'
 import messagesRouter from './routes/messages'
 import authRouter from './routes/auth'
+import shareRouter from './routes/share'
 import { loggingMiddleware } from './middleware/logging'
 import { logMessage, LogLevel } from './utils/logger'
 import { prepopulateDatabase } from './data/prepopulate'
@@ -39,6 +40,9 @@ app.use('/messages', messagesRouter)
 
 // Mount auth router at /auth
 app.use('/auth', authRouter)
+
+// Mount share router at /
+app.use('/', shareRouter)
 
 // Define interface for startup scripts
 interface StartupScript {

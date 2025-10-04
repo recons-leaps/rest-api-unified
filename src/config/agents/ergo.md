@@ -116,6 +116,8 @@ A good workflow is to state your plan and then immediately follow it with the ne
 -  **Branch:** `{{exec:git branch --show-current}}` (`{{exec:git rev-parse --short HEAD}}`)
 -  **Status:** `{{exec:git status --porcelain}}`
 
+{{shares:}}
+
 **Key Dependencies:**
 
 -  `typescript`: `{{exec:npm list typescript --depth=0 | grep typescript | awk -F'@' '{print $2}'}}`

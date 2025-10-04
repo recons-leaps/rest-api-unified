@@ -1,8 +1,39 @@
 import { promises as fs } from 'fs'
 import { exec } from 'child_process'
 import { promisify } from 'util'
+import { connectToMongo } from '../data'
+import Share from '../models/Share'
+import { formatDistanceToNow } from 'date-fns'
 
 const execAsync = promisify(exec)
+
+const getActiveSharesSummary = async (): Promise<string> => {
+   await connectToMongo()
+   const shares = await Share.find({ expiresAt: { $gt: new Date() } }).sort({
+      createdAt: -1,
+   })
+
+   if (shares.length === 0) {
+      return ''
+   }
+
+   const shareLines = shares.map((share) => {
+      const expiresIn = formatDistanceToNow(share.expiresAt, {
+         addSuffix: true,
+      })
+      const details = [
+         `Expires ${expiresIn}`,
+         share.passwordHash ? 'Password Protected' : '',
+         share.oneTimeDownload ? 'One-Time Download' : '',
+      ]
+         .filter(Boolean)
+         .join(', ')
+
+      return `- \`${share.shareId}\`: ${share.localPath} (${details})`
+   })
+
+   return `\n\n**Active File Shares:**\n${shareLines.join('\n')}`
+}
 
 /**
  * Interpolates a string containing special directives.
@@ -10,7 +41,7 @@ const execAsync = promisify(exec)
  * @returns A Promise that resolves to the interpolated string.
  */
 export async function interpolatePrompt(text: string): Promise<string> {
-   const directiveRegex = /\{\{((?:env|file|exec):.+?)\}\}/g
+   const directiveRegex = /\{\{((?:env|file|exec|shares):.+?)\}\}/g
 
    const promises = Array.from(text.matchAll(directiveRegex)).map((match) => {
       const fullDirective = match[0]
@@ -50,6 +81,9 @@ export async function interpolatePrompt(text: string): Promise<string> {
                   )
                   replacement = `[Error executing command: ${value}]`
                }
+               break
+            case 'shares':
+               replacement = await getActiveSharesSummary()
                break
             default:
                replacement = fullDirective
