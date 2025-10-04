@@ -1,4 +1,5 @@
 export const config = {
+   host: 'api.tjcoder.com',
    mongoUri: 'mongodb://localhost:27017/ergo',
    sslKeyPath: './certificates/api.tjcoder.com.privkey.pem',
    sslCertPath: './certificates/api.tjcoder.com.fullchain.pem',

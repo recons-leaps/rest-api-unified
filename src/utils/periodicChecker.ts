@@ -6,6 +6,7 @@ import {
    getLastMessagesBySender,
    saveMessage,
    getAndMarkNextUnprocessedMessage,
+   connectToMongo,
 } from '../data'
 import { Message } from '../types/database'
 import { logMessage, LogLevel } from './logger'
@@ -74,7 +75,7 @@ async function handleToolCall(
       }`
    }
 
-   // 3. Save the tool result to the database
+   // 3. Save the tool result (or error) to the database
    const toolResultMessage: Message = {
       sender: { type: 'assistant' },
       recipients: [{ ...msg.sender }],
@@ -106,6 +107,18 @@ async function processMessagesForSender(senderUserId: string) {
       LogLevel.Info,
       `Starting processing messages for sender ${senderUserId}`
    )
+
+   // Ensure a database connection is established before processing
+   try {
+      await connectToMongo()
+   } catch (error) {
+      logMessage(
+         LogLevel.Error,
+         'Failed to connect to MongoDB in periodic checker. Aborting this cycle.',
+         error
+      )
+      return // Exit if we can't connect to the database
+   }
 
    let systemPrompt: string | undefined
 

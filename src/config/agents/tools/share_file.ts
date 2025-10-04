@@ -49,27 +49,26 @@ export async function share_file({
    one_time_download = false,
    password,
 }: ShareFileArgs): Promise<string> {
-   try {
-      const absolutePath = path.resolve(localPath)
-      const shareId = nanoid(10)
-      const expiresInMs = ms(expires_in as any)
-      const expiresAt = new Date(Date.now() + expiresInMs)
-
-      const newShare = new Share({
-         shareId,
-         localPath: absolutePath,
-         expiresAt,
-         oneTimeDownload: one_time_download,
-         passwordHash: password ? await bcrypt.hash(password, 10) : undefined,
-      })
-
-      await newShare.save()
-
-      const baseUrl = getBaseUrl()
-      const shareUrl = `${baseUrl}/s/${shareId}`
-
-      return `File shared successfully. The link is: ${shareUrl}`
-   } catch (error: any) {
-      return `Error creating file share: ${error.message}`
+   if (!localPath) {
+      return 'Error: The "path" argument is required for the share_file tool. Please provide the path to the file you want to share.'
    }
+   const absolutePath = path.resolve(localPath)
+   const shareId = nanoid(10)
+   const expiresInMs = ms(expires_in as any)
+   const expiresAt = new Date(Date.now() + expiresInMs)
+
+   const newShare = new Share({
+      shareId,
+      localPath: absolutePath,
+      expiresAt,
+      oneTimeDownload: one_time_download,
+      passwordHash: password ? await bcrypt.hash(password, 10) : undefined,
+   })
+
+   await newShare.save()
+
+   const baseUrl = getBaseUrl()
+   const shareUrl = `${baseUrl}/s/${shareId}`
+
+   return `File shared successfully. The link is: ${shareUrl}`
 }

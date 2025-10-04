@@ -1,6 +1,11 @@
 import os from 'os'
+import { config } from '../config/config'
 
 export function getBaseUrl(req?: any): string {
+   if (config.host) {
+      return `https://${config.host}`
+   }
+
    if (process.env.BASE_URL) {
       return process.env.BASE_URL
    }

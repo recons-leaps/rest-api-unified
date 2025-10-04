@@ -45,32 +45,28 @@ export async function update_share(args: UpdateShareArgs): Promise<string> {
       return 'Error: You must provide either a share_id or a path to identify the share to update.'
    }
 
-   try {
-      const query = share_id ? { shareId: share_id } : { localPath: path }
-      const share = await Share.findOne(query)
+   const query = share_id ? { shareId: share_id } : { localPath: path }
+   const share = await Share.findOne(query)
 
-      if (!share) {
-         return `Error: Share not found.`
-      }
-
-      const updates: any = {}
-      if (expires_in) {
-         const expiresInMs = ms(expires_in as any)
-         updates.expiresAt = new Date(Date.now() + expiresInMs)
-      }
-
-      if (password !== undefined) {
-         if (password === '') {
-            updates.passwordHash = undefined
-         } else {
-            updates.passwordHash = await bcrypt.hash(password, 10)
-         }
-      }
-
-      await Share.updateOne({ _id: share._id }, { $set: updates })
-
-      return `Share ${share.shareId} updated successfully.`
-   } catch (error: any) {
-      return `Error updating share: ${error.message}`
+   if (!share) {
+      return `Error: Share not found.`
    }
+
+   const updates: any = {}
+   if (expires_in) {
+      const expiresInMs = ms(expires_in as any)
+      updates.expiresAt = new Date(Date.now() + expiresInMs)
+   }
+
+   if (password !== undefined) {
+      if (password === '') {
+         updates.passwordHash = undefined
+      } else {
+         updates.passwordHash = await bcrypt.hash(password, 10)
+      }
+   }
+
+   await Share.updateOne({ _id: share._id }, { $set: updates })
+
+   return `Share ${share.shareId} updated successfully.`
 }
