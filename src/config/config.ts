@@ -1,5 +1,10 @@
 export const config = {
    host: 'api.tjcoder.com',
+   name: 'ergo',
+   fullname: 'Ergo Maghni',
+   title: 'Senior Full Stack AI Engineer',
+   background: '<Insert bio here>',
+   route: '/messages',
    mongoUri: 'mongodb://localhost:27017/ergo',
    sslKeyPath: './certificates/api.tjcoder.com.privkey.pem',
    sslCertPath: './certificates/api.tjcoder.com.fullchain.pem',
@@ -27,5 +32,5 @@ export const config = {
    loggingEnabled: false,
    promptFile: './src/config/agents/ergo.md',
    processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
-   cronSchedule: '*/1 * * * * *', // Cron schedule for periodic message checker
+   cronSchedule: '*/1 * * * * *', // Cron schedule for periodic message checker,
 }

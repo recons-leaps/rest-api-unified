@@ -1,0 +1,21 @@
+[
+   {
+      "name": "Ergo Maghni",
+      "label": "ergo",
+      "primary": true,
+      "route": "/messages",
+      "promptFile": "ergo.md",
+      "responsibilities": [
+         "Orchestration",
+         "Task delegation",
+         "User request facilitation"
+      ]
+   },
+   {
+      "name": "Error Assistant",
+      "primary": true,
+      "promptFile": "ergo.md",
+
+      "responsibilities": ["Error Review", "Error Analysis"]
+   }
+]
