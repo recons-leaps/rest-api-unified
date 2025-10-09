@@ -24,7 +24,7 @@ router.post('/', async (req: Request, res: Response) => {
       // Map incoming Slack message event to Message type
       const message: Message = {
          platform: 'slack',
-         messageId: event.client_msg_id || event.ts,
+         id: event.client_msg_id || event.ts,
          threadId: event.thread_ts,
          channelId: event.channel,
          sender: {

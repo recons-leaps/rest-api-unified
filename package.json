@@ -10,9 +10,12 @@
    ],
    "scripts": {
       "build": "tsc",
-      "start": "node dist/index.js",
-      "dev": "ts-node-dev --respawn --transpile-only --watch src/config/agents src/index.ts",
-      "prompt": "ts-node scripts/generate-prompt.ts"
+         "start": "node dist/index.js",
+         "dev": "ts-node-dev --respawn --transpile-only --watch src/config/agents src/index.ts",
+         "prompt": "ts-node scripts/generate-prompt.ts",
+      "deploy:dry": "bash deploy/deploy.sh",
+      "deploy": "FORCE=1 bash deploy/deploy.sh",
+   "deploy:prod": "REST_DEPLOY_REMOTE_HOST=api.tjcoder.com REST_DEPLOY_REMOTE_USER=tj REST_DEPLOY_FORCE=1 REST_DEPLOY_SSH_CONFIG=~/.ssh/config REST_DEPLOY_BUILD_DIR=dist bash deploy/deploy.sh"
    },
    "dependencies": {
       "@azure/identity": "^4.12.0",
