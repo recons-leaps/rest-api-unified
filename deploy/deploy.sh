@@ -1,177 +1,224 @@
-#!/usr/bin/env bash
-# Deploy script using rsync and ssh config
-set -euo pipefail
+#!/bin/bash
+set -e
 
-# Defaults (can be overridden via environment variables)
-REST_DEPLOY_REMOTE_HOST=${REST_DEPLOY_REMOTE_HOST:-api.tjcoder.com}
-REST_DEPLOY_REMOTE_USER=${REST_DEPLOY_REMOTE_USER:-tj}
-REST_DEPLOY_REMOTE_PATH=${REST_DEPLOY_REMOTE_PATH:-/home/${REST_DEPLOY_REMOTE_USER}/rest-api}
-REST_DEPLOY_BUILD_DIR=${REST_DEPLOY_BUILD_DIR:-dist}
-REST_DEPLOY_SSH_CONFIG=${REST_DEPLOY_SSH_CONFIG:-"${HOME}/.ssh/config"}
-REST_DEPLOY_RSYNC_OPTS=${REST_DEPLOY_RSYNC_OPTS:-"-avz --delete --progress"}
-REST_DEPLOY_DRY_RUN=${REST_DEPLOY_DRY_RUN:-0}
-REST_DEPLOY_FORCE=${REST_DEPLOY_FORCE:-0}
+# Define remote user and host
+REMOTE_USER="tj"
+REMOTE_HOST="api.tjcoder.com"
+REMOTE_DIR="/home/tj/rest-api-v2-stable-0.7.9"
+REMOTE_TARGET="${REMOTE_USER}@${REMOTE_HOST}"
 
-echo "Deploy settings:"
-echo "  REST_DEPLOY_REMOTE_HOST=$REST_DEPLOY_REMOTE_HOST"
-echo "  REST_DEPLOY_REMOTE_USER=$REST_DEPLOY_REMOTE_USER"
-echo "  REST_DEPLOY_REMOTE_PATH=$REST_DEPLOY_REMOTE_PATH"
-echo "  REST_DEPLOY_BUILD_DIR=$REST_DEPLOY_BUILD_DIR"
-echo "  REST_DEPLOY_SSH_CONFIG=$REST_DEPLOY_SSH_CONFIG"
+echo "--- Starting deployment to ${REMOTE_HOST} ---"
 
-if ! command -v rsync >/dev/null 2>&1; then
-  echo "rsync is not installed. Please install rsync and try again." >&2
-  exit 2
+# 1. Create remote project directory
+echo "1. Creating remote project directory..."
+ssh "${REMOTE_TARGET}" "mkdir -p ${REMOTE_DIR}"
+
+# 2. Execute setup on remote
+echo "2. Executing setup on remote..."
+ssh -t "${REMOTE_TARGET}" sudo bash << 'EOF'
+set -e
+
+# --- Packet Forwarding Setup using iptables ---
+
+# Stop and disable Apache and Nginx if they exist to prevent conflicts
+if command -v apache2 &> /dev/null; then
+    echo "Stopping and disabling Apache..."
+    systemctl stop apache2
+    systemctl disable apache2
+fi
+if command -v nginx &> /dev/null; then
+    echo "Stopping and disabling Nginx..."
+    systemctl stop nginx
+    systemctl disable nginx
 fi
 
-# Validate build dir
-if [ ! -d "$REST_DEPLOY_BUILD_DIR" ]; then
-  echo "Build directory '$REST_DEPLOY_BUILD_DIR' not found. Run 'npm run build' first." >&2
-  exit 2
+# Kill any process using ports 80 and 443
+fuser -k 80/tcp || true
+fuser -k 443/tcp || true
+
+# Update package lists
+apt-get update
+
+# Install iptables-persistent to save rules across reboots
+# Use DEBIAN_FRONTEND=noninteractive to prevent it from prompting for user input.
+echo "Installing iptables-persistent..."
+DEBIAN_FRONTEND=noninteractive apt-get install -y iptables-persistent
+
+# Enable IP forwarding in the kernel
+echo "Enabling IP forwarding..."
+sysctl -w net.ipv4.ip_forward=1
+
+# Make the IP forwarding setting permanent
+if ! grep -qF "net.ipv4.ip_forward=1" /etc/sysctl.conf; then
+    echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf
 fi
 
-# SSH config handling
-if [ ! -f "$REST_DEPLOY_SSH_CONFIG" ]; then
-  echo "SSH config file '$REST_DEPLOY_SSH_CONFIG' not found." >&2
-  echo "If your SSH config is at a different path, set REST_DEPLOY_SSH_CONFIG env var or ensure your keys are available via the default SSH agent." >&2
-  # Not fatal: allow using default ssh behaviour
-else
-  SSH_COMMAND="ssh -F $REST_DEPLOY_SSH_CONFIG"
+# Flush existing NAT rules to ensure a clean state
+echo "Flushing existing NAT rules..."
+iptables -t nat -F
+
+# Add NAT rule to redirect incoming HTTP traffic on port 80 to 1986
+echo "Adding NAT rule for port 80 -> 1986..."
+iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 1986
+
+# Add NAT rule to redirect incoming HTTPS traffic on port 443 to 1987
+echo "Adding NAT rule for port 443 -> 1987..."
+iptables -t nat -A PREROUTING -p tcp --dport 443 -j REDIRECT --to-port 1987
+
+# Add rules to also redirect traffic originating from the server itself (e.g., curl http://localhost)
+echo "Adding NAT output rules for local traffic..."
+iptables -t nat -A OUTPUT -p tcp -d 127.0.0.1 --dport 80 -j REDIRECT --to-port 1986
+iptables -t nat -A OUTPUT -p tcp -d 127.0.0.1 --dport 443 -j REDIRECT --to-port 1987
+
+# Save the new iptables rules so they are loaded on boot
+echo "Saving iptables rules..."
+netfilter-persistent save
+
+echo "iptables rules configured and saved."
+
+# --- MongoDB Installation ---
+# Check for MongoDB and install if not present
+if ! command -v mongod &> /dev/null; then
+   echo "Installing MongoDB..."
+    apt-get install -y gnupg curl
+    curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
+    # Remove any existing MongoDB sources to avoid conflicts
+    rm -f /etc/apt/sources.list.d/mongodb-org-*.list
+    echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+    apt-get update
+    apt-get install -y mongodb-org
 fi
+systemctl start mongod || (echo "MongoDB daemon could not be started" && exit 1)
 
-RSYNC_CMD=(rsync)
-# Use -e with ssh command if SSH config file exists
-if [ -f "$REST_DEPLOY_SSH_CONFIG" ]; then
-  RSYNC_CMD+=( -e "$SSH_COMMAND" )
-fi
+# --- Node.js and npm Installation via nvm for tj user ---
+echo "Checking for Node.js and npm for tj user..."
+sudo -u tj bash -c '
+    export NVM_DIR="$HOME/.nvm"
+    if [ -s "$NVM_DIR/nvm.sh" ]; then
+        . "$NVM_DIR/nvm.sh"
+    fi
 
-# Add options
-RSYNC_CMD+=( $REST_DEPLOY_RSYNC_OPTS )
+    if ! command -v npm &> /dev/null; then
+        echo "npm not found. Installing Node.js via nvm for tj user..."
+        curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+        
+        # Source nvm again to use it in the same script
+        . "$NVM_DIR/nvm.sh"
+        
+        echo "Installing latest LTS Node.js version..."
+        nvm install --lts
+        nvm use --lts
+        nvm alias default "lts/*"
+        echo "Node.js and npm installed successfully."
+    else
+        echo "npm is already installed for tj user."
+    fi
+    
+    echo "Node version: $(node -v)"
+    echo "npm version: $(npm -v)"
+'
+EOF
 
-# Ensure remote path exists (using ssh)
-echo "Ensuring remote path exists on $REST_DEPLOY_REMOTE_HOST..."
-if [ -f "$REST_DEPLOY_SSH_CONFIG" ]; then
-  ssh -F "$REST_DEPLOY_SSH_CONFIG" "$REST_DEPLOY_REMOTE_USER@$REST_DEPLOY_REMOTE_HOST" "mkdir -p '$REST_DEPLOY_REMOTE_PATH'" || true
-else
-  ssh "$REST_DEPLOY_REMOTE_USER@$REST_DEPLOY_REMOTE_HOST" "mkdir -p '$REST_DEPLOY_REMOTE_PATH'" || true
-fi
+# 3. Sync project files
+echo "3. Syncing project files..."
+rsync -avz --progress --exclude 'node_modules' --exclude '.git' --exclude 'deploy' . "${REMOTE_TARGET}:${REMOTE_DIR}"
 
-if [ "$REST_DEPLOY_DRY_RUN" != "0" ]; then
-  echo "Performing dry-run..."
-  if [ -f "$REST_DEPLOY_SSH_CONFIG" ]; then
-    ${RSYNC_CMD[@]} --dry-run "$REST_DEPLOY_BUILD_DIR/" "$REST_DEPLOY_REMOTE_USER@$REST_DEPLOY_REMOTE_HOST:$REST_DEPLOY_REMOTE_PATH/"
-  else
-    rsync $REST_DEPLOY_RSYNC_OPTS --dry-run "$REST_DEPLOY_BUILD_DIR/" "$REST_DEPLOY_REMOTE_USER@$REST_DEPLOY_REMOTE_HOST:$REST_DEPLOY_REMOTE_PATH/"
-  fi
-  echo "Dry run complete. Set REST_DEPLOY_DRY_RUN=0 to perform the actual deploy or run with REST_DEPLOY_FORCE=1 to skip confirmation." 
-  exit 0
-fi
+# 4. Sync environment variables
+echo "4. Syncing environment variables to remote ~/.bashrc..."
+ssh "${REMOTE_TARGET}" bash -s -- \
+   "${SLACK_BOT_TOKEN}" \
+   "${GOOGLE_API_KEY}" \
+   "${GOOGLE_MODEL}" << 'EOF'
+set -e
+BASHRC_FILE="$HOME/.bashrc"
 
-if [ "$REST_DEPLOY_FORCE" != "1" ]; then
-  read -p "About to rsync '$REST_DEPLOY_BUILD_DIR/' -> $REST_DEPLOY_REMOTE_USER@$REST_DEPLOY_REMOTE_HOST:$REST_DEPLOY_REMOTE_PATH. Continue? [y/N] " yn
-  case "$yn" in
-    [Yy]* ) ;;
-    * ) echo "Aborting."; exit 1;;
-  esac
-fi
+# Arguments passed from the local script
+SLACK_BOT_TOKEN_VAL="$1"
+GOOGLE_API_KEY_VAL="$2"
+GOOGLE_MODEL_VAL="$3"
 
-echo "Starting rsync..."
-if [ -f "$REST_DEPLOY_SSH_CONFIG" ]; then
-  # shellcheck disable=SC2086
-  eval rsync -e "ssh -F $REST_DEPLOY_SSH_CONFIG" $REST_DEPLOY_RSYNC_OPTS "$REST_DEPLOY_BUILD_DIR/" "$REST_DEPLOY_REMOTE_USER@$REST_DEPLOY_REMOTE_HOST:$REST_DEPLOY_REMOTE_PATH/"
-else
-  rsync $REST_DEPLOY_RSYNC_OPTS "$REST_DEPLOY_BUILD_DIR/" "$REST_DEPLOY_REMOTE_USER@$REST_DEPLOY_REMOTE_HOST:$REST_DEPLOY_REMOTE_PATH/"
-fi
+# Function to update or add a variable to .bashrc
+update_or_add_var() {
+   local var_name="$1"
+   local var_value="$2"
 
-echo "Deploy finished."
+   # Skip if the local environment variable was not set
+   if [ -z "$var_value" ]; then
+      echo "Skipping ${var_name}: No value provided."
+      return
+   fi
 
-# --- Post-deploy initialization on remote host ---
-echo "Running remote initialization on $REST_DEPLOY_REMOTE_HOST..."
+   local export_line="export ${var_name}=\"${var_value}\""
 
-REMOTE_INIT_SH=$(cat <<'REMOTE_INIT'
-set -euo pipefail
-
-# On remote: install production dependencies if package.json exists
-if [ -f package.json ]; then
-  if command -v npm >/dev/null 2>&1; then
-    echo "[remote] Installing production npm dependencies..."
-    sudo npm ci --only=production || sudo npm install --only=production || true
-  else
-    echo "[remote] npm not found; skipping npm install"
-  fi
-fi
-
-# Create a systemd service to run the Node app
-SERVICE_NAME="ergo"
-APP_USER="${REST_DEPLOY_REMOTE_USER}"
-APP_DIR="$REST_DEPLOY_REMOTE_PATH"
-APP_PORT=3000
-NODE_BIN="/usr/bin/node"
-
-SERVICE_PATH="/etc/systemd/system/${SERVICE_NAME}.service"
-
-echo "[remote] Writing systemd service to ${SERVICE_PATH}..."
-sudo tee "${SERVICE_PATH}" > /dev/null <<SERVICE_UNIT
-[Unit]
-Description=Ergo REST API
-After=network.target
-
-[Service]
-Type=simple
-User=${APP_USER}
-WorkingDirectory=${APP_DIR}
-Environment=NODE_ENV=production
-Environment=PORT=${APP_PORT}
-ExecStart=${NODE_BIN} ${APP_DIR}/dist/index.js
-Restart=always
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-SERVICE_UNIT
-
-echo "[remote] Reloading systemd and starting ${SERVICE_NAME}..."
-sudo systemctl daemon-reload || true
-sudo systemctl enable --now ${SERVICE_NAME} || sudo systemctl restart ${SERVICE_NAME} || true
-
-# Nginx site config to proxy 80 -> APP_PORT and optionally enable TLS if certs exist
-NGINX_SITE="/etc/nginx/sites-available/${SERVICE_NAME}"
-echo "[remote] Writing nginx site config to ${NGINX_SITE}..."
-sudo tee "${NGINX_SITE}" > /dev/null <<NGINX_CONF
-server {
-    listen 80;
-    server_name api.tjcoder.com;
-
-    location / {
-        proxy_pass http://127.0.0.1:${APP_PORT};
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_cache_bypass $http_upgrade;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
+   # Check if the variable is already in .bashrc and update it, otherwise append it
+   if grep -q "^export ${var_name}=" "${BASHRC_FILE}"; then
+      echo "Updating ${var_name} in ${BASHRC_FILE}..."
+      # Use a different delimiter for sed to handle special characters in the value
+      sed -i "s|^export ${var_name}=.*|${export_line}|" "${BASHRC_FILE}"
+   else
+      echo "Adding ${var_name} to ${BASHRC_FILE}..."
+      echo "${export_line}" >> "${BASHRC_FILE}"
+   fi
 }
-NGINX_CONF
 
-sudo ln -sf "${NGINX_SITE}" "/etc/nginx/sites-enabled/${SERVICE_NAME}"
-echo "[remote] Testing nginx config and reloading..."
-sudo nginx -t && sudo systemctl reload nginx || echo "[remote] nginx reload failed or nginx not installed"
+update_or_add_var 'SLACK_BOT_TOKEN' "$SLACK_BOT_TOKEN_VAL"
+update_or_add_var 'GOOGLE_API_KEY' "$GOOGLE_API_KEY_VAL"
+update_or_add_var 'GOOGLE_MODEL' "$GOOGLE_MODEL_VAL"
 
-echo "[remote] Post-deploy initialization complete."
-REMOTE_INIT
-)
+echo "Sourcing ${BASHRC_FILE} to apply changes..."
+source "${BASHRC_FILE}"
+EOF
 
-if [ -f "$REST_DEPLOY_SSH_CONFIG" ]; then
-  ssh -F "$REST_DEPLOY_SSH_CONFIG" "$REST_DEPLOY_REMOTE_USER@$REST_DEPLOY_REMOTE_HOST" "bash -s" <<'SSH_EOF'
-$REMOTE_INIT
-SSH_EOF
-else
-  ssh "$REST_DEPLOY_REMOTE_USER@$REST_DEPLOY_REMOTE_HOST" "bash -s" <<'SSH_EOF'
-$REMOTE_INIT
-SSH_EOF
+# 5. Install npm dependencies and start the application
+echo "5. Installing npm dependencies and starting the application on remote..."
+ssh "${REMOTE_TARGET}" "
+    cd ${REMOTE_DIR}
+    source ~/.nvm/nvm.sh
+    source ~/.bashrc
+    npm install
+    echo 'Stopping any existing application process...'
+    fuser -k 1986/tcp || true
+    fuser -k 1987/tcp || true
+    sleep 2 # Give the ports time to be released
+    echo 'Starting application with nohup...'
+    nohup npm run dev > app.log 2>&1 &
+"
+
+
+# 6. Verify application is running
+echo "6. Verifying application status..."
+# Poll the application endpoint until it returns a 200 status or times out
+MAX_RETRIES=12
+RETRY_INTERVAL=5
+APP_READY=false
+
+echo "Waiting for application to become available on http://localhost:1986..."
+for i in $(seq 1 $MAX_RETRIES); do
+   # Query the app on the remote server and get the HTTP status code
+   STATUS_CODE=$(ssh "${REMOTE_TARGET}" "curl -s -o /dev/null -w '%{http_code}' http://localhost:1986")
+
+   if [ "$STATUS_CODE" -eq 200 ]; then
+      echo "Application is up! Received 200 OK."
+      APP_READY=true
+      break
+   else
+      echo "Attempt ${i}/${MAX_RETRIES}: Application not ready (status: ${STATUS_CODE}). Retrying in ${RETRY_INTERVAL} seconds..."
+      sleep $RETRY_INTERVAL
+   fi
+done
+
+if [ "$APP_READY" = false ]; then
+   echo "Error: Application failed to start or respond with 200 OK after multiple attempts."
+   echo "Displaying last 20 lines of the application log:"
+   ssh "${REMOTE_TARGET}" "tail -n 20 ${REMOTE_DIR}/app.log"
+   exit 1
 fi
 
-echo "Remote initialization finished."
+echo "Verifying iptables port forwarding to the application..."
+# We use curl to test the HTTPS endpoint via Nginx.
+# -k is necessary because the certificate for api.tjcoder.com won't match the hostname 'localhost'.
+# --head is used for a lightweight request.
+# -f ensures that curl returns an error if the server responds with a 4xx or 5xx status.
+ssh "${REMOTE_TARGET}" "curl -f -k --head https://localhost"
+
+echo "--- Deployment finished successfully! ---"

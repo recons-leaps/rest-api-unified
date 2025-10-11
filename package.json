@@ -1,29 +1,36 @@
 {
    "name": "@ergo/data",
-   "version": "0.7.94",
+   "version": "0.7.96",
    "main": "dist/data/index.js",
    "types": "dist/data/index.d.ts",
+   "bin": {
+      "ergo": "./cli/ergo.sh"
+   },
    "files": [
       "dist/data",
       "dist/types",
-      "dist/config"
+      "dist/config",
+      "cli"
    ],
    "scripts": {
       "build": "tsc",
-         "start": "node dist/index.js",
-         "dev": "ts-node-dev --respawn --transpile-only --watch src/config/agents src/index.ts",
-         "prompt": "ts-node scripts/generate-prompt.ts",
-      "deploy:dry": "bash deploy/deploy.sh",
-      "deploy": "FORCE=1 bash deploy/deploy.sh",
-   "deploy:prod": "REST_DEPLOY_REMOTE_HOST=api.tjcoder.com REST_DEPLOY_REMOTE_USER=tj REST_DEPLOY_FORCE=1 REST_DEPLOY_SSH_CONFIG=~/.ssh/config REST_DEPLOY_BUILD_DIR=dist bash deploy/deploy.sh"
+      "start": "IS_SERVER_PROCESS=true node dist/index.js",
+      "dev": "IS_SERVER_PROCESS=true ts-node-dev --respawn --transpile-only --watch src/agents src/index.ts",
+      "prompt": "ts-node cli/generate-prompt.ts",
+      "run:agent": "ts-node cli/run-agent.ts",
+      "agent": "ts-node cli/ergo-cli.ts",
+      "agent:ergo": "ts-node cli/ergo-cli.ts ergo"
    },
    "dependencies": {
       "@azure/identity": "^4.12.0",
       "@azure/openai": "^2.0.0",
       "@google/genai": "^1.21.0",
       "@slack/web-api": "^7.10.0",
+      "@types/chokidar": "^1.7.5",
       "bcryptjs": "^3.0.2",
       "chalk": "^5.6.2",
+      "chokidar": "^4.0.3",
+      "commander": "^14.0.1",
       "date-fns": "^4.1.0",
       "dotenv": "^16.0.3",
       "express": "^4.18.2",

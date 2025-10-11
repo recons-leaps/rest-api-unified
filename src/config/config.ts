@@ -6,8 +6,10 @@ export const config = {
    background: '<Insert bio here>',
    route: '/messages',
    mongoUri: 'mongodb://localhost:27017/ergo',
-   sslKeyPath: './certificates/api.tjcoder.com.privkey.pem',
-   sslCertPath: './certificates/api.tjcoder.com.fullchain.pem',
+   sslKeyPath:
+      '/home/tj/rest-api-v2-stable-0.7.9/certificates/api.tjcoder.com.privkey.pem',
+   sslCertPath:
+      '/home/tj/rest-api-v2-stable-0.7.9/certificates/api.tjcoder.com.fullchain.pem',
    httpPort: 1986,
    httpsPort: 1987,
    startupScripts: [
