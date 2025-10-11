@@ -1,6 +1,6 @@
 {
    "name": "@ergo/data",
-   "version": "0.7.99",
+   "version": "0.7.10",
    "main": "dist/data/index.js",
    "types": "dist/data/index.d.ts",
    "bin": {
@@ -20,7 +20,7 @@
       "run:agent": "ts-node cli/run-agent.ts",
       "agent": "ts-node cli/ergo-cli.ts",
       "agent:ergo": "ts-node cli/ergo-cli.ts ergo",
-      "deploy":
+      "deploy": "./deploy/deploy.sh"
    },
    "dependencies": {
       "@azure/identity": "^4.12.0",

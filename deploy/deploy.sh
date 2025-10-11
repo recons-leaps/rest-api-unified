@@ -193,19 +193,26 @@ RETRY_INTERVAL=5
 APP_READY=false
 
 echo "Waiting for application to become available on http://localhost:1986..."
-for i in $(seq 1 $MAX_RETRIES); do
-   # Query the app on the remote server and get the HTTP status code
-   STATUS_CODE=$(ssh "${REMOTE_TARGET}" "curl -s -o /dev/null -w '%{http_code}' http://localhost:1986")
 
-   if [ "$STATUS_CODE" -eq 200 ]; then
-      echo "Application is up! Received 200 OK."
+ssh "${REMOTE_TARGET}" "source ~/.nvm/nvm.sh && source ~/.bashrc && ${REMOTE_DIR}/scripts/start_dev.sh"
+
+for (( i=1; i<=MAX_RETRIES; i++ )); do
+   echo "Attempt ${i}/${MAX_RETRIES}..."
+
+   # Use curl on the remote machine to check if the application is responding.
+   # -s for silent, -f to fail on server errors (4xx, 5xx), --head for a lightweight request.
+   if ssh "${REMOTE_TARGET}" "curl -s --head -f http://localhost:1986" >/dev/null 2>&1; then
+      echo "Application is up and running."
       APP_READY=true
       break
-   else
-      echo "Attempt ${i}/${MAX_RETRIES}: Application not ready (status: ${STATUS_CODE}). Retrying in ${RETRY_INTERVAL} seconds..."
-      sleep $RETRY_INTERVAL
+   fi
+
+   if [ "$i" -lt "$MAX_RETRIES" ]; then
+      echo "Application not ready yet. Retrying in ${RETRY_INTERVAL} seconds..."
+      sleep "${RETRY_INTERVAL}"
    fi
 done
+
 
 if [ "$APP_READY" = false ]; then
    echo "Error: Application failed to start or respond with 200 OK after multiple attempts."

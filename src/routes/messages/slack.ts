@@ -9,6 +9,42 @@ router.get('/', (req: Request, res: Response) => {
    res.status(200).json({ success: true })
 })
 
+async function handleMessageChanged(event: any, body: any, res: Response) {
+   logMessage(LogLevel.Info, 'Received Slack message_changed event:', event)
+   const updatedMessage = event.message
+
+   const message: Message = {
+      platform: 'slack',
+      id: updatedMessage.ts, // Use the original message timestamp as the ID
+      threadId: event.thread_ts,
+      channelId: event.channel,
+      sender: {
+         slack: updatedMessage.user,
+         type: 'user',
+      },
+      recipients: [],
+      role: 'user',
+      content: updatedMessage.text,
+      timestamp: new Date(parseFloat(updatedMessage.ts) * 1000),
+      rawEvent: body,
+      platformData: {
+         team_id: body.team_id,
+      },
+      metadata: {
+         edited_ts: event.ts,
+      },
+   }
+
+   try {
+      await saveMessage(message) // Assuming saveMessage handles updates (upsert)
+      logMessage(LogLevel.Info, 'Updated message saved to DB')
+      return res.status(200).json({ received: true })
+   } catch (error) {
+      logMessage(LogLevel.Error, 'Error saving updated message:', error)
+      return res.status(500).json({ error: 'Failed to save updated message' })
+   }
+}
+
 router.post('/', async (req: Request, res: Response) => {
    // Slack URL verification
    if (req.body && req.body.type === 'url_verification') {
@@ -19,6 +55,11 @@ router.post('/', async (req: Request, res: Response) => {
    // Slack message event handling
    if (req.body.event && req.body.event.type === 'message') {
       const event = req.body.event
+
+      if (event.subtype === 'message_changed') {
+         return handleMessageChanged(event, req.body, res)
+      }
+
       logMessage(LogLevel.Info, 'Received Slack message event:', event)
 
       // Map incoming Slack message event to Message type
