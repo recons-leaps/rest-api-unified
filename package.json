@@ -1,6 +1,6 @@
 {
    "name": "@ergo/data",
-   "version": "0.7.96",
+   "version": "0.7.99",
    "main": "dist/data/index.js",
    "types": "dist/data/index.d.ts",
    "bin": {
@@ -19,7 +19,8 @@
       "prompt": "ts-node cli/generate-prompt.ts",
       "run:agent": "ts-node cli/run-agent.ts",
       "agent": "ts-node cli/ergo-cli.ts",
-      "agent:ergo": "ts-node cli/ergo-cli.ts ergo"
+      "agent:ergo": "ts-node cli/ergo-cli.ts ergo",
+      "deploy":
    },
    "dependencies": {
       "@azure/identity": "^4.12.0",
