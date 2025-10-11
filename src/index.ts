@@ -30,9 +30,16 @@ app.get('/health', (req: Request, res: Response) => {
    res.status(200).json({ status: 'OK' })
 })
 
-// Root endpoint returning empty JSON 200 response
+// Root endpoint returning the API version
 app.get('/', (req: Request, res: Response) => {
-   res.status(200).json({})
+   try {
+      const packageJsonPath = path.resolve(__dirname, '..', 'package.json')
+      const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'))
+      res.status(200).json({ version: packageJson.version })
+   } catch (error) {
+      logMessage(LogLevel.Error, 'Failed to read package.json', error)
+      res.status(500).json({ error: 'Could not retrieve API version' })
+   }
 })
 
 // Mount messages router at /messages
@@ -48,45 +55,57 @@ app.use('/', shareRouter)
 interface StartupScript {
    name: string
    command: string
+   enabled?: boolean
 }
 
 // Execute startup scripts defined in config
 const executeStartupScripts = () => {
-   config.startupScripts.forEach((script) => {
-      logMessage(LogLevel.Info, `Executing startup script: ${script.name}`)
-      const child = exec(script.command, (error, stdout, stderr) => {
-         if (error) {
-            logMessage(
-               LogLevel.Error,
-               `Error in script ${script.name}, continuing: ${error.message}`
-            )
-            // Do NOT terminate process on error
-            return
-         }
-         if (stdout)
-            logMessage(
-               LogLevel.Debug,
-               `Output from script ${script.name}: ${stdout}`
-            )
-         if (stderr)
-            logMessage(
-               LogLevel.Warn,
-               `Error output from script ${script.name}: ${stderr}`
-            )
-      })
+   logMessage(LogLevel.Info, 'Executing startup scripts...')
+   config.startupScripts.forEach((script: StartupScript) => {
+      if (script.enabled) {
+         logMessage(LogLevel.Info, `Executing startup script: ${script.name}`)
+         const child = exec(script.command, (error, stdout, stderr) => {
+            if (error) {
+               logMessage(
+                  LogLevel.Error,
+                  `Error in script ${script.name}, continuing: ${error.message}`
+               )
+               // Do NOT terminate process on error
+               return
+            }
+            if (stdout)
+               logMessage(
+                  LogLevel.Debug,
+                  `Output from script ${script.name}: ${stdout}`
+               )
+            if (stderr)
+               logMessage(
+                  LogLevel.Warn,
+                  `Error output from script ${script.name}: ${stderr}`
+               )
+         })
 
-      child.on('exit', (code) => {
+         child.on('exit', (code) => {
+            logMessage(
+               LogLevel.Info,
+               `Script ${script.name} exited with code ${code}`
+            )
+         })
+      } else {
          logMessage(
             LogLevel.Info,
-            `Script ${script.name} exited with code ${code}`
+            `Skipping startup script: ${script.name} (disabled)`
          )
-      })
+      }
    })
 }
 
 // Start HTTP and HTTPS servers
 const startServer = async () => {
    try {
+      // Execute startup scripts first to establish necessary tunnels
+      executeStartupScripts()
+
       // Load SSL certificates
       const keyPath = path.resolve(config.sslKeyPath)
       const certPath = path.resolve(config.sslCertPath)
@@ -140,8 +159,6 @@ const startServer = async () => {
             `HTTPS server running on port ${config.httpsPort}`
          )
       })
-
-      executeStartupScripts()
 
       // Start periodicChecker after startup
       logMessage(LogLevel.Info, 'Starting periodic message checker')

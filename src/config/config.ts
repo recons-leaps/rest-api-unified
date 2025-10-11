@@ -6,16 +6,20 @@ export const config = {
    background: '<Insert bio here>',
    route: '/messages',
    mongoUri: 'mongodb://localhost:27017/ergo',
-   sslKeyPath:
-      '/home/tj/rest-api-v2-stable-0.7.9/certificates/api.tjcoder.com.privkey.pem',
-   sslCertPath:
-      '/home/tj/rest-api-v2-stable-0.7.9/certificates/api.tjcoder.com.fullchain.pem',
+   sslKeyPath: './certificates/api.tjcoder.com.privkey.pem',
+   sslCertPath: './certificates/api.tjcoder.com.fullchain.pem',
    httpPort: 1986,
    httpsPort: 1987,
    startupScripts: [
       {
          name: 'reverse_ssh_tunnel',
          command: 'ssh -N -R 443:localhost:1987 root@api.tjcoder.com',
+         enabled: process.env.REST_API_ENVIRONMENT == 'development',
+      },
+      {
+         name: 'database_ssh_tunnel',
+         command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com',
+         enabled: process.env.REST_API_ENVIRONMENT == 'development',
       },
    ],
    slack: {

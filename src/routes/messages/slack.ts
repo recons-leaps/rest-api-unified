@@ -16,7 +16,7 @@ async function handleMessageChanged(event: any, body: any, res: Response) {
    const message: Message = {
       platform: 'slack',
       id: updatedMessage.ts, // Use the original message timestamp as the ID
-      threadId: event.thread_ts,
+      threadId: updatedMessage.thread_ts,
       channelId: event.channel,
       sender: {
          slack: updatedMessage.user,
