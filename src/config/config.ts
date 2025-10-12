@@ -10,6 +10,7 @@ export const config = {
    sslCertPath: './certificates/api.tjcoder.com.fullchain.pem',
    httpPort: 1986,
    httpsPort: 1987,
+
    startupScripts: [
       {
          name: 'reverse_ssh_tunnel',
@@ -33,6 +34,14 @@ export const config = {
       api_app_id: 'A09J8EJ1648',
       user_id: 'U088DSKB9NJ',
       tj_user_id: 'U088DSKB9NJ',
+   },
+   api: {
+      keys: [
+         {
+            key: 'd4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5',
+            email: 'tj@tjcoder.com',
+         },
+      ],
    },
    logPath: './logs/',
    loggingEnabled: false,

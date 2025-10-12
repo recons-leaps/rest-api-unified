@@ -8,6 +8,8 @@ import { exec } from 'child_process'
 import messagesRouter from './routes/messages'
 import authRouter from './routes/auth'
 import shareRouter from './routes/share'
+import configureRouter from './routes/configure'
+import { proxyMiddleware } from './middleware/proxy'
 import { loggingMiddleware } from './middleware/logging'
 import { logMessage, LogLevel } from './utils/logger'
 import { prepopulateDatabase } from './data/prepopulate'
@@ -43,13 +45,16 @@ app.get('/', (req: Request, res: Response) => {
 })
 
 // Mount messages router at /messages
-app.use('/messages', messagesRouter)
+app.use('/messages', proxyMiddleware, messagesRouter)
 
 // Mount auth router at /auth
 app.use('/auth', authRouter)
 
 // Mount share router at /
 app.use('/', shareRouter)
+
+// Mount configure router at /configure
+app.use('/configure', configureRouter)
 
 // Define interface for startup scripts
 interface StartupScript {
