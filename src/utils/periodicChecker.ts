@@ -1,4 +1,4 @@
-import cron from 'node-cron'
+import cron, { ScheduledTask } from 'node-cron'
 import fs from 'fs'
 import path from 'path'
 import {
@@ -17,6 +17,7 @@ import { executeTool, getToolDefinitions } from './toolRegistry'
 import { interpolatePrompt } from './promptInterpolator'
 
 let isProcessing = false // Lock to prevent overlapping runs
+let cronTask: ScheduledTask | null = null
 
 export const isPeriodicCheckerProcessing = () => isProcessing
 
@@ -391,7 +392,11 @@ async function periodicCheck() {
 
 // Schedule the periodicCheck to run according to CRON_SCHEDULE
 export function startPeriodicChecker() {
-   cron.schedule(CRON_SCHEDULE, () => {
+   if (cronTask) {
+      logMessage(LogLevel.Info, 'Periodic checker is already running.')
+      return
+   }
+   cronTask = cron.schedule(CRON_SCHEDULE, () => {
       logMessage(
          LogLevel.Info,
          `Running periodic message checker with interval ${CRON_SCHEDULE} and wait time ${config.processorRateLimitMs}ms`
@@ -400,4 +405,20 @@ export function startPeriodicChecker() {
          logMessage(LogLevel.Error, 'Unhandled error in periodicCheck', error)
       })
    })
+   logMessage(LogLevel.Info, 'Periodic checker started.')
+}
+
+export function stopPeriodicChecker() {
+   if (cronTask) {
+      cronTask.stop()
+      cronTask = null
+      logMessage(LogLevel.Info, 'Periodic checker stopped.')
+   } else {
+      logMessage(LogLevel.Info, 'Periodic checker is not running.')
+   }
+}
+
+export function restartPeriodicChecker() {
+   stopPeriodicChecker()
+   startPeriodicChecker()
 }

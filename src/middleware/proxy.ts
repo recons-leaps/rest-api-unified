@@ -2,6 +2,7 @@
 import { Request, Response, NextFunction } from 'express'
 import { createProxyMiddleware, Options } from 'http-proxy-middleware'
 import { proxyManager } from '../utils/proxyManager'
+import { LogLevel, logMessage } from '../utils/logger'
 
 export const proxyMiddleware = (
    req: Request,
@@ -10,6 +11,7 @@ export const proxyMiddleware = (
 ) => {
    const { target, enabled } = proxyManager.getConfig()
 
+   logMessage(LogLevel.Info, 'Proxy Middleware:', target, 'Enabled:', enabled)
    if (enabled && target) {
       const options: Options = {
          target,

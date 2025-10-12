@@ -2,6 +2,10 @@
 import { Router, Request, Response } from 'express'
 import { proxyManager } from '../utils/proxyManager'
 import { config } from '../config/config'
+import {
+   startPeriodicChecker,
+   stopPeriodicChecker,
+} from '../utils/periodicChecker'
 
 const router = Router()
 
@@ -21,6 +25,12 @@ router.post('/proxy', (req: Request, res: Response) => {
    }
 
    proxyManager.setConfig(host, parseInt(port, 10), isEnabled)
+
+   if (isEnabled) {
+      stopPeriodicChecker()
+   } else {
+      startPeriodicChecker()
+   }
 
    res.status(200).json({
       message: `Proxy ${isEnabled ? 'enabled' : 'disabled'}`,
