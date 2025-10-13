@@ -15,9 +15,11 @@ export const proxyMiddleware = (
    if (enabled && target) {
       const options: Options = {
          target,
-         changeOrigin: true,
+         changeOrigin: true, // Set to true to correctly handle host headers
          pathRewrite: {
+            // Rewrite the path to remove the '/messages' prefix
             '^/messages/slack': '/messages/slack',
+            '^/slack': '/messages/slack',
          },
       }
       return createProxyMiddleware(options)(req, res, next)
