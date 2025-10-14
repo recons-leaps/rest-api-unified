@@ -59,10 +59,10 @@ export async function run_in_terminal({
       const { stdout, stderr } = await execAsync(commandWithPassword)
       let result = ''
       if (stdout) {
-         result += `Stdout:\n${stdout}`
+         result += stdout
       }
       if (stderr) {
-         result += `\nStderr:\n${stderr}`
+         result += `\n${stderr}`
       }
       return result.trim()
    }
@@ -70,10 +70,10 @@ export async function run_in_terminal({
    const { stdout, stderr } = await execAsync(command)
    let result = ''
    if (stdout) {
-      result += `Stdout:\n${stdout}`
+      result += stdout
    }
    if (stderr) {
-      result += `\nStderr:\n${stderr}`
+      result += `\n${stderr}`
    }
    return result.trim()
 }

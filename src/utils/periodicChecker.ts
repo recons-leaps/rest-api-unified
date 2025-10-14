@@ -121,7 +121,7 @@ async function handleToolCall(
          recipients: [],
          role: 'assistant',
          timestamp: new Date(),
-         content: `${args.statusCompletion}\n\`\`\`\n${resultString}\n\`\`\``,
+         content: `${args.statusCompletion}\n\n\`\`\`\n${resultString}\n\`\`\``,
          platform: msg.platform,
          platformData: {
             ...msg.platformData,
