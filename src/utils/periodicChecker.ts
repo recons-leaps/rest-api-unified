@@ -290,13 +290,6 @@ async function processMessagesForSender(senderUserId: string) {
             ...toolCallsFromContent,
          ]
 
-         // Execute all found tool calls
-         if (allToolCalls.length > 0) {
-            for (const toolCall of allToolCalls) {
-               await handleToolCall(toolCall, msg, PROCESSOR_NAME)
-            }
-         }
-
          // If there is remaining content, post it as a message
          if (responseContent) {
             // If no tool is called, proceed with the regular response
@@ -368,6 +361,13 @@ async function processMessagesForSender(senderUserId: string) {
                   msg._id?.toString() ?? '<unknown>'
                }`
             )
+         }
+
+         // Execute all found tool calls
+         if (allToolCalls.length > 0) {
+            for (const toolCall of allToolCalls) {
+               await handleToolCall(toolCall, msg, PROCESSOR_NAME)
+            }
          }
 
          // Wait for rate limit delay before processing the next message
