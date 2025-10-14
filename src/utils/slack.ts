@@ -85,3 +85,137 @@ export async function sendBlockKitMessage(
       )
    }
 }
+
+export async function getSlackChannelInfo(
+   channelId: string
+): Promise<{ name: string; topic: string; description: string } | null> {
+   try {
+      const result = await slackClient.conversations.info({
+         channel: channelId,
+      })
+
+      if (result.ok && result.channel) {
+         return {
+            name: result.channel.name || '',
+            topic: result.channel.topic?.value || '',
+            description: result.channel.purpose?.value || '',
+         }
+      } else {
+         logMessage(
+            LogLevel.Error,
+            `Could not get channel info: ${result.error}`
+         )
+         return null
+      }
+   } catch (error) {
+      logMessage(
+         LogLevel.Error,
+         `Error fetching channel info from Slack for channel ${channelId}`,
+         error
+      )
+      return null
+   }
+}
+
+export async function getSlackChannelMembers(
+   channelId: string
+): Promise<string[] | null> {
+   try {
+      const result = await slackClient.conversations.members({
+         channel: channelId,
+      })
+
+      if (result.ok && result.members) {
+         return result.members
+      } else {
+         logMessage(
+            LogLevel.Error,
+            `Could not get channel members: ${result.error}`
+         )
+         return null
+      }
+   } catch (error) {
+      logMessage(
+         LogLevel.Error,
+         `Error fetching channel members from Slack for channel ${channelId}`,
+         error
+      )
+      return null
+   }
+}
+
+export async function setSlackChannelDetails(
+   channelId: string,
+   topic?: string,
+   description?: string
+): Promise<string> {
+   const results = []
+   if (topic) {
+      try {
+         const topicResult = await slackClient.conversations.setTopic({
+            channel: channelId,
+            topic: topic,
+         })
+         if (topicResult.ok) {
+            results.push('Topic updated successfully.')
+         } else {
+            results.push(`Failed to update topic: ${topicResult.error}`)
+         }
+      } catch (error: any) {
+         results.push(`Error updating topic: ${error.message}`)
+      }
+   }
+
+   if (description) {
+      try {
+         const purposeResult = await slackClient.conversations.setPurpose({
+            channel: channelId,
+            purpose: description,
+         })
+         if (purposeResult.ok) {
+            results.push('Description updated successfully.')
+         } else {
+            results.push(`Failed to update description: ${purposeResult.error}`)
+         }
+      } catch (error: any) {
+         results.push(`Error updating description: ${error.message}`)
+      }
+   }
+
+   if (results.length === 0) {
+      return 'No updates were requested.'
+   }
+
+   return results.join(' ')
+}
+
+export async function getSlackUsersInfo(
+   userIds: string[]
+): Promise<{ id: string; name: string; real_name: string }[] | null> {
+   try {
+      const users = await Promise.all(
+         userIds.map(async (userId) => {
+            const result = await slackClient.users.info({ user: userId })
+            if (result.ok && result.user) {
+               return {
+                  id: result.user.id || '',
+                  name: result.user.name || '',
+                  real_name: result.user.real_name || '',
+               }
+            }
+            return null
+         })
+      )
+      return users.filter(
+         (user): user is { id: string; name: string; real_name: string } =>
+            user !== null
+      )
+   } catch (error) {
+      logMessage(
+         LogLevel.Error,
+         `Error fetching user info from Slack for user IDs`,
+         error
+      )
+      return null
+   }
+}

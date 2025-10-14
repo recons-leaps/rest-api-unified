@@ -4,6 +4,12 @@ import { promisify } from 'util'
 import { connectToMongo } from '../data'
 import Share from '../models/Share'
 import { formatDistanceToNow } from 'date-fns'
+import {
+   getSlackChannelInfo,
+   getSlackChannelMembers,
+   getSlackUsersInfo,
+} from './slack'
+import { Message } from '../types/database'
 
 const execAsync = promisify(exec)
 
@@ -38,18 +44,29 @@ const getActiveSharesSummary = async (): Promise<string> => {
 /**
  * Interpolates a string containing special directives.
  * @param text The string to interpolate.
+ * @param msg The message context for slack-related directives.
  * @returns A Promise that resolves to the interpolated string.
  */
-export async function interpolatePrompt(text: string): Promise<string> {
-   const directiveRegex = /\{\{((?:env|file|exec|shares):.+?)\}\}/g
+export async function interpolatePrompt(
+   text: string,
+   msg?: Message
+): Promise<string> {
+   const directiveRegex =
+      /\{\{((?:env|file|exec|shares|slack_context):?.*?)\}\}/g
 
    const promises = Array.from(text.matchAll(directiveRegex)).map((match) => {
       const fullDirective = match[0]
       const directiveContent = match[1]
 
       const firstColonIndex = directiveContent.indexOf(':')
-      const directive = directiveContent.substring(0, firstColonIndex)
-      const value = directiveContent.substring(firstColonIndex + 1)
+      const directive =
+         firstColonIndex === -1
+            ? directiveContent
+            : directiveContent.substring(0, firstColonIndex)
+      const value =
+         firstColonIndex === -1
+            ? ''
+            : directiveContent.substring(firstColonIndex + 1)
 
       return (async () => {
          let replacement = ''
@@ -84,6 +101,29 @@ export async function interpolatePrompt(text: string): Promise<string> {
                break
             case 'shares':
                replacement = await getActiveSharesSummary()
+               break
+            case 'slack_context':
+               if (msg?.channelId) {
+                  const channelInfo = await getSlackChannelInfo(msg.channelId)
+                  const memberIds = await getSlackChannelMembers(msg.channelId)
+                  const members = memberIds
+                     ? await getSlackUsersInfo(memberIds)
+                     : []
+
+                  const contextParts = []
+                  if (channelInfo) {
+                     contextParts.push(`- **Channel:** #${channelInfo.name}`)
+                     if (channelInfo.topic) {
+                        contextParts.push(`- **Topic:** ${channelInfo.topic}`)
+                     }
+                  }
+                  if (members && members.length > 0) {
+                     contextParts.push(`- **Members:** ${members.join(', ')}`)
+                  }
+                  replacement = contextParts.join('\n')
+               } else {
+                  replacement = '[No Slack context available]'
+               }
                break
             default:
                replacement = fullDirective

@@ -1,13 +1,25 @@
 import { Router, Request, Response } from 'express'
+import os from 'os'
 import { LogLevel, logMessage } from '../../utils/logger'
 import { saveMessage } from '../../data'
 import { Platform, User, UserType, Message } from '../../types/database'
 import { proxyActivatorService } from '../../services/proxyActivator'
 
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const packageJson = require('../../../package.json')
+
 const router = Router()
 
-router.get('/', (req: Request, res: Response) => {
-   res.status(200).json({ success: true })
+router.get('/health', (req: Request, res: Response) => {
+   try {
+      res.status(200).json({
+         version: packageJson.version,
+         hostname: os.hostname(),
+      })
+   } catch (error) {
+      logMessage(LogLevel.Error, 'Failed to read package.json', error)
+      res.status(500).json({ error: 'Could not retrieve API version' })
+   }
 })
 
 async function handleMessageChanged(event: any, body: any, res: Response) {

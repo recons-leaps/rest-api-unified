@@ -179,7 +179,7 @@ async function processMessagesForSender(senderUserId: string) {
                config.promptFile
             )
             const rawPrompt = fs.readFileSync(promptFilePath, 'utf-8')
-            systemPrompt = await interpolatePrompt(rawPrompt)
+            systemPrompt = await interpolatePrompt(rawPrompt, msg)
             logMessage(
                LogLevel.Info,
                `Successfully loaded and interpolated system prompt for this run.`
