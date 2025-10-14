@@ -37,6 +37,11 @@ async function handleMessageChanged(event: any, body: any, res: Response) {
    }
 
    try {
+      logMessage(
+         LogLevel.Info,
+         'Saving updated message to DB:',
+         JSON.stringify(message, null, 2)
+      )
       await saveMessage(message) // Assuming saveMessage handles updates (upsert)
       logMessage(LogLevel.Info, 'Updated message saved to DB')
       return res.status(200).json({ received: true })
@@ -47,7 +52,16 @@ async function handleMessageChanged(event: any, body: any, res: Response) {
 }
 
 router.post('/', async (req: Request, res: Response) => {
+   logMessage(
+      LogLevel.Info,
+      'Received POST request on /messages/slack',
+      JSON.stringify(req.body, null, 2)
+   )
    if (proxyActivatorService.isProxyActive()) {
+      logMessage(
+         LogLevel.Info,
+         'Proxy is active. Skipping message processing on this server.'
+      )
       // A local development environment is handling this request.
       // Respond immediately to prevent duplicate processing.
       return res.status(200).send()
@@ -90,6 +104,11 @@ router.post('/', async (req: Request, res: Response) => {
       }
 
       try {
+         logMessage(
+            LogLevel.Info,
+            'Saving new message to DB:',
+            JSON.stringify(message, null, 2)
+         )
          await saveMessage(message)
          logMessage(LogLevel.Info, 'Message saved to DB')
       } catch (error) {
@@ -97,11 +116,16 @@ router.post('/', async (req: Request, res: Response) => {
          return res.status(500).json({ error: 'Failed to save message' })
       }
 
+      logMessage(LogLevel.Info, 'Successfully processed message event.')
       return res.status(200).json({ received: true })
    }
 
    // Generic Slack event handling
-   logMessage(LogLevel.Info, 'Received Slack event or message', req.body)
+   logMessage(
+      LogLevel.Warn,
+      'Received unhandled Slack event type or request format:',
+      req.body
+   )
    return res.status(200).json({ received: true })
 })
 

@@ -49,15 +49,27 @@ async function handleToolCall(
 
    // 1. Send statusActivity message if provided
    if (args.statusActivity) {
-      await sendToSlack({
-         content: args.statusActivity,
+      const thinkingMessage: Message = {
          platform: msg.platform,
-         platformData: msg.platformData,
+         content: args.statusActivity,
          threadId:
             msg.threadId ??
             msg.rawEvent?.event?.thread_ts ??
             msg.rawEvent?.event?.ts,
-      } as Message)
+         sender: { type: 'assistant' },
+         recipients: [],
+         role: 'assistant',
+         timestamp: new Date(),
+         platformData: {
+            ...msg.platformData,
+            channel: msg.channelId ?? msg.rawEvent?.event?.channel,
+         },
+         processedBy: ['system'],
+         metadata: {},
+         rawEvent: {},
+      }
+      await sendToSlack(thinkingMessage)
+      await saveMessage(thinkingMessage)
    }
 
    let resultString: string
@@ -89,21 +101,32 @@ async function handleToolCall(
       timestamp: new Date(),
       processedBy: [processorName],
       platform: msg.platform,
-      platformData: msg.platformData,
+      platformData: {
+         ...msg.platformData,
+         channel: msg.channelId ?? msg.rawEvent?.event?.channel,
+      },
       threadId:
          msg.threadId ??
          msg.rawEvent?.event?.thread_ts ??
          msg.rawEvent?.event?.ts,
       metadata: { toolCall: { name, args } },
+      rawEvent: {},
    }
    await saveMessage(toolResultMessage)
 
    // 4. Send statusCompletion message if provided
    if (args.statusCompletion) {
       await sendToSlack({
+         sender: { type: 'assistant' },
+         recipients: [],
+         role: 'assistant',
+         timestamp: new Date(),
          content: `${args.statusCompletion}\n\`\`\`\n${resultString}\n\`\`\``,
          platform: msg.platform,
-         platformData: msg.platformData,
+         platformData: {
+            ...msg.platformData,
+            channel: msg.channelId ?? msg.rawEvent?.event?.channel,
+         },
          threadId:
             msg.threadId ??
             msg.rawEvent?.event?.thread_ts ??

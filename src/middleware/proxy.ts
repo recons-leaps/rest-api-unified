@@ -11,7 +11,14 @@ export const proxyMiddleware = (
 ) => {
    const { target, enabled } = proxyManager.getConfig()
 
-   logMessage(LogLevel.Info, 'Proxy Middleware:', target, 'Enabled:', enabled)
+   logMessage(
+      LogLevel.Info,
+      'Proxy Middleware:',
+      target,
+      'Enabled:',
+      enabled,
+      req?.body?.event
+   )
    if (enabled && target) {
       const options: Options = {
          target,
