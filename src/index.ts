@@ -22,6 +22,8 @@ import { proxyActivatorService } from './services/proxyActivator'
 import { sendToSlack } from './utils/slack'
 import { Message } from './types/database'
 
+const package = require('../package.json')
+
 const app: Application = express()
 
 app.use(express.json())
@@ -32,17 +34,15 @@ app.use(loggingMiddleware)
 app.get('/health', (req: Request, res: Response) => {
    res.status(200).json({ status: 'OK' })
 })
-
 // Root endpoint returning the API version
 app.get('/', (req: Request, res: Response) => {
    try {
-      const packageJsonPath = path.resolve(__dirname, '..', 'package.json')
-      const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'))
-      res.status(200).json({ version: packageJson.version })
+      res.status(200).json({ version: package.version })
    } catch (error) {
       logMessage(LogLevel.Error, 'Failed to read package.json', error)
       res.status(500).json({ error: 'Could not retrieve API version' })
    }
+})
 })
 
 // Mount messages router at /messages
@@ -138,7 +138,7 @@ const startServer = async () => {
          sender: { type: 'assistant' },
          recipients: [],
          role: 'assistant',
-         content: 'Test message: Slack sending functionality is operational',
+         content: `Ergo agent infrastructure v${package?.version} deployed.`,
          timestamp: new Date(),
          platform: 'slack',
          processedBy: ['system'],
