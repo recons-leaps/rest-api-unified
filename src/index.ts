@@ -18,6 +18,7 @@ import {
    startPeriodicChecker,
    isPeriodicCheckerProcessing,
 } from './utils/periodicChecker'
+import { proxyActivatorService } from './services/proxyActivator'
 import { sendToSlack } from './utils/slack'
 import { Message } from './types/database'
 
@@ -163,6 +164,7 @@ const startServer = async () => {
             LogLevel.Info,
             `HTTPS server running on port ${config.httpsPort}`
          )
+         proxyActivatorService.activate()
       })
 
       // Start periodicChecker after startup
@@ -178,6 +180,7 @@ startServer()
 
 const gracefulShutdown = async () => {
    logMessage(LogLevel.Info, 'Starting graceful shutdown...')
+   await proxyActivatorService.deactivate()
 
    // Wait for the periodic checker to finish processing
    if (isPeriodicCheckerProcessing()) {

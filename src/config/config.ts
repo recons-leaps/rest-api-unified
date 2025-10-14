@@ -1,26 +1,60 @@
+export const development = {
+   ports: {
+      http: 3001,
+      https: 3000,
+      mongodb: 27017,
+      proxy: 3001,
+   },
+   endpoint: 'https://api.tjcoder.com',
+}
+
+export const production = {
+   ports: {
+      http: 1986,
+      https: 1987,
+      mongodb: 27017,
+      proxy: 0,
+   },
+   endpoint: 'https://api.tjcoder.com',
+}
+
+export const deployment =
+   process?.env?.REST_API_ENVIRONMENT == 'development'
+      ? development
+      : production
+
 export const config = {
    host: 'api.tjcoder.com',
+   mongoUri: 'mongodb://localhost:27017/ergo',
+   sslKeyPath: './certificates/api.tjcoder.com.privkey.pem',
+   sslCertPath: './certificates/api.tjcoder.com.fullchain.pem',
+
+   httpPort: deployment?.ports?.http,
+   httpsPort: deployment?.ports?.https,
+
    name: 'ergo',
    fullname: 'Ergo Maghni',
    title: 'Senior Full Stack AI Engineer',
    background: '<Insert bio here>',
    route: '/messages',
-   mongoUri: 'mongodb://localhost:27017/ergo',
-   sslKeyPath: './certificates/api.tjcoder.com.privkey.pem',
-   sslCertPath: './certificates/api.tjcoder.com.fullchain.pem',
-   httpPort: 1986,
-   httpsPort: 1987,
 
    startupScripts: [
       {
          name: 'reverse_ssh_tunnel',
-         command: 'ssh -N -R 443:localhost:1987 root@api.tjcoder.com',
-         enabled: process.env.REST_API_ENVIRONMENT == 'development',
+         command: `ssh -N -R 443:localhost:${deployment?.ports?.https} root@api.tjcoder.com`,
+         enabled: false,
       },
       {
          name: 'database_ssh_tunnel',
          command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com',
          enabled: process.env.REST_API_ENVIRONMENT == 'development',
+      },
+      {
+         name: 'reverse_ssh_tunnel_from_production',
+         command: `ssh -N -R ${deployment?.ports?.proxy}:localhost:${deployment?.ports?.http} tj@api.tjcoder.com`,
+         enabled:
+            process.env.REST_API_ENVIRONMENT == 'development' &&
+            deployment?.ports?.proxy > 0,
       },
    ],
    slack: {

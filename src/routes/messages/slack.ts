@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express'
 import { LogLevel, logMessage } from '../../utils/logger'
 import { saveMessage } from '../../data'
 import { Platform, User, UserType, Message } from '../../types/database'
+import { proxyActivatorService } from '../../services/proxyActivator'
 
 const router = Router()
 
@@ -46,6 +47,11 @@ async function handleMessageChanged(event: any, body: any, res: Response) {
 }
 
 router.post('/', async (req: Request, res: Response) => {
+   if (proxyActivatorService.isProxyActive()) {
+      // A local development environment is handling this request.
+      // Respond immediately to prevent duplicate processing.
+      return res.status(200).send()
+   }
    // Slack URL verification
    if (req.body && req.body.type === 'url_verification') {
       logMessage(LogLevel.Info, 'Received Slack URL verification request')
