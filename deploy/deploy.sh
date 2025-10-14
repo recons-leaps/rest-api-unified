@@ -40,9 +40,13 @@ fuser -k 443/tcp || true
 apt-get update
 
 # Install iptables-persistent to save rules across reboots
-# Use DEBIAN_FRONTEND=noninteractive to prevent it from prompting for user input.
-echo "Installing iptables-persistent..."
-DEBIAN_FRONTEND=noninteractive apt-get install -y iptables-persistent
+if ! dpkg-query -W -f='${Status}' iptables-persistent 2>/dev/null | grep -q "install ok installed"; then
+    echo "Installing iptables-persistent..."
+    # Use DEBIAN_FRONTEND=noninteractive to prevent it from prompting for user input.
+    DEBIAN_FRONTEND=noninteractive apt-get install -y iptables-persistent
+else
+    echo "iptables-persistent is already installed."
+fi
 
 # Enable IP forwarding in the kernel
 echo "Enabling IP forwarding..."
@@ -164,6 +168,7 @@ update_or_add_var() {
 update_or_add_var 'SLACK_BOT_TOKEN' "$SLACK_BOT_TOKEN_VAL"
 update_or_add_var 'GOOGLE_API_KEY' "$GOOGLE_API_KEY_VAL"
 update_or_add_var 'GOOGLE_MODEL' "$GOOGLE_MODEL_VAL"
+update_or_add_var 'API_PROVIDER' 'google'
 
 echo "Sourcing ${BASHRC_FILE} to apply changes..."
 source "${BASHRC_FILE}"
