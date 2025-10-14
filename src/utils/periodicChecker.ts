@@ -44,7 +44,8 @@ async function handleToolCall(
    // Inject channel and thread_ts from the original message into the tool args
    args.channel =
       msg.platformData?.channel ?? msg.channelId ?? msg.rawEvent?.event?.channel
-   args.thread_ts = msg.threadId ?? msg.rawEvent?.event?.ts
+   args.thread_ts =
+      msg.threadId ?? msg.rawEvent?.event?.thread_ts ?? msg.rawEvent?.event?.ts
 
    // 1. Send statusActivity message if provided
    if (args.statusActivity) {
@@ -52,7 +53,10 @@ async function handleToolCall(
          content: args.statusActivity,
          platform: msg.platform,
          platformData: msg.platformData,
-         threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
+         threadId:
+            msg.threadId ??
+            msg.rawEvent?.event?.thread_ts ??
+            msg.rawEvent?.event?.ts,
       } as Message)
    }
 
@@ -86,7 +90,10 @@ async function handleToolCall(
       processedBy: [processorName],
       platform: msg.platform,
       platformData: msg.platformData,
-      threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
+      threadId:
+         msg.threadId ??
+         msg.rawEvent?.event?.thread_ts ??
+         msg.rawEvent?.event?.ts,
       metadata: { toolCall: { name, args } },
    }
    await saveMessage(toolResultMessage)
@@ -97,7 +104,10 @@ async function handleToolCall(
          content: `${args.statusCompletion}\n\`\`\`\n${resultString}\n\`\`\``,
          platform: msg.platform,
          platformData: msg.platformData,
-         threadId: msg.threadId ?? msg.rawEvent?.event?.ts,
+         threadId:
+            msg.threadId ??
+            msg.rawEvent?.event?.thread_ts ??
+            msg.rawEvent?.event?.ts,
       } as Message)
    }
 }
