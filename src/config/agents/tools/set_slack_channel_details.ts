@@ -12,11 +12,13 @@ export const definition = {
          },
          topic: {
             type: 'string',
-            description: 'The new topic for the channel.',
+            description:
+               "The new topic for the channel. This should be a human-readable, descriptive string, not a slug (e.g., 'Project Phoenix Discussion', not 'project-phoenix-discussion').",
          },
          description: {
             type: 'string',
-            description: 'The new description (purpose) for the channel.',
+            description:
+               "The new description (purpose) for the channel. This should be a clear, concise sentence describing the channel's focus.",
          },
          statusActivity: {
             type: 'string',
