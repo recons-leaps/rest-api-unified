@@ -169,32 +169,27 @@ echo "Sourcing ${BASHRC_FILE} to apply changes..."
 source "${BASHRC_FILE}"
 EOF
 
-# 5. Install npm dependencies and start the application
-echo "5. Installing npm dependencies and starting the application on remote..."
+# 5. Install npm dependencies
+echo "5. Installing npm dependencies on remote..."
 ssh "${REMOTE_TARGET}" "
     cd ${REMOTE_DIR}
     source ~/.nvm/nvm.sh
     source ~/.bashrc
     npm install
-    echo 'Stopping any existing application process...'
-    fuser -k 1986/tcp || true
-    fuser -k 1987/tcp || true
-    sleep 2 # Give the ports time to be released
-    echo 'Starting application with nohup...'
-    nohup npm run dev > app.log 2>&1 &
 "
 
 
-# 6. Verify application is running
-echo "6. Verifying application status..."
+# 6. Start and verify application is running
+echo "6. Starting and verifying application status..."
 # Poll the application endpoint until it returns a 200 status or times out
 MAX_RETRIES=12
 RETRY_INTERVAL=5
 APP_READY=false
 
-echo "Waiting for application to become available on http://localhost:1986..."
-
+echo "Starting application using start_dev.sh..."
 ssh "${REMOTE_TARGET}" "source ~/.nvm/nvm.sh && source ~/.bashrc && ${REMOTE_DIR}/scripts/start_dev.sh"
+
+echo "Waiting for application to become available on http://localhost:1986..."
 
 for (( i=1; i<=MAX_RETRIES; i++ )); do
    echo "Attempt ${i}/${MAX_RETRIES}..."
