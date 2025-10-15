@@ -61,7 +61,7 @@ class ProxyActivatorService {
             sender: { type: 'assistant' },
             recipients: [],
             role: 'assistant',
-            content: `*Development Proxy Enabled*\nTraffic from \`${deployment?.endpoint}\` is now being tunneled to a local development environment.`,
+            content: `*Development Proxy Enabled*\nTraffic from \`${deployment?.endpoint}\` is now being tunneled to \`${deployment.ports.proxy}:localhost:${deployment.ports.http}\`.`,
             timestamp: new Date(),
             platform: 'slack',
             processedBy: ['system'],

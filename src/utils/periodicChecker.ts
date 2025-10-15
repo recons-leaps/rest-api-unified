@@ -221,11 +221,64 @@ async function processMessagesForSender(senderUserId: string) {
          // Create a payload for the model: system prompt + context plus oldest unprocessed message
          const messagesPayload = [
             { role: 'system', content: systemPrompt },
-            ...last100Messages.map((m) => ({
-               role: m.role,
-               content: m.content,
-            })),
-            { role: msg.role, content: msg.content },
+            ...last100Messages.map((m) => {
+               let content = m.content
+               // For user messages, prepend sender, timestamp, and threadId for context.
+               if (m.role === 'user') {
+                  const sender = (m.sender as any)?.slack
+                  const timestamp = m.rawEvent?.event?.ts
+                  const threadId = m.threadId
+
+                  let prefix = ''
+                  if (sender) {
+                     prefix += `<@${sender}>`
+                  }
+
+                  const meta = []
+                  if (timestamp) meta.push(`ts: ${timestamp}`)
+                  if (threadId) meta.push(`thread_ts: ${threadId}`)
+
+                  if (meta.length > 0) {
+                     prefix += ` (${meta.join(', ')})`
+                  }
+
+                  if (prefix) {
+                     content = `${prefix}: ${content}`
+                  }
+               }
+               return {
+                  role: m.role,
+                  content: content,
+               }
+            }),
+            {
+               role: msg.role,
+               content: (() => {
+                  if (msg.role === 'user') {
+                     const sender = (msg.sender as any)?.slack
+                     const timestamp = msg.rawEvent?.event?.ts
+                     const threadId = msg.threadId
+
+                     let prefix = ''
+                     if (sender) {
+                        prefix += `<@${sender}>`
+                     }
+
+                     const meta = []
+                     if (timestamp) meta.push(`ts: ${timestamp}`)
+                     if (threadId) meta.push(`thread_ts: ${threadId}`)
+
+                     if (meta.length > 0) {
+                        prefix += ` (${meta.join(', ')})`
+                     }
+
+                     if (prefix) {
+                        return `${prefix}: ${msg.content}`
+                     }
+                  }
+                  return msg.content
+               })(),
+            },
          ]
 
          logMessage(

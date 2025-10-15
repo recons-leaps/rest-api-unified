@@ -88,7 +88,9 @@ const startServer = async () => {
          sender: { type: 'assistant' },
          recipients: [],
          role: 'assistant',
-         content: `Ergo agent infrastructure v${pkg?.version} deployed.`,
+         content: `Ergo agent infrastructure version ${
+            pkg?.version
+         } deployed on (${require('os').hostname()}).`,
          timestamp: new Date(),
          platform: 'slack',
          processedBy: ['system'],

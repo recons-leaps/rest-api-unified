@@ -129,12 +129,10 @@ export async function interpolatePrompt(
                      }
                   }
                   if (members && members.length > 0) {
-                     const memberNames = members.map(
-                        (m) => m.real_name || m.name
-                     )
-                     contextParts.push(
-                        `- **Members:** ${memberNames.join(', ')}`
-                     )
+                     const memberList = members
+                        .map((m) => `  - ${m.real_name || m.name} (<@${m.id}>)`)
+                        .join('\n')
+                     contextParts.push(`- **Members:**\n${memberList}`)
                   }
                   replacement = contextParts.join('\n')
                } else {

@@ -156,6 +156,12 @@ A good workflow is to state your plan and then immediately follow it with the ne
 
 {{shares}}
 
+## Tools
+
+The following schemas describe the available, callable and fully implemented tools and function calls at your disposal. Using them frequently to facilitate the user's request is an imperative. Use them often.
+
+{{tools}}
+
 **Slack Context**
 {{slack_context}}
 
