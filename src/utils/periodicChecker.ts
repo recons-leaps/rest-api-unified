@@ -12,7 +12,11 @@ import { Message } from '../types/database'
 import { logMessage, LogLevel } from './logger'
 import { UnifiedAIClient } from '../clients/UnifiedAIClient'
 import { config } from '../config/config'
-import { sendToSlack } from './slack'
+import {
+   addReactionToMessage,
+   removeReactionFromMessage,
+   sendToSlack,
+} from './slack'
 import { executeTool, getToolDefinitions } from './toolRegistry'
 import { interpolatePrompt } from './promptInterpolator'
 
@@ -194,7 +198,15 @@ async function processMessagesForSender(senderUserId: string) {
          }
       }
 
+      const reaction = 'eyes'
+      const channelId = msg.channelId ?? msg.rawEvent?.event?.channel
+      const timestamp = msg.rawEvent?.event?.ts
+
       try {
+         if (channelId && timestamp) {
+            await addReactionToMessage(channelId, timestamp, reaction)
+         }
+
          logMessage(
             LogLevel.Debug,
             `Fetching last 100 messages for sender ${senderUserId}`
@@ -388,6 +400,10 @@ async function processMessagesForSender(senderUserId: string) {
          // Ensure the processing flag is removed even if an error occurs
          delete msg.isProcessing
          await saveMessage(msg)
+      } finally {
+         if (channelId && timestamp) {
+            await removeReactionFromMessage(channelId, timestamp, reaction)
+         }
       }
    }
 }

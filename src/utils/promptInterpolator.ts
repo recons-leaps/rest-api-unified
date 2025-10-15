@@ -10,14 +10,18 @@ import {
    getSlackUsersInfo,
 } from './slack'
 import { Message } from '../types/database'
+import { Db } from 'mongodb'
 
 const execAsync = promisify(exec)
 
-const getActiveSharesSummary = async (): Promise<string> => {
-   await connectToMongo()
-   const shares = await Share.find({ expiresAt: { $gt: new Date() } }).sort({
-      createdAt: -1,
-   })
+const getActiveSharesSummary = async (db: Db): Promise<string> => {
+   const shares = await db
+      .collection('shares')
+      .find({ expiresAt: { $gt: new Date() } })
+      .sort({
+         createdAt: -1,
+      })
+      .toArray()
 
    if (shares.length === 0) {
       return ''
@@ -45,11 +49,13 @@ const getActiveSharesSummary = async (): Promise<string> => {
  * Interpolates a string containing special directives.
  * @param text The string to interpolate.
  * @param msg The message context for slack-related directives.
+ * @param db The database instance to use for queries.
  * @returns A Promise that resolves to the interpolated string.
  */
 export async function interpolatePrompt(
    text: string,
-   msg?: Message
+   msg?: Message,
+   db?: Db
 ): Promise<string> {
    const directiveRegex =
       /\{\{((?:env|file|exec|shares|slack_context):?.*?)\}\}/g
@@ -100,15 +106,20 @@ export async function interpolatePrompt(
                }
                break
             case 'shares':
-               replacement = await getActiveSharesSummary()
+               if (db) {
+                  replacement = await getActiveSharesSummary(db)
+               } else {
+                  replacement = '[Database connection not available]'
+               }
                break
             case 'slack_context':
                if (msg?.channelId) {
                   const channelInfo = await getSlackChannelInfo(msg.channelId)
                   const memberIds = await getSlackChannelMembers(msg.channelId)
-                  const members = memberIds
-                     ? await getSlackUsersInfo(memberIds)
-                     : []
+                  const members =
+                     memberIds && memberIds.length > 0
+                        ? await getSlackUsersInfo(memberIds)
+                        : []
 
                   const contextParts = []
                   if (channelInfo) {
@@ -118,7 +129,12 @@ export async function interpolatePrompt(
                      }
                   }
                   if (members && members.length > 0) {
-                     contextParts.push(`- **Members:** ${members.join(', ')}`)
+                     const memberNames = members.map(
+                        (m) => m.real_name || m.name
+                     )
+                     contextParts.push(
+                        `- **Members:** ${memberNames.join(', ')}`
+                     )
                   }
                   replacement = contextParts.join('\n')
                } else {

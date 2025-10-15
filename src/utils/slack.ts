@@ -189,6 +189,50 @@ export async function setSlackChannelDetails(
    return results.join(' ')
 }
 
+export async function addReactionToMessage(
+   channelId: string,
+   timestamp: string,
+   reaction: string
+): Promise<void> {
+   try {
+      const res = await slackClient.reactions.add({
+         channel: channelId,
+         timestamp: timestamp,
+         name: reaction,
+      })
+      if (!res.ok) {
+         logMessage(
+            LogLevel.Error,
+            `Slack API error adding reaction: ${res.error ?? 'unknown error'}`
+         )
+      }
+   } catch (error) {
+      logMessage(LogLevel.Error, 'Error adding reaction to message', error)
+   }
+}
+
+export async function removeReactionFromMessage(
+   channelId: string,
+   timestamp: string,
+   reaction: string
+): Promise<void> {
+   try {
+      const res = await slackClient.reactions.remove({
+         channel: channelId,
+         timestamp: timestamp,
+         name: reaction,
+      })
+      if (!res.ok) {
+         logMessage(
+            LogLevel.Error,
+            `Slack API error removing reaction: ${res.error ?? 'unknown error'}`
+         )
+      }
+   } catch (error) {
+      logMessage(LogLevel.Error, 'Error removing reaction from message', error)
+   }
+}
+
 export async function getSlackUsersInfo(
    userIds: string[]
 ): Promise<{ id: string; name: string; real_name: string }[] | null> {
