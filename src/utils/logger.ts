@@ -3,6 +3,7 @@ import chalk from 'chalk'
 import fs from 'fs'
 import path from 'path'
 import { config } from '../config/config'
+import { sendErrorToSlack } from './slack'
 
 export enum LogLevel {
    Log = 'log',
@@ -10,6 +11,7 @@ export enum LogLevel {
    Warn = 'warn',
    Debug = 'debug',
    Error = 'error',
+   Exception = 'exception',
 }
 
 const levelColors = {
@@ -18,6 +20,7 @@ const levelColors = {
    [LogLevel.Warn]: chalk.yellow,
    [LogLevel.Debug]: chalk.cyan,
    [LogLevel.Error]: chalk.red,
+   [LogLevel.Exception]: chalk.magenta,
 }
 
 /**
@@ -61,6 +64,9 @@ export function logMessage(level: LogLevel, ...args: any[]) {
       return arg
    })
    console.log(coloredLevel, ...formattedArgs)
+   if (config?.loggingToSlackEnabled && level === LogLevel.Error) {
+      sendErrorToSlack(args)
+   }
    writeLog(level, ...args)
 }
 

@@ -2,6 +2,7 @@ import { WebClient } from '@slack/web-api'
 import { config } from '../config/config'
 import { Message } from '../types/database'
 import { logMessage, LogLevel } from './logger'
+import util from 'util'
 
 const slackToken = process.env.SLACK_BOT_TOKEN || ''
 const slackClient = new WebClient(slackToken)
@@ -43,7 +44,7 @@ export async function sendToSlack(message: Message): Promise<void> {
 
       logMessage(LogLevel.Info, `Sent message to Slack channel ${channel}`)
    } catch (error) {
-      logMessage(LogLevel.Error, 'Error sending message to Slack', error)
+      logMessage(LogLevel.Exception, 'Error sending message to Slack', error)
    }
 }
 
@@ -262,4 +263,54 @@ export async function getSlackUsersInfo(
       )
       return null
    }
+}
+export function sendErrorToSlack(args: any[]) {
+   const errorMessage = args
+      .map((arg) => {
+         if (typeof arg === 'object') {
+            return util.inspect(arg, { colors: false, depth: 10 })
+         }
+         return arg.toString()
+      })
+      .join(' ')
+
+   const blocks = [
+      {
+         type: 'header',
+         text: {
+            type: 'plain_text',
+            text: ':rotating_light: An Error Occurred',
+            emoji: true,
+         },
+      },
+      {
+         type: 'context',
+         elements: [
+            {
+               type: 'mrkdwn',
+               text: `*Timestamp:* ${new Date().toISOString()}`,
+            },
+         ],
+      },
+      {
+         type: 'section',
+         text: {
+            type: 'mrkdwn',
+            text: `\`\`\`\n${errorMessage}\n\`\`\``,
+         },
+      },
+      {
+         type: 'section',
+         text: {
+            type: 'mrkdwn',
+            text: `<@${config.slack.bot.user_id}>, please investigate this error. Analyze the error message and use your tools to determine the root cause.`,
+         },
+      },
+   ]
+
+   sendBlockKitMessage(
+      config.slack.channels.errors,
+      blocks,
+      `Error: ${errorMessage}`
+   )
 }

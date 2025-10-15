@@ -63,6 +63,7 @@ export const config = {
       },
       channels: {
          general: 'C088LCR3AP5',
+         errors: 'C09LXG8LH5X',
       },
       team_id: 'T08999XM3LY',
       api_app_id: 'A09J8EJ1648',
@@ -79,6 +80,7 @@ export const config = {
    },
    logPath: './logs/',
    loggingEnabled: false,
+   loggingToSlackEnabled: true,
    promptFile: './src/config/agents/ergo.md',
    processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
    cronSchedule: '*/1 * * * * *', // Cron schedule for periodic message checker,
