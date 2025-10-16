@@ -194,7 +194,7 @@ export async function getLastMessagesBySender(
 }
 
 export async function getAndMarkNextUnprocessedAgentMessage(
-   senderSlackId: string,
+   senderSlackId: string | null,
    processorName: string,
    agentBotUserId: string,
    agentTeamId: string
@@ -203,21 +203,24 @@ export async function getAndMarkNextUnprocessedAgentMessage(
    const collection = database.collection<Message>('messages')
    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000)
 
+   const senderOrRecipientConditions: any[] = [
+      {
+         recipients: {
+            $elemMatch: {
+               'slack': agentBotUserId,
+               'platformData.team': agentTeamId,
+            },
+         },
+      },
+   ]
+
+   if (senderSlackId) {
+      senderOrRecipientConditions.unshift({ 'sender.slack': senderSlackId })
+   }
+
    const query = {
       $and: [
-         {
-            $or: [
-               { 'sender.slack': senderSlackId },
-               {
-                  recipients: {
-                     $elemMatch: {
-                        'slack': agentBotUserId,
-                        'platformData.team': agentTeamId,
-                     },
-                  },
-               },
-            ],
-         },
+         { $or: senderOrRecipientConditions },
          {
             $or: [
                { processedBy: { $exists: false } },

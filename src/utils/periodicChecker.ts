@@ -139,11 +139,8 @@ async function handleToolCall(
 }
 
 // Function to process messages for a sender
-async function processMessagesForSender(senderUserId: string) {
-   logMessage(
-      LogLevel.Info,
-      `Starting processing messages for sender ${senderUserId}`
-   )
+async function processNextAgentMessage() {
+   logMessage(LogLevel.Info, `Starting processing next agent message`)
 
    // Ensure a database connection is established before processing
    try {
@@ -162,17 +159,14 @@ async function processMessagesForSender(senderUserId: string) {
    // eslint-disable-next-line no-constant-condition
    while (true) {
       const msg = await getAndMarkNextUnprocessedAgentMessage(
-         senderUserId,
+         null, // No specific sender, look for any message addressed to the agent
          PROCESSOR_NAME,
          config.slack.bot.user_id,
          config.slack.team_id
       )
 
       if (!msg) {
-         logMessage(
-            LogLevel.Info,
-            `No new messages to process for sender ${senderUserId}`
-         )
+         logMessage(LogLevel.Info, `No new messages to process for agent`)
          break // Exit the loop if no message is found
       }
 
@@ -210,11 +204,15 @@ async function processMessagesForSender(senderUserId: string) {
 
          logMessage(
             LogLevel.Debug,
-            `Fetching last 100 messages for sender ${senderUserId}`
+            `Fetching last 100 messages for message ${
+               msg._id?.toString() ?? '<unknown>'
+            }`
          )
          // Fetch last 100 messages including processed for context
          const last100Messages = await getLastMessagesBySender(
-            senderUserId,
+            msg.sender.type === 'user' && msg.sender.slack
+               ? msg.sender.slack.userId
+               : '',
             100,
             msg.threadId
          )
@@ -284,16 +282,71 @@ async function processMessagesForSender(senderUserId: string) {
 
          logMessage(
             LogLevel.Info,
-            `Processing message ${
-               msg._id?.toString() ?? '<unknown>'
-            } from sender ${senderUserId}`
+            `Processing message ${msg._id?.toString() ?? '<unknown>'} for agent`
          )
 
-         // Call the completion API
-         const response = await client.createCompletion({
-            messages: messagesPayload,
-            tools: getToolDefinitions(),
-         })
+         let response
+         let usedFallback = false
+
+         try {
+            // Call the completion API with the default model
+            response = await client.createCompletion({
+               messages: messagesPayload,
+               tools: getToolDefinitions(),
+            })
+         } catch (error) {
+            logMessage(
+               LogLevel.Error,
+               `Initial completion API call failed for message ${
+                  msg._id?.toString() ?? '<unknown>'
+               }`,
+               error
+            )
+
+            // Check if the error is due to model overload (HTTP 503 UNAVAILABLE)
+            const errorMessage = String(error)
+            const isModelOverloaded =
+               errorMessage.includes(
+                  'GoogleGenAIClient: generateContent failed'
+               ) &&
+               errorMessage.includes('"code":503') &&
+               errorMessage.includes('"status":"UNAVAILABLE"')
+
+            if (isModelOverloaded) {
+               logMessage(
+                  LogLevel.Warn,
+                  `Model overloaded error detected. Attempting fallback to 'gemini-2.5-flash' for message ${
+                     msg._id?.toString() ?? '<unknown>'
+                  }`
+               )
+               try {
+                  // Retry with the fallback model
+                  response = await client.createCompletion({
+                     messages: messagesPayload,
+                     tools: getToolDefinitions(),
+                     model: 'gemini-2.5-flash', // Specify fallback model
+                  })
+                  usedFallback = true
+                  logMessage(
+                     LogLevel.Info,
+                     `Successfully used fallback model 'gemini-2.5-flash' for message ${
+                        msg._id?.toString() ?? '<unknown>'
+                     }`
+                  )
+               } catch (fallbackError) {
+                  logMessage(
+                     LogLevel.Error,
+                     `Fallback to 'gemini-2.5-flash' also failed for message ${
+                        msg._id?.toString() ?? '<unknown>'
+                     }`,
+                     fallbackError
+                  )
+                  throw fallbackError // Re-throw if fallback also fails
+               }
+            } else {
+               throw error // Re-throw if it's a different error
+            }
+         }
 
          let responseContent = response.content ?? ''
          const toolCallsFromContent: { name: string; args: any }[] = []
@@ -475,12 +528,7 @@ async function periodicCheck() {
    logMessage(LogLevel.Info, 'Starting periodic message processing check')
 
    try {
-      // For demonstration, hardcode list of senders
-      const sendersToCheck = ['U088DSKB9NJ']
-
-      for (const senderId of sendersToCheck) {
-         await processMessagesForSender(senderId)
-      }
+      await processNextAgentMessage()
    } catch (error) {
       logMessage(
          LogLevel.Error,

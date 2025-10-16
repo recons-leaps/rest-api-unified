@@ -16,10 +16,22 @@ export const executeStartupScripts = () => {
          logMessage(LogLevel.Info, `Executing startup script: ${script.name}`)
          const child = exec(script.command, (error, stdout, stderr) => {
             if (error) {
-               logMessage(
-                  LogLevel.Error,
-                  `Error in script ${script.name}, continuing: ${error.message}`
+               const errorMessage = error.message
+               const isExpectedSshError = errorMessage.includes(
+                  'Command failed: ssh -N -R 3001:localhost:1986 tj@api.tjcoder.com'
                )
+
+               if (isExpectedSshError) {
+                  logMessage(
+                     LogLevel.Debug, // Log as Debug to omit from normal output
+                     `Expected error in script ${script.name}, continuing: ${errorMessage}`
+                  )
+               } else {
+                  logMessage(
+                     LogLevel.Error,
+                     `Error in script ${script.name}, continuing: ${errorMessage}`
+                  )
+               }
                // Do NOT terminate process on error
                return
             }

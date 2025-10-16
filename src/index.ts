@@ -16,11 +16,13 @@ import { connectToMongo } from './data'
 import {
    startPeriodicChecker,
    isPeriodicCheckerProcessing,
+   stopPeriodicChecker,
 } from './utils/periodicChecker'
 import { proxyActivatorService } from './services/proxyActivator'
 import { sendToSlack } from './utils/slack'
 import { Message } from './types/database'
 import { executeStartupScripts } from './utils/scriptExecutor'
+import { closeMongoConnection } from './data'
 
 const pkg = require('../package.json')
 
@@ -205,6 +207,9 @@ const gracefulShutdown = async () => {
       }
       logMessage(LogLevel.Info, 'Periodic checker finished.')
    }
+
+   stopPeriodicChecker()
+   await closeMongoConnection()
 
    // You can add other cleanup tasks here, like closing the MongoDB connection
    process.exit(0)

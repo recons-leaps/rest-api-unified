@@ -7,6 +7,6 @@ export const loggingMiddleware = (
    next: NextFunction
 ) => {
    const { method, url } = req
-   logMessage(LogLevel.Info, `Incoming request: ${method} ${url}`)
+   logMessage(LogLevel.Debug, `Incoming request: ${method} ${url}`)
    next()
 }

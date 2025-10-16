@@ -1,7 +1,7 @@
 export const development = {
    ports: {
-      http: 1986,
-      https: 1987,
+      http: 3001,
+      https: 3000,
       mongodb: 27017,
       proxy: 3001,
    },
