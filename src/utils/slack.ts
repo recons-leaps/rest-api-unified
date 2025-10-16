@@ -1,6 +1,6 @@
 import { WebClient } from '@slack/web-api'
 import { config } from '../config/config'
-import { Message } from '../types/database'
+import { Message, saveMessage } from '../data'
 import { logMessage, LogLevel } from './logger'
 import util from 'util'
 
@@ -297,7 +297,7 @@ export async function getSlackUsersInfo(
       return null
    }
 }
-export function sendErrorToSlack(args: any[]) {
+export async function sendErrorToSlack(args: any[]) {
    const errorMessage = args
       .map((arg) => {
          if (typeof arg === 'object') {
@@ -336,11 +336,30 @@ export function sendErrorToSlack(args: any[]) {
          type: 'section',
          text: {
             type: 'mrkdwn',
-            text: `<@${config.slack.bot.user_id}>, please investigate this error. Analyze the error message and use your tools to determine the root cause.`,
+            text: `<@${config.slack.tj_user_id}>, awaiting your authorization to begin the resolution process. Standing by...`,
          },
       },
    ]
 
+   // 1. Save the error message to the database
+   const errorMessageToSave: Message = {
+      platform: 'slack',
+      sender: { type: 'system' },
+      recipients: [],
+      role: 'assistant', // Log as assistant to make it processable
+      content: `My agent program has experienced an exception. Before proceeding with resolving the issue, I must wait for authorization from my developer <@${config?.slack?.tj_user_id}>.\n\nError: ${errorMessage}`,
+      timestamp: new Date(),
+      platformData: {
+         channel: config.slack.channels.errors,
+         team_id: config.slack.team_id,
+      },
+      processedBy: [],
+      metadata: {},
+      rawEvent: {},
+   }
+   await saveMessage(errorMessageToSave)
+
+   // 2. Send the error message to the Slack channel
    sendBlockKitMessage(
       config.slack.channels.errors,
       blocks,

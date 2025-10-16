@@ -226,13 +226,6 @@ export async function getAndMarkNextUnprocessedAgentMessage(
          'rawEvent.event.channel_type': 'channel',
          'rawEvent.event.team': agentTeamId,
       },
-      // Condition to capture messages sent by the assistant itself that mention the assistant
-      {
-         'role': 'assistant',
-         'platform': 'slack',
-         'rawEvent.event.team': agentTeamId,
-         'content': { $regex: `<@${agentBotUserId}>` },
-      },
    ]
 
    if (senderSlackId) {

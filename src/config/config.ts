@@ -36,6 +36,21 @@ export const config = {
    sslKeyPath: './certificates/tjcoder.com.privkey.pem',
    sslCertPath: './certificates/tjcoder.com.fullchain.pem',
 
+   slack: {
+      signingSecret: process.env.SLACK_SIGNING_SECRET || '',
+      bot: {
+         user_id: 'U09HC5YSMK7',
+      },
+      channels: {
+         general: 'C088LCR3AP5',
+         errors: 'C09LXG8LH5X',
+      },
+      team_id: 'T08999XM3LY',
+      api_app_id: 'A09J8EJ1648',
+      user_id: 'U088DSKB9NJ',
+      tj_user_id: 'U088DSKB9NJ',
+   },
+
    httpPort: deployment?.ports?.http,
    httpsPort: deployment?.ports?.https,
 
@@ -64,19 +79,6 @@ export const config = {
             deployment?.ports?.proxy > 0,
       },
    ],
-   slack: {
-      bot: {
-         user_id: 'U09HC5YSMK7',
-      },
-      channels: {
-         general: 'C088LCR3AP5',
-         errors: 'C09LXG8LH5X',
-      },
-      team_id: 'T08999XM3LY',
-      api_app_id: 'A09J8EJ1648',
-      user_id: 'U088DSKB9NJ',
-      tj_user_id: 'U088DSKB9NJ',
-   },
    api: {
       keys: [
          {

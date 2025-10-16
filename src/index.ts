@@ -18,16 +18,18 @@ import {
 } from './utils/periodicChecker'
 import { proxyActivatorService } from './services/proxyActivator'
 import { sendToSlack } from './utils/slack'
-import { Message } from './types/database'
+import bodyParser from 'body-parser'
+import slackMessagesRouter from './routes/messages/slack'
+import verifySlackSignature from './middleware/slackAuth'
 import { initializeScripts } from './utils/scriptManager'
 import { loadTools } from './utils/toolRegistry'
-import slackRouter from './routes/messages/slack'
 
 const pkg = require('../package.json')
 
 const app: Application = express()
 
-app.use(express.json({ limit: '50mb' }))
+app.use(bodyParser.json({ verify: (req, res, buf) => { (req as any).rawBody = buf }, limit: '50mb' }))
+app.use(bodyParser.urlencoded({ extended: true }))
 app.use(express.static('public'))
 app.use(loggingMiddleware)
 app.use(proxyMiddleware)
@@ -43,7 +45,7 @@ app.get('/', (req: Request, res: Response) => {
 })
 
 // Mount messages router at /messages/slack
-app.use('/messages/slack', slackRouter)
+app.use('/messages/slack', verifySlackSignature, slackMessagesRouter)
 
 // Mount auth router at /auth
 app.use('/auth', authRouter)
