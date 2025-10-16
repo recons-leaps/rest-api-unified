@@ -4,6 +4,8 @@ import fs from 'fs'
 import path from 'path'
 import { config } from '../config/config'
 import { sendErrorToSlack } from './slack'
+import { dispatchMessage } from './dispatcher'
+import { Message } from '../types/database'
 
 export enum LogLevel {
    Log = 'log',
@@ -54,7 +56,7 @@ export function writeLog(level: LogLevel, ...args: any[]) {
    }
 }
 
-export function logMessage(level: LogLevel, ...args: any[]) {
+export async function logMessage(level: LogLevel, ...args: any[]) {
    const color = levelColors[level] || chalk.white
    const coloredLevel = color(`[${level.toUpperCase()}]`)
    const formattedArgs = args.map((arg) => {
@@ -65,7 +67,53 @@ export function logMessage(level: LogLevel, ...args: any[]) {
    })
    console.log(coloredLevel, ...formattedArgs)
    if (config?.loggingToSlackEnabled && level === LogLevel.Error) {
-      sendErrorToSlack(args)
+      const errorMessage = args
+         .map((arg) => {
+            if (typeof arg === 'object') {
+               return util.inspect(arg, { colors: false, depth: 10 })
+            }
+            return arg.toString()
+         })
+         .join(' ')
+
+      const fallbackText = `My agent program has experienced an exception. Error: ${errorMessage}`
+      const errorMessageToSave: Message = {
+         platform: 'slack',
+         sender: { type: 'system' },
+         recipients: [],
+         role: 'assistant', // Log as assistant to make it processable
+         content: fallbackText,
+         timestamp: new Date(),
+         platformData: {
+            channel: config.slack.channels.errors,
+            team_id: config.slack.team_id,
+            blocks: [
+               {
+                  type: 'section',
+                  text: {
+                     type: 'mrkdwn',
+                     text: `My agent program has experienced an exception. Before proceeding with resolving the issue, I must wait for authorization from my developer <@${config?.slack?.tj_user_id}>.`,
+                  },
+               },
+               {
+                  type: 'section',
+                  text: {
+                     type: 'mrkdwn',
+                     text: `\`\`\`\n${errorMessage}\n\`\`\``,
+                  },
+               },
+            ],
+         },
+         processedBy: ['system', config.name],
+         metadata: {},
+         rawEvent: {},
+      }
+      await dispatchMessage({
+         message: errorMessageToSave,
+         transmit: true,
+         store: true,
+         cacheOptions: { cache: true },
+      })
    }
    writeLog(level, ...args)
 }

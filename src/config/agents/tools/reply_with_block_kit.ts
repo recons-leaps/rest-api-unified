@@ -1,4 +1,5 @@
-import { sendBlockKitMessage } from '../../../utils/slack'
+import { dispatchMessage } from '../../../utils/dispatcher'
+import { Message } from '../../../types/database'
 
 // In: src/config/agents/tools/reply_with_block_kit.ts
 
@@ -29,10 +30,21 @@ export async function reply_with_block_kit(props: {
    channel: string
    thread_ts?: string
 }) {
-   await sendBlockKitMessage(
-      props.channel,
-      props.blocks,
-      props.fallbackText,
-      props.thread_ts
-   )
+   const message: Message = {
+      platform: 'slack',
+      sender: { type: 'assistant' },
+      recipients: [],
+      role: 'assistant',
+      content: props.fallbackText,
+      timestamp: new Date(),
+      platformData: {
+         channel: props.channel,
+         blocks: props.blocks,
+      },
+      threadId: props.thread_ts,
+      processedBy: ['system'],
+      metadata: {},
+      rawEvent: {},
+   }
+   await dispatchMessage({ message })
 }

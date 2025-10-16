@@ -1,6 +1,6 @@
-import { WebClient } from '@slack/web-api'
+import { WebClient, ChatPostMessageResponse } from '@slack/web-api'
 import { config } from '../config/config'
-import { Message, saveMessage } from '../data'
+import { Message } from '../data'
 import { logMessage, LogLevel } from './logger'
 import util from 'util'
 
@@ -14,14 +14,16 @@ function isValidSlackTs(ts: unknown): boolean {
    return /^\d{10}\.\d{6}$/.test(ts)
 }
 
-export async function sendToSlack(message: Message): Promise<void> {
+export async function sendToSlack(
+   message: Message
+): Promise<ChatPostMessageResponse | null> {
    try {
       // Fallback to config.slack.channels.general for default channel
       const channel =
          message.platformData?.channel ?? config.slack.channels.general
       if (!channel) {
          logMessage(LogLevel.Error, 'Slack channel not configured')
-         return
+         return null
       }
 
       // Validate threadId for thread_ts usage
@@ -40,11 +42,14 @@ export async function sendToSlack(message: Message): Promise<void> {
             LogLevel.Error,
             `Slack API error: ${res.error ?? 'unknown error'}`
          )
+         return null
       }
 
       logMessage(LogLevel.Info, `Sent message to Slack channel ${channel}`)
+      return res
    } catch (error) {
       logMessage(LogLevel.Exception, 'Error sending message to Slack', error)
+      return null
    }
 }
 
@@ -53,11 +58,11 @@ export async function sendBlockKitMessage(
    blocks: any[],
    fallbackText: string,
    thread_ts?: string
-): Promise<void> {
+): Promise<ChatPostMessageResponse | null> {
    try {
       if (!channel) {
          logMessage(LogLevel.Error, 'Slack channel not configured')
-         return
+         return null
       }
 
       const res = await slackClient.chat.postMessage({
@@ -72,18 +77,21 @@ export async function sendBlockKitMessage(
             LogLevel.Error,
             `Slack API error: ${res.error ?? 'unknown error'}`
          )
+         return null
       }
 
       logMessage(
          LogLevel.Info,
          `Sent Block Kit message to Slack channel ${channel}`
       )
+      return res
    } catch (error) {
       logMessage(
          LogLevel.Error,
          'Error sending Block Kit message to Slack',
          error
       )
+      return null
    }
 }
 
@@ -297,7 +305,7 @@ export async function getSlackUsersInfo(
       return null
    }
 }
-export async function sendErrorToSlack(args: any[]) {
+export function sendErrorToSlack(args: any[]) {
    const errorMessage = args
       .map((arg) => {
          if (typeof arg === 'object') {
@@ -341,25 +349,6 @@ export async function sendErrorToSlack(args: any[]) {
       },
    ]
 
-   // 1. Save the error message to the database
-   const errorMessageToSave: Message = {
-      platform: 'slack',
-      sender: { type: 'system' },
-      recipients: [],
-      role: 'assistant', // Log as assistant to make it processable
-      content: `My agent program has experienced an exception. Before proceeding with resolving the issue, I must wait for authorization from my developer <@${config?.slack?.tj_user_id}>.\n\nError: ${errorMessage}`,
-      timestamp: new Date(),
-      platformData: {
-         channel: config.slack.channels.errors,
-         team_id: config.slack.team_id,
-      },
-      processedBy: [],
-      metadata: {},
-      rawEvent: {},
-   }
-   await saveMessage(errorMessageToSave)
-
-   // 2. Send the error message to the Slack channel
    sendBlockKitMessage(
       config.slack.channels.errors,
       blocks,

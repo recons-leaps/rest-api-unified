@@ -4,6 +4,7 @@ import { LogLevel, logMessage } from '../../utils/logger'
 import { saveMessage } from '../../data'
 import { User, Message } from '../../types/database'
 import { proxyActivatorService } from '../../services/proxyActivator'
+import { config } from '../../config/config'
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const packageJson = require('../../../package.json')
@@ -87,6 +88,15 @@ router.post('/', async (req: Request, res: Response) => {
    // Slack message event handling
    if (req.body.event && req.body.event.type === 'message') {
       const event = req.body.event
+
+      // FIX: Ignore messages from the bot itself to prevent feedback loops
+      if (event.user === config.slack.bot.user_id) {
+         logMessage(
+            LogLevel.Info,
+            'Ignoring message from self (bot) to prevent feedback loop.'
+         )
+         return res.status(200).json({ received: true })
+      }
 
       if (event.subtype === 'message_changed') {
          return handleMessageChanged(event, req.body, res)

@@ -185,6 +185,8 @@ ssh -t "${REMOTE_TARGET}" "if [ -d ${REMOTE_DIR}/node_modules/.bin ]; then find 
 echo "4. Syncing environment variables to remote ~/.bashrc..."
 ssh "${REMOTE_TARGET}" bash -s -- \
    "${SLACK_BOT_TOKEN}" \
+   "${SLACK_VERIFICATION_TOKEN}" \
+   "${SLACK_SIGNING_SECRET}" \
    "${GOOGLE_API_KEY}" \
    "${GOOGLE_MODEL}" << 'EOF'
 set -e
@@ -192,8 +194,10 @@ BASHRC_FILE="$HOME/.bashrc"
 
 # Arguments passed from the local script
 SLACK_BOT_TOKEN_VAL="$1"
-GOOGLE_API_KEY_VAL="$2"
-GOOGLE_MODEL_VAL="$3"
+SLACK_VERIFICATION_TOKEN_VAL="$2"
+SLACK_SIGNING_SECRET_VAL="$3"
+GOOGLE_API_KEY_VAL="$4"
+GOOGLE_MODEL_VAL="$5"
 
 # Function to update or add a variable to .bashrc
 update_or_add_var() {
@@ -220,6 +224,8 @@ update_or_add_var() {
 }
 
 update_or_add_var 'SLACK_BOT_TOKEN' "$SLACK_BOT_TOKEN_VAL"
+update_or_add_var 'SLACK_VERIFICATION_TOKEN' "$SLACK_VERIFICATION_TOKEN_VAL"
+update_or_add_var 'SLACK_SIGNING_SECRET' "$SLACK_SIGNING_SECRET_VAL"
 update_or_add_var 'GOOGLE_API_KEY' "$GOOGLE_API_KEY_VAL"
 update_or_add_var 'GOOGLE_MODEL' "$GOOGLE_MODEL_VAL"
 update_or_add_var 'API_PROVIDER' 'google'

@@ -1,7 +1,7 @@
 import axios, { isAxiosError } from 'axios'
 import { config, deployment } from '../config/config'
 import { logMessage, LogLevel } from '../utils/logger'
-import { sendToSlack } from '../utils/slack'
+import { dispatchMessage } from '../utils/dispatcher'
 import { Message } from '../types/database'
 
 class ProxyActivatorService {
@@ -69,7 +69,7 @@ class ProxyActivatorService {
             platformData: { channelId: config.slack.channels.general },
             rawEvent: {},
          }
-         await sendToSlack(slackMessage)
+         await dispatchMessage({ message: slackMessage })
          logMessage(
             LogLevel.Info,
             'Sent Slack notification for proxy activation.'
