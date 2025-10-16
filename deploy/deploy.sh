@@ -176,10 +176,10 @@ rsync -avz --progress --exclude 'node_modules' --exclude '.git' --exclude 'deplo
 
 # Ensure remote files are owned by the remote user and have sane permissions
 echo "Setting ownership and permissions on remote files..."
-ssh "${REMOTE_TARGET}" "sudo chown -R ${REMOTE_USER}:${REMOTE_USER} ${REMOTE_DIR} && sudo find ${REMOTE_DIR} -type d -exec chmod 755 {} \; && sudo find ${REMOTE_DIR} -type f -exec chmod 644 {} \; || true"
+ssh -t "${REMOTE_TARGET}" "chown -R ${REMOTE_USER}:${REMOTE_USER} ${REMOTE_DIR} && find ${REMOTE_DIR} -type d -exec chmod 755 {} \; && find ${REMOTE_DIR} -type f -exec chmod 644 {} \; || true"
 # Restore executable bits for scripts and bin files under scripts/ and node_modules/.bin
-ssh "${REMOTE_TARGET}" "sudo find ${REMOTE_DIR}/scripts -type f -name '*.sh' -exec chmod +x {} \; || true"
-ssh "${REMOTE_TARGET}" "if [ -d ${REMOTE_DIR}/node_modules/.bin ]; then sudo find ${REMOTE_DIR}/node_modules/.bin -type f -exec chmod +x {} \; || true; fi"
+ssh -t "${REMOTE_TARGET}" "find ${REMOTE_DIR}/scripts -type f -name '*.sh' -exec chmod +x {} \; || true"
+ssh -t "${REMOTE_TARGET}" "if [ -d ${REMOTE_DIR}/node_modules/.bin ]; then find ${REMOTE_DIR}/node_modules/.bin -type f -exec chmod +x {} \; || true; fi"
 
 # 4. Sync environment variables
 echo "4. Syncing environment variables to remote ~/.bashrc..."
