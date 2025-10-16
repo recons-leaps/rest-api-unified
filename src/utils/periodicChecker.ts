@@ -2,11 +2,10 @@ import cron, { ScheduledTask } from 'node-cron'
 import fs from 'fs'
 import path from 'path'
 import {
-   getUnprocessedMessagesBySender,
-   getLastMessagesBySender,
    saveMessage,
-   getAndMarkNextUnprocessedMessage,
    connectToMongo,
+   getLastMessagesBySender,
+   getAndMarkNextUnprocessedAgentMessage,
 } from '../data'
 import { Message } from '../types/database'
 import { logMessage, LogLevel } from './logger'
@@ -162,9 +161,11 @@ async function processMessagesForSender(senderUserId: string) {
 
    // eslint-disable-next-line no-constant-condition
    while (true) {
-      const msg = await getAndMarkNextUnprocessedMessage(
+      const msg = await getAndMarkNextUnprocessedAgentMessage(
          senderUserId,
-         PROCESSOR_NAME
+         PROCESSOR_NAME,
+         config.slack.bot.user_id,
+         config.slack.team_id
       )
 
       if (!msg) {

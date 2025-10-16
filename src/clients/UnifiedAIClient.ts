@@ -375,6 +375,7 @@ export class UnifiedAIClient {
                temperature: req.temperature,
                tools: getToolDefinitions(),
                toolConfig,
+               model: req.model, // Add this line to pass the model from the request
             })
             const tools: Array<{ name: string; args?: any; raw?: any }> = []
             try {

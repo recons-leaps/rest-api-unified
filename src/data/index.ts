@@ -193,6 +193,62 @@ export async function getLastMessagesBySender(
    return collection.find(query).sort({ timestamp: -1 }).limit(limit).toArray()
 }
 
+export async function getAndMarkNextUnprocessedAgentMessage(
+   senderSlackId: string,
+   processorName: string,
+   agentBotUserId: string,
+   agentTeamId: string
+): Promise<Message | null> {
+   const database = await connectToMongo()
+   const collection = database.collection<Message>('messages')
+   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000)
+
+   const query = {
+      $and: [
+         {
+            $or: [
+               { 'sender.slack': senderSlackId },
+               {
+                  recipients: {
+                     $elemMatch: {
+                        'slack': agentBotUserId,
+                        'platformData.team': agentTeamId,
+                     },
+                  },
+               },
+            ],
+         },
+         {
+            $or: [
+               { processedBy: { $exists: false } },
+               {
+                  processedBy: {
+                     $not: { $elemMatch: { $eq: processorName } },
+                  },
+               },
+            ],
+         },
+         {
+            $or: [
+               { isProcessing: { $ne: true } },
+               { processingStartedAt: { $lt: fiveMinutesAgo } }, // Re-process if stuck for 5+ mins
+            ],
+         },
+      ],
+   }
+
+   const update = {
+      $set: { isProcessing: true, processingStartedAt: new Date() },
+   }
+
+   const result = await collection.findOneAndUpdate(query, update, {
+      sort: { timestamp: 1 }, // Process the oldest message first
+      returnDocument: 'after',
+   })
+
+   return result.value
+}
+
 export { config }
 export * from '../types/database'
 export * from './index'
