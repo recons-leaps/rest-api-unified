@@ -9,6 +9,22 @@ REMOTE_TARGET="${REMOTE_USER}@${REMOTE_HOST}"
 
 echo "--- Starting deployment to ${REMOTE_HOST} ---"
 
+# Ensure local SSH directory and known_hosts are writable by this user so ssh can update known_hosts safely
+echo "Checking local ~/.ssh permissions..."
+if [ -d "$HOME/.ssh" ]; then
+    # make sure current user owns the directory and file
+    if [ "$(stat -f %u "$HOME/.ssh")" -ne "$(id -u)" ] || [ -e "$HOME/.ssh/known_hosts" -a "$(stat -f %u "$HOME/.ssh/known_hosts")" -ne "$(id -u)" ]; then
+        echo "Fixing ownership of ~/.ssh and known_hosts to $(id -un)" 
+        sudo chown -R "$(id -un):$(id -gn)" "$HOME/.ssh" || true
+    fi
+else
+    mkdir -p "$HOME/.ssh"
+fi
+# Ensure directory has correct permissions so mkstemp can create temp files there
+chmod 700 "$HOME/.ssh" || true
+touch "$HOME/.ssh/known_hosts" || true
+chmod 600 "$HOME/.ssh/known_hosts" || true
+
 # 1. Create remote project directory
 echo "1. Creating remote project directory..."
 ssh "${REMOTE_TARGET}" "mkdir -p ${REMOTE_DIR}"
@@ -17,6 +33,9 @@ ssh "${REMOTE_TARGET}" "mkdir -p ${REMOTE_DIR}"
 echo "2. Executing setup on remote..."
 ssh -t "${REMOTE_TARGET}" sudo bash << 'EOF'
 set -e
+
+# Prevent any interactive prompts during package installs
+export DEBIAN_FRONTEND=noninteractive
 
 # --- Packet Forwarding Setup using iptables ---
 
@@ -38,6 +57,29 @@ fuser -k 443/tcp || true
 
 # Update package lists
 apt-get update
+
+# Ensure commonly used utilities are installed so remote can receive rsync, use fuser/lsof, and run screen sessions
+echo "Installing rsync, psmisc (provides fuser), lsof, and screen if missing..."
+if ! dpkg-query -W -f='${Status}' rsync 2>/dev/null | grep -q "install ok installed"; then
+    DEBIAN_FRONTEND=noninteractive apt-get install -y rsync
+else
+    echo "rsync is already installed."
+fi
+if ! dpkg-query -W -f='${Status}' psmisc 2>/dev/null | grep -q "install ok installed"; then
+    DEBIAN_FRONTEND=noninteractive apt-get install -y psmisc
+else
+    echo "psmisc is already installed."
+fi
+if ! dpkg-query -W -f='${Status}' lsof 2>/dev/null | grep -q "install ok installed"; then
+    DEBIAN_FRONTEND=noninteractive apt-get install -y lsof
+else
+    echo "lsof is already installed."
+fi
+if ! dpkg-query -W -f='${Status}' screen 2>/dev/null | grep -q "install ok installed"; then
+    DEBIAN_FRONTEND=noninteractive apt-get install -y screen
+else
+    echo "screen is already installed."
+fi
 
 # Install iptables-persistent to save rules across reboots
 if ! dpkg-query -W -f='${Status}' iptables-persistent 2>/dev/null | grep -q "install ok installed"; then
@@ -96,19 +138,18 @@ systemctl start mongod || (echo "MongoDB daemon could not be started" && exit 1)
 
 # --- Node.js and npm Installation via nvm for tj user ---
 echo "Checking for Node.js and npm for tj user..."
-sudo -u tj bash -c '
-    export NVM_DIR="$HOME/.nvm"
+# Run as the tj user in a login shell so HOME and environment are correct
+sudo -u tj bash -lc '
+    NVM_DIR="/home/tj/.nvm"
     if [ -s "$NVM_DIR/nvm.sh" ]; then
         . "$NVM_DIR/nvm.sh"
     fi
 
-    if ! command -v npm &> /dev/null; then
+    if ! command -v npm >/dev/null 2>&1; then
         echo "npm not found. Installing Node.js via nvm for tj user..."
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-        
         # Source nvm again to use it in the same script
         . "$NVM_DIR/nvm.sh"
-        
         echo "Installing latest LTS Node.js version..."
         nvm install --lts
         nvm use --lts
@@ -117,15 +158,28 @@ sudo -u tj bash -c '
     else
         echo "npm is already installed for tj user."
     fi
-    
+
     echo "Node version: $(node -v)"
     echo "npm version: $(npm -v)"
+
+    # Install commonly used TypeScript CLI tools globally for the tj user
+    echo "Installing global TypeScript CLI tools (typescript, ts-node, ts-node-dev, nodemon) for tj user..."
+    . "$NVM_DIR/nvm.sh" || true
+    nvm use --lts || true
+    npm install -g typescript ts-node ts-node-dev nodemon || true
 '
 EOF
 
 # 3. Sync project files
 echo "3. Syncing project files..."
 rsync -avz --progress --exclude 'node_modules' --exclude '.git' --exclude 'deploy' . "${REMOTE_TARGET}:${REMOTE_DIR}"
+
+# Ensure remote files are owned by the remote user and have sane permissions
+echo "Setting ownership and permissions on remote files..."
+ssh "${REMOTE_TARGET}" "sudo chown -R ${REMOTE_USER}:${REMOTE_USER} ${REMOTE_DIR} && sudo find ${REMOTE_DIR} -type d -exec chmod 755 {} \; && sudo find ${REMOTE_DIR} -type f -exec chmod 644 {} \; || true"
+# Restore executable bits for scripts and bin files under scripts/ and node_modules/.bin
+ssh "${REMOTE_TARGET}" "sudo find ${REMOTE_DIR}/scripts -type f -name '*.sh' -exec chmod +x {} \; || true"
+ssh "${REMOTE_TARGET}" "if [ -d ${REMOTE_DIR}/node_modules/.bin ]; then sudo find ${REMOTE_DIR}/node_modules/.bin -type f -exec chmod +x {} \; || true; fi"
 
 # 4. Sync environment variables
 echo "4. Syncing environment variables to remote ~/.bashrc..."

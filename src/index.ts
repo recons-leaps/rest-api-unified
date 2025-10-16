@@ -57,7 +57,7 @@ app.use('/', shareRouter)
 app.use('/configure', configureRouter)
 
 // Start HTTP and HTTPS servers
-const startServer = async () => {
+export const startServer = async () => {
    try {
       // Execute startup scripts first to establish necessary tunnels
       executeStartupScripts()
@@ -124,11 +124,73 @@ const startServer = async () => {
       startPeriodicChecker()
    } catch (error) {
       logMessage(LogLevel.Error, `Failed to start servers: ${error}`)
-      process.exit(1)
+      // Rethrow so callers (like ensureServerRunning) can handle the failure
+      throw error
    }
 }
 
-startServer()
+// Helper to probe the local HTTP health endpoint
+export const checkServer = async (timeoutMs = 2000): Promise<boolean> => {
+   return new Promise((resolve) => {
+      const req = http.request(
+         {
+            hostname: 'localhost',
+            port: config.httpPort,
+            path: '/health',
+            method: 'GET',
+            timeout: timeoutMs,
+         },
+         (res) => {
+            res.on('data', () => {})
+            res.on('end', () => {
+               resolve(res.statusCode === 200)
+            })
+         }
+      )
+
+      req.on('error', () => resolve(false))
+      req.on('timeout', () => {
+         req.destroy()
+         resolve(false)
+      })
+      req.end()
+   })
+}
+
+// Ensure the REST API is running; if not, attempt to start it.
+export const ensureServerRunning = async (): Promise<boolean> => {
+   const alive = await checkServer()
+   if (alive) return true
+
+   // Not running - start server and poll until ready
+   try {
+      await startServer()
+   } catch (err) {
+      logMessage(
+         LogLevel.Error,
+         'Failed to start server from ensureServerRunning',
+         err
+      )
+      return false
+   }
+
+   // Poll for readiness (max 15s)
+   const deadline = Date.now() + 15000
+   while (Date.now() < deadline) {
+      // eslint-disable-next-line no-await-in-loop
+      if (await checkServer(2000)) return true
+      // eslint-disable-next-line no-await-in-loop
+      await new Promise((r) => setTimeout(r, 1000))
+   }
+
+   return false
+}
+
+// If this file is run directly, start the server. When required by tests, callers
+// should use `ensureServerRunning()` to control startup.
+if (require.main === module) {
+   startServer()
+}
 
 const gracefulShutdown = async () => {
    logMessage(LogLevel.Info, 'Starting graceful shutdown...')

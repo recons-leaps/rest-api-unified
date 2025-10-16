@@ -8,6 +8,7 @@ import {
    getSlackChannelInfo,
    getSlackChannelMembers,
    getSlackUsersInfo,
+   getSlackChannels,
 } from './slack'
 import { Message } from '../types/database'
 import { Db } from 'mongodb'
@@ -120,20 +121,38 @@ export async function interpolatePrompt(
                      memberIds && memberIds.length > 0
                         ? await getSlackUsersInfo(memberIds)
                         : []
+                  const allChannels = await getSlackChannels()
 
                   const contextParts = []
                   if (channelInfo) {
-                     contextParts.push(`- **Channel:** #${channelInfo.name}`)
+                     contextParts.push('**Current Channel:**')
+                     contextParts.push(
+                        `**Name:** #${channelInfo.name} (<#${msg.channelId}>)>`
+                     )
                      if (channelInfo.topic) {
-                        contextParts.push(`- **Topic:** ${channelInfo.topic}`)
+                        contextParts.push(`**Topic:** ${channelInfo.topic}`)
+                     }
+                     if (channelInfo.description) {
+                        contextParts.push(
+                           `**Description:** ${channelInfo.description}`
+                        )
                      }
                   }
+
                   if (members && members.length > 0) {
                      const memberList = members
                         .map((m) => `  - ${m.real_name || m.name} (<@${m.id}>)`)
                         .join('\n')
-                     contextParts.push(`- **Members:**\n${memberList}`)
+                     contextParts.push(`\n**Members**\n${memberList}`)
                   }
+
+                  if (allChannels && allChannels.length > 0) {
+                     const channelList = allChannels
+                        .map((c) => `#${c.name} (<#${c.id}>)`)
+                        .join('\n')
+                     contextParts.push(`\n**All Channels**\n${channelList}`)
+                  }
+
                   replacement = contextParts.join('\n')
                } else {
                   replacement = '[No Slack context available]'

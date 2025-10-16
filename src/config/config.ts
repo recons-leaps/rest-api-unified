@@ -26,8 +26,15 @@ export const deployment =
 export const config = {
    host: 'api.tjcoder.com',
    mongoUri: 'mongodb://localhost:27017/ergo',
-   sslKeyPath: './certificates/api.tjcoder.com.privkey.pem',
-   sslCertPath: './certificates/api.tjcoder.com.fullchain.pem',
+   mongo: {
+      collections: {
+         messages: 'messages',
+         memories: 'memories',
+         users: 'users',
+      },
+   },
+   sslKeyPath: './certificates/tjcoder.com.privkey.pem',
+   sslCertPath: './certificates/tjcoder.com.fullchain.pem',
 
    httpPort: deployment?.ports?.http,
    httpsPort: deployment?.ports?.https,

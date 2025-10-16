@@ -13,6 +13,21 @@ export async function connectToMongo() {
    return db
 }
 
+export function getDb(): Db {
+   if (!db) {
+      throw new Error('Database not connected. Call connectToMongo first.')
+   }
+   return db
+}
+
+export async function closeMongoConnection() {
+   if (client) {
+      await client.close()
+      client = null
+      db = null
+   }
+}
+
 export async function getMessageCollection(): Promise<Collection<Message>> {
    const database = await connectToMongo()
    return database.collection<Message>('messages')

@@ -118,6 +118,39 @@ export async function getSlackChannelInfo(
    }
 }
 
+export async function getSlackChannels(): Promise<
+   { id: string; name: string }[] | null
+> {
+   try {
+      const result = await slackClient.conversations.list({
+         types: 'public_channel',
+         limit: 100,
+      })
+
+      if (result.ok && result.channels) {
+         return result.channels
+            .map((c) => ({
+               id: c.id || '',
+               name: c.name || '',
+            }))
+            .filter((c) => c.id && c.name)
+      } else {
+         logMessage(
+            LogLevel.Error,
+            `Could not get channel list: ${result.error}`
+         )
+         return null
+      }
+   } catch (error) {
+      logMessage(
+         LogLevel.Error,
+         `Error fetching channel list from Slack`,
+         error
+      )
+      return null
+   }
+}
+
 export async function getSlackChannelMembers(
    channelId: string
 ): Promise<string[] | null> {
