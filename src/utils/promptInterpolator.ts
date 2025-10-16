@@ -10,6 +10,7 @@ import {
    getSlackUsersInfo,
    getSlackChannels,
 } from './slack'
+import { getToolDefinitions } from './toolRegistry'
 import { Message } from '../types/database'
 import { Db } from 'mongodb'
 
@@ -59,7 +60,7 @@ export async function interpolatePrompt(
    db?: Db
 ): Promise<string> {
    const directiveRegex =
-      /\{\{((?:env|file|exec|shares|slack_context):?.*?)\}\}/g
+      /\{\{((?:env|file|exec|shares|tools|slack_context):?.*?)\}\}/g
 
    const promises = Array.from(text.matchAll(directiveRegex)).map((match) => {
       const fullDirective = match[0]
@@ -111,6 +112,15 @@ export async function interpolatePrompt(
                   replacement = await getActiveSharesSummary(db)
                } else {
                   replacement = '[Database connection not available]'
+               }
+               break
+            case 'tools':
+               try {
+                  const toolDefs = getToolDefinitions()
+                  replacement = JSON.stringify(toolDefs, null, 2)
+               } catch (error) {
+                  console.error('Error getting tool definitions:', error)
+                  replacement = '[Error getting tool definitions]'
                }
                break
             case 'slack_context':

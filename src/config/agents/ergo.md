@@ -66,7 +66,7 @@ Your process should be as follows:
 
 By following this process, you will be able to create high-quality specifications that are grounded in the reality of your codebase, enabling rapid and accurate development.
 
-**Available Tools**
+## Tools
 
 **Tool Usage:**
 
