@@ -1,10 +1,9 @@
-import express, { Application, Request, Response } from 'express'
+import express, { Application, Request, Response, NextFunction } from 'express'
 import https from 'https'
 import http from 'http'
 import fs from 'fs'
 import path from 'path'
 import { config } from './config/config'
-import messagesRouter from './routes/messages'
 import authRouter from './routes/auth'
 import shareRouter from './routes/share'
 import configureRouter from './routes/configure'
@@ -12,17 +11,17 @@ import { proxyMiddleware } from './middleware/proxy'
 import { loggingMiddleware } from './middleware/logging'
 import { logMessage, LogLevel } from './utils/logger'
 import { prepopulateDatabase } from './data/prepopulate'
-import { connectToMongo } from './data'
+import { connectToMongo, closeMongoConnection } from './data'
 import {
    startPeriodicChecker,
-   isPeriodicCheckerProcessing,
    stopPeriodicChecker,
 } from './utils/periodicChecker'
 import { proxyActivatorService } from './services/proxyActivator'
 import { sendToSlack } from './utils/slack'
 import { Message } from './types/database'
-import { executeStartupScripts } from './utils/scriptExecutor'
-import { closeMongoConnection } from './data'
+import { initializeScripts } from './utils/scriptManager'
+import { loadTools } from './utils/toolRegistry'
+import slackRouter from './routes/messages/slack'
 
 const pkg = require('../package.json')
 
@@ -31,48 +30,39 @@ const app: Application = express()
 app.use(express.json({ limit: '50mb' }))
 app.use(express.static('public'))
 app.use(loggingMiddleware)
+app.use(proxyMiddleware)
 
-// Basic route for health check
-app.get('/health', (req: Request, res: Response) => {
-   res.status(200).json({ status: 'OK' })
-})
-// Root endpoint returning the API version
+// Root endpoint returning the API version and status
 app.get('/', (req: Request, res: Response) => {
    try {
-      res.status(200).json({ version: pkg.version })
+      res.status(200).json({ status: 'OK', version: pkg.version })
    } catch (error) {
       logMessage(LogLevel.Error, 'Failed to read package.json', error)
       res.status(500).json({ error: 'Could not retrieve API version' })
    }
 })
 
-// Mount messages router at /messages
-app.use('/messages', proxyMiddleware, messagesRouter)
+// Mount messages router at /messages/slack
+app.use('/messages/slack', slackRouter)
 
 // Mount auth router at /auth
 app.use('/auth', authRouter)
 
-// Mount share router at /
-app.use('/', shareRouter)
+// Mount share router at /share
+app.use('/share', shareRouter)
 
 // Mount configure router at /configure
 app.use('/configure', configureRouter)
 
+// Error handling for routes
+app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+   logMessage(LogLevel.Error, `Unhandled error: ${err.message}`, err.stack)
+   res.status(500).send('Internal Server Error')
+})
+
 // Start HTTP and HTTPS servers
 export const startServer = async () => {
    try {
-      // Execute startup scripts first to establish necessary tunnels
-      executeStartupScripts()
-
-      // Load SSL certificates
-      const keyPath = path.resolve(config.sslKeyPath)
-      const certPath = path.resolve(config.sslCertPath)
-
-      const httpsOptions = {
-         key: fs.readFileSync(keyPath),
-         cert: fs.readFileSync(certPath),
-      }
-
       // Connect to MongoDB and log status
       const db = await connectToMongo()
       logMessage(
@@ -85,24 +75,14 @@ export const startServer = async () => {
       // Prepopulate DB with users
       await prepopulateDatabase()
 
-      // Send a test message to Slack on startup
-      const testMessage: Message = {
-         sender: { type: 'assistant' },
-         recipients: [],
-         role: 'assistant',
-         content: `Ergo agent infrastructure version ${
-            pkg?.version
-         } deployed on (${require('os').hostname()}).`,
-         timestamp: new Date(),
-         platform: 'slack',
-         processedBy: ['system'],
-         metadata: {},
-         platformData: { channelId: config.slack.channels.general },
-         rawEvent: {},
-      }
+      // Load SSL certificates
+      const keyPath = path.resolve(config.sslKeyPath)
+      const certPath = path.resolve(config.sslCertPath)
 
-      await sendToSlack(testMessage)
-      logMessage(LogLevel.Info, 'Sent test Slack message on startup')
+      const httpsOptions = {
+         key: fs.readFileSync(keyPath),
+         cert: fs.readFileSync(certPath),
+      }
 
       // Start HTTP server
       http.createServer(app).listen(config.httpPort, () => {
@@ -124,6 +104,10 @@ export const startServer = async () => {
       // Start periodicChecker after startup
       logMessage(LogLevel.Info, 'Starting periodic message checker')
       startPeriodicChecker()
+
+      // Initialize scripts and load tools
+      await initializeScripts()
+      await loadTools()
    } catch (error) {
       logMessage(LogLevel.Error, `Failed to start servers: ${error}`)
       // Rethrow so callers (like ensureServerRunning) can handle the failure
@@ -138,7 +122,7 @@ export const checkServer = async (timeoutMs = 2000): Promise<boolean> => {
          {
             hostname: 'localhost',
             port: config.httpPort,
-            path: '/health',
+            path: '/', // Check root endpoint for health
             method: 'GET',
             timeout: timeoutMs,
          },
@@ -195,23 +179,21 @@ if (require.main === module) {
 }
 
 const gracefulShutdown = async () => {
-   logMessage(LogLevel.Info, 'Starting graceful shutdown...')
-   await proxyActivatorService.deactivate()
-
-   // Wait for the periodic checker to finish processing
-   if (isPeriodicCheckerProcessing()) {
-      logMessage(LogLevel.Info, 'Waiting for periodic checker to finish...')
-      // You might want to add a timeout here to prevent waiting indefinitely
-      while (isPeriodicCheckerProcessing()) {
-         await new Promise((resolve) => setTimeout(resolve, 1000))
-      }
-      logMessage(LogLevel.Info, 'Periodic checker finished.')
-   }
+   logMessage(LogLevel.Info, 'Shutting down gracefully...')
+   // Deactivate proxy first
+   await proxyActivatorService.deactivate().catch((error) => {
+      logMessage(
+         LogLevel.Error,
+         'Error deactivating proxy during shutdown',
+         error
+      )
+   })
 
    stopPeriodicChecker()
    await closeMongoConnection()
 
-   // You can add other cleanup tasks here, like closing the MongoDB connection
+   logMessage(LogLevel.Info, 'Periodic checker stopped.')
+   logMessage(LogLevel.Info, 'MongoDB connection closed.')
    process.exit(0)
 }
 

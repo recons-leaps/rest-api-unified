@@ -1,0 +1,36 @@
+import * as runInTerminal from '../config/agents/tools/run_in_terminal'
+import * as addSlackReaction from '../config/agents/tools/add_slack_reaction'
+import * as removeSlackReaction from '../config/agents/tools/remove_slack_reaction'
+import * as createStartupScript from '../config/agents/tools/create_startup_script'
+import * as deleteStartupScript from '../config/agents/tools/delete_startup_script'
+import * as getStartupScriptsStatus from '../config/agents/tools/get_startup_scripts_status'
+import * as restartStartupScript from '../config/agents/tools/restart_startup_script'
+import * as startStartupScript from '../config/agents/tools/start_startup_script'
+import * as stopStartupScript from '../config/agents/tools/stop_startup_script'
+import * as updateStartupScript from '../config/agents/tools/update_startup_script'
+
+const tools = [
+   runInTerminal,
+   addSlackReaction,
+   removeSlackReaction,
+   createStartupScript,
+   deleteStartupScript,
+   getStartupScriptsStatus,
+   restartStartupScript,
+   startStartupScript,
+   stopStartupScript,
+   updateStartupScript,
+]
+
+export function getToolDefinitions() {
+   return tools.map((tool) => tool.definition)
+}
+
+export async function executeTool(name:string, args: any) {
+   const tool = tools.find((t) => t.definition.name === name)
+   if (!tool) {
+      throw new Error(`Tool "${name}" not found.`)
+   }
+   // @ts-ignore
+   return tool[name](args)
+}

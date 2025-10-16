@@ -56,3 +56,12 @@ export interface Memory {
    createdAt: Date
    updatedAt?: Date
 }
+
+export interface StartupScript {
+   _id?: ObjectId
+   name: string
+   command: string
+   enabled: boolean
+   pid?: number
+   status?: 'running' | 'stopped' | 'error'
+}

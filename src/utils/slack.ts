@@ -5,7 +5,7 @@ import { logMessage, LogLevel } from './logger'
 import util from 'util'
 
 const slackToken = process.env.SLACK_BOT_TOKEN || ''
-const slackClient = new WebClient(slackToken)
+export const slackClient = new WebClient(slackToken)
 
 // Helper to validate Slack timestamp format
 function isValidSlackTs(ts: unknown): boolean {

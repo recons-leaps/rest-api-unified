@@ -1,0 +1,158 @@
+import { spawn, ChildProcess } from 'child_process'
+import {
+   getAllStartupScripts,
+   saveStartupScript,
+   StartupScript,
+   deleteStartupScript as dbDeleteStartupScript,
+   getStartupScript,
+} from '../data'
+import { logMessage, LogLevel } from './logger'
+
+const runningScripts: Map<string, ChildProcess> = new Map()
+
+async function updateScriptStatus(
+   name: string,
+   status: 'running' | 'stopped' | 'error',
+   pid?: number
+) {
+   const script = await getStartupScript(name)
+   if (script) {
+      script.status = status
+      script.pid = pid
+      await saveStartupScript(script)
+   }
+}
+
+export async function initializeScripts() {
+   logMessage(LogLevel.Info, 'Initializing startup scripts...')
+   const scripts = await getAllStartupScripts()
+   for (const script of scripts) {
+      if (script.enabled) {
+         await startScript(script.name)
+      }
+   }
+}
+
+export async function getScriptsStatus(): Promise<StartupScript[]> {
+   const scripts = await getAllStartupScripts()
+   return scripts.map((script) => {
+      const process = runningScripts.get(script.name)
+      return {
+         ...script,
+         status: process ? 'running' : 'stopped',
+         pid: process?.pid,
+      }
+   })
+}
+
+export async function startScript(name: string): Promise<string> {
+   if (runningScripts.has(name)) {
+      return `Script "${name}" is already running.`
+   }
+
+   const script = await getStartupScript(name)
+   if (!script) {
+      return `Script "${name}" not found.`
+   }
+
+   if (!script.enabled) {
+      return `Script "${name}" is disabled. Enable it before starting.`
+   }
+
+   try {
+      const [command, ...args] = script.command.split(' ')
+      const child = spawn(command, args, {
+         shell: true,
+         detached: true,
+         stdio: 'ignore',
+      })
+
+      child.unref() // Allow parent to exit independently
+
+      runningScripts.set(name, child)
+      await updateScriptStatus(name, 'running', child.pid)
+
+      logMessage(
+         LogLevel.Info,
+         `Started script "${name}" with PID ${child.pid}`
+      )
+      return `Script "${name}" started successfully with PID ${child.pid}.`
+   } catch (error) {
+      logMessage(LogLevel.Error, `Failed to start script "${name}"`, error)
+      await updateScriptStatus(name, 'error')
+      return `Failed to start script "${name}".`
+   }
+}
+
+export async function stopScript(name: string): Promise<string> {
+   const child = runningScripts.get(name)
+   if (!child || !child.pid) {
+      return `Script "${name}" is not running.`
+   }
+
+   try {
+      process.kill(-child.pid, 'SIGKILL') // Kill the process group
+      runningScripts.delete(name)
+      await updateScriptStatus(name, 'stopped', undefined)
+      logMessage(LogLevel.Info, `Stopped script "${name}"`)
+      return `Script "${name}" stopped successfully.`
+   } catch (error) {
+      logMessage(LogLevel.Error, `Failed to stop script "${name}"`, error)
+      return `Failed to stop script "${name}".`
+   }
+}
+
+export async function restartScript(name: string): Promise<string> {
+   await stopScript(name)
+   return await startScript(name)
+}
+
+export async function createScript(
+   name: string,
+   command: string,
+   enabled: boolean
+): Promise<string> {
+   const existing = await getStartupScript(name)
+   if (existing) {
+      return `Script "${name}" already exists.`
+   }
+   const newScript: StartupScript = { name, command, enabled, status: 'stopped' }
+   await saveStartupScript(newScript)
+   return `Script "${name}" created successfully.`
+}
+
+export async function updateScript(
+   name: string,
+   command?: string,
+   enabled?: boolean
+): Promise<string> {
+   const script = await getStartupScript(name)
+   if (!script) {
+      return `Script "${name}" not found.`
+   }
+
+   if (command !== undefined) {
+      script.command = command
+   }
+   if (enabled !== undefined) {
+      script.enabled = enabled
+   }
+
+   await saveStartupScript(script)
+
+   if (enabled === true && !runningScripts.has(name)) {
+      await startScript(name)
+   } else if (enabled === false && runningScripts.has(name)) {
+      await stopScript(name)
+   }
+
+   return `Script "${name}" updated successfully.`
+}
+
+export async function deleteScript(name: string): Promise<string> {
+   await stopScript(name)
+   const deleted = await dbDeleteStartupScript(name)
+   return deleted
+      ? `Script "${name}" deleted successfully.`
+      : `Script "${name}" not found.`
+}

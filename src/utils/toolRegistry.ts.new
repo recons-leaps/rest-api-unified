@@ -1,0 +1,75 @@
+import { runInTerminal } from './scriptExecutor'
+import {
+   addReactionToMessage,
+   removeReactionFromMessage,
+} from './slack'
+import { startupScriptTools } from '../config/agents/tools/startup_scripts'
+
+const tools = [
+   ...startupScriptTools,
+   {
+      name: 'run_in_terminal',
+      description:
+         'Execute a shell command in the terminal. Useful for file system operations, git commands, and other command-line tools.',
+      execute: async (args: {
+         command: string
+         statusActivity?: string
+         statusCompletion?: string
+      }) => {
+         return runInTerminal(args.command)
+      },
+   },
+   {
+      name: 'add_slack_reaction',
+      description: 'Add a reaction to a Slack message.',
+      execute: async (args: {
+         channel: string
+         timestamp: string
+         reaction: string
+      }) => {
+         await addReactionToMessage(
+            args.channel,
+            args.timestamp,
+            args.reaction
+         )
+         return 'Reaction added.'
+      },
+   },
+   {
+      name: 'remove_slack_reaction',
+      description: 'Remove a reaction from a Slack message.',
+      execute: async (args: {
+         channel: string
+         timestamp: string
+         reaction: string
+      }) => {
+         await removeReactionFromMessage(
+            args.channel,
+            args.timestamp,
+            args.reaction
+         )
+         return 'Reaction removed.'
+      },
+   },
+]
+
+export function getToolDefinitions() {
+   return tools.map((tool) => ({
+      name: tool.name,
+      description: tool.description,
+      // Assuming args can be derived from the execute function's signature
+      // This might need to be more sophisticated for a real implementation
+      parameters: {
+         type: 'object',
+         properties: {},
+      },
+   }))
+}
+
+export async function executeTool(name: string, args: any) {
+   const tool = tools.find((t) => t.name === name)
+   if (!tool) {
+      throw new Error(`Tool "${name}" not found.`)
+   }
+   return tool.execute(args)
+}

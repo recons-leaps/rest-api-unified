@@ -1,6 +1,6 @@
 import { MongoClient, Db, Collection, ObjectId } from 'mongodb'
 import { config } from '../config/config'
-import { Message, Memory, User } from '../types/database'
+import { Message, Memory, User, StartupScript } from '../types/database'
 
 let client: MongoClient | null = null
 let db: Db | null = null
@@ -41,6 +41,13 @@ export async function getMemoryCollection(): Promise<Collection<Memory>> {
 export async function getUserCollection(): Promise<Collection<User>> {
    const database = await connectToMongo()
    return database.collection<User>('users')
+}
+
+export async function getStartupScriptCollection(): Promise<
+   Collection<StartupScript>
+> {
+   const database = await connectToMongo()
+   return database.collection<StartupScript>('startup_scripts')
 }
 
 // Example: insert or update a message document
@@ -264,6 +271,43 @@ export async function getAndMarkNextUnprocessedAgentMessage(
    })
 
    return result.value
+}
+
+export async function getAllStartupScripts(): Promise<StartupScript[]> {
+   const collection = await getStartupScriptCollection()
+   return collection.find({}).toArray()
+}
+
+export async function getStartupScript(
+   name: string
+): Promise<StartupScript | null> {
+   const collection = await getStartupScriptCollection()
+   return collection.findOne({ name })
+}
+
+export async function saveStartupScript(
+   script: StartupScript
+): Promise<ObjectId> {
+   const collection = await getStartupScriptCollection()
+   const { _id, ...scriptToSave } = script as any
+
+   if (_id) {
+      await collection.updateOne(
+         { _id: new ObjectId(_id) },
+         { $set: scriptToSave },
+         { upsert: true }
+      )
+      return _id
+   } else {
+      const result = await collection.insertOne(scriptToSave)
+      return result.insertedId
+   }
+}
+
+export async function deleteStartupScript(name: string): Promise<boolean> {
+   const collection = await getStartupScriptCollection()
+   const result = await collection.deleteOne({ name })
+   return result.deletedCount === 1
 }
 
 export { config }

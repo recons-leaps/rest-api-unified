@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express'
 import os from 'os'
 import { LogLevel, logMessage } from '../../utils/logger'
 import { saveMessage } from '../../data'
-import { Platform, User, UserType, Message } from '../../types/database'
+import { User, Message } from '../../types/database'
 import { proxyActivatorService } from '../../services/proxyActivator'
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
