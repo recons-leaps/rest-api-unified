@@ -90,5 +90,5 @@ export const config = {
    loggingToSlackEnabled: true,
    promptFile: './src/config/agents/ergo.md',
    processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
-   cronSchedule: '*/1 * * * * *', // Cron schedule for periodic message checker,
+   cronSchedule: '*/5 * * * * *', // Cron schedule for periodic message checker,
 }

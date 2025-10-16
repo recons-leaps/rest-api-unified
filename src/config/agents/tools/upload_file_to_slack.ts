@@ -64,10 +64,25 @@ export async function upload_file_to_slack({
       })
 
       if (result.ok) {
-         logMessage(LogLevel.Info, `File uploaded to Slack channel ${channelId}`)
+         logMessage(
+            LogLevel.Info,
+            `File uploaded to Slack channel ${channelId}`
+         )
          const fileExtension = filePath.split('.').pop()?.toLowerCase()
          const textFileExtensions = [
-            'txt', 'js', 'ts', 'json', 'md', 'py', 'html', 'css', 'sh', 'xml', 'yaml', 'yml', 'log',
+            'txt',
+            'js',
+            'ts',
+            'json',
+            'md',
+            'py',
+            'html',
+            'css',
+            'sh',
+            'xml',
+            'yaml',
+            'yml',
+            'log',
          ]
 
          if (fileExtension && textFileExtensions.includes(fileExtension)) {
@@ -75,7 +90,11 @@ export async function upload_file_to_slack({
                const fileContent = fs.readFileSync(filePath, 'utf-8')
                return `File uploaded successfully. Content:\n\`\`\`\n${fileContent}\n\`\`\``
             } catch (readError) {
-               logMessage(LogLevel.Error, `Error reading uploaded text file ${filePath}`, readError)
+               logMessage(
+                  LogLevel.Error,
+                  `Error reading uploaded text file ${filePath}`,
+                  readError
+               )
                return `File uploaded successfully to Slack, but could not read its content.`
             }
          } else {
