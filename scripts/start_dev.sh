@@ -12,7 +12,7 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 cd "$SCRIPT_DIR/.."
 
 # Start npm run dev in a detached screen session named "rest-api-v2"
-screen -S rest-api-v2 -d -m bash -c 'source ~/.nvm/nvm.sh && source ~/.bashrc && npm run dev'
+screen -S rest-api-v2 -d -m bash -c 'source ~/.nvm/nvm.sh && source ~/.bashrc && npm run dev &> app.log'
 
 echo "Started 'npm run dev' in a detached screen session named 'rest-api-v2'."
 echo "To attach to the session, run: screen -r rest-api-v2"
