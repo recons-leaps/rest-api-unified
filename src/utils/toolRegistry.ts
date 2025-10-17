@@ -20,16 +20,13 @@ export async function loadTools(): Promise<Tool[]> {
       return tools
    }
 
-   const isProduction = process.env.NODE_ENV === 'production'
-   const toolsDir = isProduction
-      ? path.resolve(process.cwd(), 'dist/config/agents/tools')
-      : path.resolve(process.cwd(), 'src/config/agents/tools')
+   const toolsDir = path.resolve(process.cwd(), 'src/config/agents/tools')
    logMessage(LogLevel.Info, `Loading tools from: ${toolsDir}`)
 
    try {
       const toolFiles = fs
          .readdirSync(toolsDir)
-         .filter((file) => file.endsWith(isProduction ? '.js' : '.ts'))
+         .filter((file) => file.endsWith('.ts'))
 
       for (const file of toolFiles) {
          const toolName = path.basename(file, '.ts')

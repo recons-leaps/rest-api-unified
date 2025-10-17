@@ -126,7 +126,7 @@ EOF
 
 # 3. Sync project files to remote
 echo -e "${GREEN}3. Syncing project files...${NC}"
-rsync -avz --progress --exclude 'node_modules' --exclude '.git' --exclude 'deploy' . "${REMOTE_TARGET}:${REMOTE_DIR}"
+rsync -avz --progress --exclude 'node_modules' --exclude 'deploy' . "${REMOTE_TARGET}:${REMOTE_DIR}"
 
 # Set correct ownership and permissions on remote files
 echo -e "${BLUE}INFO:${NC} Setting ownership and permissions on remote files..."
@@ -137,25 +137,17 @@ ssh -t "${REMOTE_TARGET}" "find ${REMOTE_DIR}/scripts -type f -name '*.sh' -exec
 echo -e "${GREEN}4. Syncing production environment file...${NC}"
 scp .production.env "${REMOTE_TARGET}:${REMOTE_DIR}/.env"
 
-# 5. Install npm dependencies and build project on remote
-echo -e "${GREEN}5. Installing npm dependencies and building project on remote...${NC}"
+# 5. Install npm dependencies on remote
+echo -e "${GREEN}5. Installing npm dependencies on remote...${NC}"
 ssh "${REMOTE_TARGET}" "
     cd ${REMOTE_DIR}
     source ~/.bashrc
     npm install
-    npm run build
 "
 
 # 6. Start or restart the application with PM2
 echo -e "${GREEN}6. Starting/restarting application with PM2...${NC}"
-ssh "${REMOTE_TARGET}" "
-    cd ${REMOTE_DIR}
-    source ~/.bashrc
-    # Delete the old pm2 process and start a new one to ensure the correct start command is used.
-    pm2 delete ${PM2_APP_NAME} || true
-    pm2 start dist/index.js --name ${PM2_APP_NAME}
-    pm2 save
-"
+ssh "${REMOTE_TARGET}" "source ~/.bashrc && cd ${REMOTE_DIR} && pm2 delete ${PM2_APP_NAME} > /dev/null 2>&1 || true && pm2 start src/index.ts --name ${PM2_APP_NAME} --interpreter /usr/local/bin/ts-node && pm2 save"
 
 # 7. Verify application is running
 echo -e "${GREEN}7. Verifying application status...${NC}"
