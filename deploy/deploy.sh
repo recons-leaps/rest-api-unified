@@ -182,6 +182,9 @@ sudo -u tj bash -l << 'EOF'
     # Uninstall first to prevent ENOTEMPTY errors, || true to ignore errors if they don't exist
     npm uninstall -g typescript ts-node ts-node-dev nodemon || true
     npm install -g typescript ts-node ts-node-dev nodemon --force || true
+    
+    echo "Setting execute permissions for nvm binaries..."
+    chmod -R +x /home/tj/.nvm/versions/node/v22.20.0/bin/
 EOF
 
 # 3. Sync project files
