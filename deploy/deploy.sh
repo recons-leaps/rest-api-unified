@@ -185,7 +185,7 @@ sudo -u tj bash -l << 'EOF'
 EOF
 
     echo "Listing nvm versions to confirm path..."
-    ls -l /home/tj/.nvm/versions/node/
+    sudo -u tj ls -l /home/tj/.nvm/versions/node/
     echo "Setting execute permissions for nvm binaries..."
     sudo -u tj chmod -R +x /home/tj/.nvm/versions/node/*/bin/
 
