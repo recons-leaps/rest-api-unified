@@ -32,7 +32,7 @@
       "@types/chokidar": "^1.7.5",
       "@types/http-proxy-middleware": "^0.19.3",
       "bcryptjs": "^3.0.2",
-      "chalk": "^5.6.2",
+      "chalk": "^4.1.2",
       "chokidar": "^4.0.3",
       "commander": "^14.0.1",
       "date-fns": "^4.1.0",
