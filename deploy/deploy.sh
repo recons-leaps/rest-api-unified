@@ -184,6 +184,8 @@ sudo -u tj bash -l << 'EOF'
     npm install -g typescript ts-node ts-node-dev nodemon --force || true
 EOF
 
+    echo "Changing ownership of /home/tj to tj user..."
+    chown -R tj:tj /home/tj
     echo "Creating nvm versions directory if it doesn't exist..."
     sudo -u tj mkdir -p /home/tj/.nvm/versions/node/
     echo "Listing nvm versions to confirm path..."
