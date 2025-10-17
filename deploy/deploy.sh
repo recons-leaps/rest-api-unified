@@ -169,8 +169,8 @@ sudo -u tj bash -l << 'TJ_EOF'
         echo "npm not found. Installing Node.js via nvm for tj user..."
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
         # Source nvm again to use it in the same script
-        export NVM_DIR="\$HOME/.nvm"
-        [ -s "\$NVM_DIR/nvm.sh" ] && \. "\$NVM_DIR/nvm.sh"
+        export NVM_DIR="$HOME/.nvm"
+        [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
         echo "Installing latest LTS Node.js version..."
         nvm install --lts
         nvm use --lts
