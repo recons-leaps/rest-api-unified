@@ -181,8 +181,7 @@ sudo -u tj bash -l << 'EOF'
     nvm use --lts || true
     # Uninstall first to prevent ENOTEMPTY errors, || true to ignore errors if they don't exist
     npm uninstall -g typescript ts-node ts-node-dev nodemon || true
-    npm install -g typescript ts-node ts-node-dev nodemon || true
-EOF
+    npm install -g typescript ts-node ts-node-dev nodemon --force || true
 EOF
 
 # 3. Sync project files
