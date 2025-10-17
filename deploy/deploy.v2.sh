@@ -16,24 +16,7 @@ REMOTE_DIR="/home/tj/rest-api-stable"
 REMOTE_TARGET="${REMOTE_USER}@${REMOTE_HOST}"
 PM2_APP_NAME="rest-api-stable"
 
-# Array of local environment variables to sync to the remote server's .bashrc
-# Add any other variables you need to this list.
-ENV_VARS_TO_SYNC=(
-    "SLACK_BOT_TOKEN"
-    "SLACK_VERIFICATION_TOKEN"
-    "SLACK_SIGNING_SECRET"
-    "GOOGLE_API_KEY"
-    "GOOGLE_MODEL"
-    "AI_PROVIDER"
-)
-
 # --- Local Preparations ---
-
-# Source environment variables from a local .env file if it exists
-if [ -f .env ]; then
-    echo -e "${BLUE}INFO:${NC} Sourcing environment variables from local .env file..."
-    export $(cat .env | sed 's/#.*//g' | xargs)
-fi
 
 echo -e "${GREEN}--- Starting deployment to ${REMOTE_HOST} ---${NC}"
 
@@ -150,53 +133,9 @@ echo -e "${BLUE}INFO:${NC} Setting ownership and permissions on remote files..."
 ssh -t "${REMOTE_TARGET}" "sudo chown -R ${REMOTE_USER}:${REMOTE_USER} ${REMOTE_DIR} && find ${REMOTE_DIR} -type d -exec chmod 755 {} \; && find ${REMOTE_DIR} -type f -exec chmod 644 {} \; || true"
 ssh -t "${REMOTE_TARGET}" "find ${REMOTE_DIR}/scripts -type f -name '*.sh' -exec chmod +x {} \; || true"
 
-# 4. Sync environment variables
-echo -e "${GREEN}4. Syncing environment variables...${NC}"
-# Prepare the arguments for the remote script
-ENV_VAR_ARGS=""
-for var_name in "${ENV_VARS_TO_SYNC[@]}"; do
-    # Get the value of the variable. Use ${!var_name} for indirect reference.
-    var_value="${!var_name}"
-    # Pass the variable name and value as a single argument "NAME=VALUE"
-    ENV_VAR_ARGS+=" '${var_name}=${var_value}'"
-done
-
-# The remote script will parse these arguments
-ssh "${REMOTE_TARGET}" "bash -s ${ENV_VAR_ARGS}" << 'EOF'
-set -e
-BASHRC_FILE="$HOME/.bashrc"
-
-# Function to update or add a variable to .bashrc
-update_or_add_var() {
-   local var_name="$1"
-   local var_value="$2"
-
-   if [ -z "$var_value" ]; then
-      echo "Skipping ${var_name}: No value provided."
-      return
-   fi
-
-   local export_line="export ${var_name}=\"${var_value}\""
-   if grep -q "^export ${var_name}=" "${BASHRC_FILE}"; then
-      echo "Updating ${var_name} in ${BASHRC_FILE}..."
-      sed -i "s|^export ${var_name}=.*|${export_line}|" "${BASHRC_FILE}"
-   else
-      echo "Adding ${var_name} to ${BASHRC_FILE}..."
-      echo "${export_line}" >> "${BASHRC_FILE}"
-   fi
-}
-
-# Loop through all arguments passed to the script
-for arg in "$@"; do
-    # Split the argument by the first '='
-    var_name="${arg%%=*}"
-    var_value="${arg#*=}"
-    update_or_add_var "$var_name" "$var_value"
-done
-
-echo "Sourcing ${BASHRC_FILE} to apply changes for this session..."
-source "${BASHRC_FILE}"
-EOF
+# 4. Sync production environment file
+echo -e "${GREEN}4. Syncing production environment file...${NC}"
+scp .production.env "${REMOTE_TARGET}:${REMOTE_DIR}/.env"
 
 # 5. Install npm dependencies and build project on remote
 echo -e "${GREEN}5. Installing npm dependencies and building project on remote...${NC}"
