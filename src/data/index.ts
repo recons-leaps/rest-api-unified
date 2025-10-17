@@ -328,7 +328,18 @@ export async function getUnprocessedAgentMessages(
 export async function getAllStartupScripts(): Promise<StartupScript[]> {
    const collection = await getStartupScriptCollection()
    const startupScriptsDb = await collection.find({}).toArray()
-   return [...config?.startupScripts, ...startupScriptsDb]
+   const configScripts = config?.startupScripts || []
+
+   const configScriptNames = new Set(configScripts.map((script) => script.name))
+
+   const combinedScripts = [
+      ...configScripts,
+      ...startupScriptsDb.filter(
+         (script) => !configScriptNames.has(script.name)
+      ),
+   ]
+
+   return combinedScripts
 }
 
 export async function getStartupScript(
