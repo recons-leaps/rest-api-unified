@@ -184,6 +184,10 @@ sudo -u tj bash -l << 'EOF'
     npm install -g typescript ts-node ts-node-dev nodemon --force || true
 EOF
 
+    echo "Creating tj group if it doesn't exist..."
+    if ! getent group tj >/dev/null; then
+        groupadd tj
+    fi
     echo "Changing ownership of /home/tj to tj user..."
     chown -R tj:tj /home/tj
     echo "Creating nvm versions directory if it doesn't exist..."
