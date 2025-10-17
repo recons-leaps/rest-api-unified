@@ -184,6 +184,8 @@ sudo -u tj bash -l << 'EOF'
     npm install -g typescript ts-node ts-node-dev nodemon --force || true
 EOF
 
+    echo "Creating nvm versions directory if it doesn't exist..."
+    sudo -u tj mkdir -p /home/tj/.nvm/versions/node/
     echo "Listing nvm versions to confirm path..."
     sudo -u tj ls -l /home/tj/.nvm/versions/node/
     echo "Setting execute permissions for nvm binaries..."
