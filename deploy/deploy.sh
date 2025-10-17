@@ -1,11 +1,27 @@
 #!/bin/bash
 set -e
 
+# Parse command-line arguments
+ATTACH_TO_SCREEN=false
+for arg in "$@"
+do
+    if [ "$arg" == "--output" ]
+    then
+        ATTACH_TO_SCREEN=true
+        shift # remove --output from the argument list
+    fi
+done
+
 # Define remote user and host
 REMOTE_USER="tj"
 REMOTE_HOST="api.tjcoder.com"
 REMOTE_DIR="/home/tj/rest-api-v2-stable-0.7.9"
 REMOTE_TARGET="${REMOTE_USER}@${REMOTE_HOST}"
+
+# Source environment variables from .env file
+if [ -f .env ]; then
+    export $(cat .env | sed 's/#.*//g' | xargs)
+fi
 
 echo "--- Starting deployment to ${REMOTE_HOST} ---"
 
@@ -139,12 +155,10 @@ systemctl start mongod || (echo "MongoDB daemon could not be started" && exit 1)
 # --- Node.js and npm Installation via nvm for tj user ---
 echo "Checking for Node.js and npm for tj user..."
 # Run as the tj user in a login shell so HOME and environment are correct
-sudo -u tj bash -lc '
-    NVM_DIR="/home/tj/.nvm"
-    if [ -s "$NVM_DIR/nvm.sh" ]; then
-        . "$NVM_DIR/nvm.sh"
-    fi
-
+sudo -u tj bash -l << 'EOF'
+    export NVM_DIR="/home/tj/.nvm"
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+    
     if ! command -v npm >/dev/null 2>&1; then
         echo "npm not found. Installing Node.js via nvm for tj user..."
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
@@ -162,12 +176,13 @@ sudo -u tj bash -lc '
     echo "Node version: $(node -v)"
     echo "npm version: $(npm -v)"
 
-    # Install commonly used TypeScript CLI tools globally for the tj user
-    echo "Installing global TypeScript CLI tools (typescript, ts-node, ts-node-dev, nodemon) for tj user..."
-    . "$NVM_DIR/nvm.sh" || true
+    # Reinstall commonly used TypeScript CLI tools globally for the tj user
+    echo "Reinstalling global TypeScript CLI tools (typescript, ts-node, ts-node-dev, nodemon) for tj user..."
     nvm use --lts || true
+    # Uninstall first to prevent ENOTEMPTY errors, || true to ignore errors if they don't exist
+    npm uninstall -g typescript ts-node ts-node-dev nodemon || true
     npm install -g typescript ts-node ts-node-dev nodemon || true
-'
+EOF
 EOF
 
 # 3. Sync project files
@@ -289,3 +304,10 @@ echo "Verifying iptables port forwarding to the application..."
 ssh "${REMOTE_TARGET}" "curl -f -k --head https://localhost"
 
 echo "--- Deployment finished successfully! ---"
+
+# Attach to the screen session if --output flag was used
+if [ "$ATTACH_TO_SCREEN" = true ]; then
+    echo "--- Attaching to remote screen session ---"
+    # Use -t to allocate a pseudo-terminal for the interactive screen session
+    ssh -t "${REMOTE_TARGET}" "screen -r rest-api-v2"
+fi

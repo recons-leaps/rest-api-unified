@@ -225,6 +225,7 @@ export async function getAndMarkNextUnprocessedAgentMessage(
          'platform': 'slack',
          'rawEvent.event.channel_type': 'channel',
          'rawEvent.event.team': agentTeamId,
+         'rawEvent.event.user': { $ne: agentBotUserId },
       },
    ]
 
@@ -264,6 +265,64 @@ export async function getAndMarkNextUnprocessedAgentMessage(
    })
 
    return result.value
+}
+
+export async function getUnprocessedAgentMessages(
+   senderSlackId: string | null,
+   processorName: string,
+   agentBotUserId: string,
+   agentTeamId: string
+): Promise<Message[]> {
+   const database = await connectToMongo()
+   const collection = database.collection<Message>('messages')
+   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000)
+
+   const senderOrRecipientConditions: any[] = [
+      {
+         recipients: {
+            $elemMatch: {
+               'slack': agentBotUserId,
+               'platformData.team': agentTeamId,
+            },
+         },
+      },
+      // Condition to capture general user messages in channels where the bot is active
+      {
+         'role': 'user',
+         'platform': 'slack',
+         'rawEvent.event.channel_type': 'channel',
+         'rawEvent.event.team': agentTeamId,
+         'rawEvent.event.user': { $ne: agentBotUserId },
+      },
+   ]
+
+   if (senderSlackId) {
+      senderOrRecipientConditions.unshift({ 'sender.slack': senderSlackId })
+   }
+
+   const query = {
+      $and: [
+         { $or: senderOrRecipientConditions },
+         {
+            $or: [
+               { processedBy: { $exists: false } },
+               {
+                  processedBy: {
+                     $not: { $elemMatch: { $eq: processorName } },
+                  },
+               },
+            ],
+         },
+         {
+            $or: [
+               { isProcessing: { $ne: true } },
+               { processingStartedAt: { $lt: fiveMinutesAgo } }, // Re-process if stuck for 5+ mins
+            ],
+         },
+      ],
+   }
+
+   return collection.find(query).sort({ timestamp: 1 }).toArray()
 }
 
 export async function getAllStartupScripts(): Promise<StartupScript[]> {
