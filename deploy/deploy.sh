@@ -184,8 +184,10 @@ sudo -u tj bash -l << 'EOF'
     npm install -g typescript ts-node ts-node-dev nodemon --force || true
 EOF
 
+    echo "Listing nvm versions to confirm path..."
+    ls -l /home/tj/.nvm/versions/node/
     echo "Setting execute permissions for nvm binaries..."
-    chmod -R +x /home/tj/.nvm/versions/node/v22.20.0/bin/
+    sudo -u tj chmod -R +x /home/tj/.nvm/versions/node/*/bin/
 
 
 # 3. Sync project files
