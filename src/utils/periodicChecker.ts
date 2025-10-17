@@ -170,7 +170,11 @@ async function processNextAgentMessage() {
    try {
       const promptFilePath = path.resolve(process.cwd(), config.promptFile)
       const rawPrompt = fs.readFileSync(promptFilePath, 'utf-8')
-      systemPrompt = await interpolatePrompt(rawPrompt, msg)
+      systemPrompt = await interpolatePrompt(
+         rawPrompt,
+         path.dirname(promptFilePath),
+         msg
+      )
       await logMessage(
          LogLevel.Info,
          `Successfully loaded and interpolated system prompt for this run.`

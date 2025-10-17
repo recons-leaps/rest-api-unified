@@ -52,6 +52,7 @@ async function generatePrompt(): Promise<void> {
 
       const interpolatedPrompt = await interpolatePrompt(
          promptTemplate,
+         path.dirname(promptFilePath),
          mockMessage,
          db || undefined
       )

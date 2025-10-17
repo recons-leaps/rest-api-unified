@@ -1,6 +1,7 @@
 import { promises as fs } from 'fs'
 import { exec } from 'child_process'
 import { promisify } from 'util'
+import * as path from 'path'
 import { connectToMongo } from '../data'
 import Share from '../models/Share'
 import { formatDistanceToNow } from 'date-fns'
@@ -56,6 +57,7 @@ const getActiveSharesSummary = async (db: Db): Promise<string> => {
  */
 export async function interpolatePrompt(
    text: string,
+   basePath: string,
    msg?: Message,
    db?: Db
 ): Promise<string> {
@@ -85,10 +87,14 @@ export async function interpolatePrompt(
                break
             case 'file':
                try {
-                  replacement = await fs.readFile(value, 'utf-8')
+                  const filePath = path.resolve(basePath, value)
+                  replacement = await fs.readFile(filePath, 'utf-8')
                } catch (error) {
                   console.error(
-                     `Error reading file for directive {{file:${value}}}:`,
+                     `Error reading file for directive {{file:${value}}} at path ${path.resolve(
+                        basePath,
+                        value
+                     )}:`,
                      error
                   )
                   replacement = `[Error reading file: ${value}]`

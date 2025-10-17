@@ -53,6 +53,7 @@ async function testInterpolator() {
       console.log('Interpolating the prompt...')
       const interpolatedPrompt = await interpolatePrompt(
          rawPrompt,
+         path.dirname(promptFilePath),
          {
             channelId,
          } as Message,
