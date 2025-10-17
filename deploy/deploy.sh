@@ -155,15 +155,18 @@ systemctl start mongod || (echo "MongoDB daemon could not be started" && exit 1)
 # --- Node.js and npm Installation via nvm for tj user ---
 echo "Checking for Node.js and npm for tj user..."
 # Run as the tj user in a login shell so HOME and environment are correct
-sudo -u tj bash -l << 'EOF'
-    export NVM_DIR="/home/tj/.nvm"
-    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+sudo -u tj bash -l << 'TJ_EOF'
+    set -e
     
+    # Source .bashrc to ensure NVM is loaded
+    . ~/.bashrc
+
     if ! command -v npm >/dev/null 2>&1; then
         echo "npm not found. Installing Node.js via nvm for tj user..."
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
         # Source nvm again to use it in the same script
-        . "$NVM_DIR/nvm.sh"
+        export NVM_DIR="\$HOME/.nvm"
+        [ -s "\$NVM_DIR/nvm.sh" ] && \. "\$NVM_DIR/nvm.sh"
         echo "Installing latest LTS Node.js version..."
         nvm install --lts
         nvm use --lts
@@ -173,8 +176,8 @@ sudo -u tj bash -l << 'EOF'
         echo "npm is already installed for tj user."
     fi
 
-    echo "Node version: $(node -v)"
-    echo "npm version: $(npm -v)"
+    echo "Node version: \$(node -v)"
+    echo "npm version: \$(npm -v)"
 
     # Reinstall commonly used TypeScript CLI tools globally for the tj user
     echo "Reinstalling global TypeScript CLI tools (typescript, ts-node, ts-node-dev, nodemon) for tj user..."
@@ -182,7 +185,7 @@ sudo -u tj bash -l << 'EOF'
     # Uninstall first to prevent ENOTEMPTY errors, || true to ignore errors if they don't exist
     npm uninstall -g typescript ts-node ts-node-dev nodemon || true
     npm install -g typescript ts-node ts-node-dev nodemon --force || true
-EOF
+TJ_EOF
 
     echo "Creating tj group if it doesn't exist..."
     if ! /usr/bin/getent group tj >/dev/null; then
