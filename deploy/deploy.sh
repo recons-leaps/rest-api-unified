@@ -185,8 +185,8 @@ sudo -u tj bash -l << 'EOF'
 EOF
 
     echo "Creating tj group if it doesn't exist..."
-    if ! /bin/getent group tj >/dev/null; then
-        /sbin/groupadd tj
+    if ! getent group tj >/dev/null; then
+        groupadd tj
     fi
     echo "Changing ownership of /home/tj to tj user..."
     chown -R tj:tj /home/tj
