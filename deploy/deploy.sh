@@ -72,6 +72,10 @@ fuser -k 80/tcp || true
 fuser -k 443/tcp || true
 
 # Update package lists
+while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || fuser /var/lib/apt/lists/lock >/dev/null 2>&1 ; do
+   echo "Waiting for other package managers to finish..."
+   sleep 5
+done
 apt-get update
 
 # Ensure commonly used utilities are installed so remote can receive rsync, use fuser/lsof, and run screen sessions
