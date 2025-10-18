@@ -148,7 +148,7 @@ ssh "${REMOTE_TARGET}" "
 
 # 6. Start or restart the application with PM2
 echo -e "${GREEN}6. Starting/restarting application with PM2...${NC}"
-ssh "${REMOTE_TARGET}" "source ~/.bashrc && cd ${REMOTE_DIR} && pm2 delete ${PM2_APP_NAME} > /dev/null 2>&1 || true && pm2 start npm --name \"${PM2_APP_NAME}\" -- run start && pm2 save"
+ssh "${REMOTE_TARGET}" "source ~/.bashrc && cd ${REMOTE_DIR} && pm2 delete ${PM2_APP_NAME} > /dev/null 2>&1 || true && pm2 start --name \"${PM2_APP_NAME}\" --interpreter ts-node -- src/index.ts && pm2 save"
 
 # 7. Verify application is running
 echo -e "${GREEN}7. Verifying application status...${NC}"

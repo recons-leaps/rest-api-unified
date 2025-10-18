@@ -1,31 +1,67 @@
 import { spawn, ChildProcess } from 'child_process'
 import { logMessage, LogLevel } from './logger'
 import {
-   getAllStartupScripts,
+   getDbStartupScripts,
    saveStartupScript,
    deleteStartupScript,
    getStartupScript,
 } from '../data'
 import { StartupScript } from '../types/database'
+import { config } from '../config/config'
 
 const runningScripts: Map<string, ChildProcess> = new Map()
 
-export async function initializeScripts() {
-   logMessage(LogLevel.Info, 'Initializing startup scripts...')
-   const scripts = await getAllStartupScripts()
-   for (const script of scripts) {
-      if (script.enabled) {
-         await startScript(script.name)
+export async function initializePreDbScripts() {
+   logMessage(LogLevel.Info, 'Initializing pre-database startup scripts...')
+   const scripts = config.startupScripts?.filter((s) => s.stage === 'pre-db')
+   if (scripts) {
+      for (const script of scripts) {
+         if (script.enabled) {
+            await startScript(script)
+         }
       }
    }
-   logMessage(LogLevel.Info, 'Startup scripts initialized.')
+   logMessage(LogLevel.Info, 'Pre-database startup scripts initialized.')
 }
 
-export async function startScript(name: string): Promise<string> {
-   let script = await getStartupScript(name)
-   if (!script) {
-      return `Error: Script '${name}' not found.`
+export async function initializePostDbScripts() {
+   logMessage(LogLevel.Info, 'Initializing post-database startup scripts...')
+   const configScripts =
+      config.startupScripts?.filter((s) => s.stage !== 'pre-db') || []
+   const dbScripts = await getDbStartupScripts()
+
+   const combinedScripts = [...configScripts]
+   const configScriptNames = new Set(configScripts.map((s) => s.name))
+
+   for (const dbScript of dbScripts) {
+      if (!configScriptNames.has(dbScript.name)) {
+         combinedScripts.push(dbScript)
+      }
    }
+
+   for (const script of combinedScripts) {
+      if (script.enabled) {
+         await startScript(script)
+      }
+   }
+   logMessage(LogLevel.Info, 'Post-database startup scripts initialized.')
+}
+
+export async function startScript(
+   script: StartupScript | string
+): Promise<string> {
+   let scriptToStart: StartupScript | null = null
+   if (typeof script === 'string') {
+      scriptToStart = await getStartupScript(script)
+   } else {
+      scriptToStart = script
+   }
+
+   if (!scriptToStart) {
+      return `Error: Script not found.`
+   }
+
+   const { name, command } = scriptToStart
 
    if (runningScripts.has(name)) {
       return `Script '${name}' is already running with PID ${
@@ -33,16 +69,18 @@ export async function startScript(name: string): Promise<string> {
       }.`
    }
 
-   logMessage(LogLevel.Info, `Starting script: ${script.name}`)
+   logMessage(LogLevel.Info, `Starting script: ${name}`)
    try {
-      const child = spawn(script.command, { shell: true, detached: true })
+      const child = spawn(command, { shell: true, detached: true })
       runningScripts.set(name, child)
 
-      script.pid = child.pid
-      script.status = 'running'
-      await saveStartupScript(script)
+      scriptToStart.pid = child.pid
+      scriptToStart.status = 'running'
+      if (typeof script === 'string') {
+         await saveStartupScript(scriptToStart)
+      }
 
-      child.unref() // Allow the parent to exit independently of the child
+      child.unref()
 
       child.on('exit', async (code, signal) => {
          logMessage(
@@ -50,11 +88,11 @@ export async function startScript(name: string): Promise<string> {
             `Script '${name}' (PID: ${child.pid}) exited with code ${code} and signal ${signal}`
          )
          runningScripts.delete(name)
-         script = await getStartupScript(name) // Re-fetch to get latest state
-         if (script) {
-            script.pid = undefined
-            script.status = code !== 0 ? 'error' : 'stopped'
-            await saveStartupScript(script)
+         const freshScript = await getStartupScript(name)
+         if (freshScript) {
+            freshScript.pid = undefined
+            freshScript.status = code !== 0 ? 'error' : 'stopped'
+            await saveStartupScript(freshScript)
          }
       })
 
@@ -64,11 +102,11 @@ export async function startScript(name: string): Promise<string> {
             `Failed to start script '${name}' (PID: ${child.pid}): ${err.message}`
          )
          runningScripts.delete(name)
-         script = await getStartupScript(name)
-         if (script) {
-            script.pid = undefined
-            script.status = 'error'
-            await saveStartupScript(script)
+         const freshScript = await getStartupScript(name)
+         if (freshScript) {
+            freshScript.pid = undefined
+            freshScript.status = 'error'
+            await saveStartupScript(freshScript)
          }
       })
 
@@ -78,9 +116,11 @@ export async function startScript(name: string): Promise<string> {
          LogLevel.Error,
          `Error spawning script '${name}': ${error.message}`
       )
-      script.pid = undefined
-      script.status = 'error'
-      await saveStartupScript(script)
+      scriptToStart.pid = undefined
+      scriptToStart.status = 'error'
+      if (typeof script === 'string') {
+         await saveStartupScript(scriptToStart)
+      }
       return `Error starting script '${name}': ${error.message}`
    }
 }
@@ -101,7 +141,7 @@ export async function stopScript(name: string): Promise<string> {
       `Stopping script: ${script.name} (PID: ${child.pid})`
    )
    try {
-      process.kill(-child.pid, 'SIGTERM') // Kill the process group
+      process.kill(-child.pid, 'SIGTERM')
       runningScripts.delete(name)
       script.pid = undefined
       script.status = 'stopped'
@@ -121,7 +161,6 @@ export async function stopScript(name: string): Promise<string> {
 export async function restartScript(name: string): Promise<string> {
    logMessage(LogLevel.Info, `Restarting script: ${name}`)
    const stopResult = await stopScript(name)
-   // Give a small delay to ensure the process has fully terminated
    await new Promise((resolve) => setTimeout(resolve, 1000))
    const startResult = await startScript(name)
    return `Restart initiated for '${name}'. Stop result: ${stopResult}. Start result: ${startResult}.`
@@ -187,26 +226,27 @@ export async function deleteScript(name: string): Promise<string> {
 }
 
 export async function getScriptsStatus(): Promise<StartupScript[]> {
-   const scripts = await getAllStartupScripts()
-   // Ensure the status of running scripts is up-to-date
-   for (const script of scripts) {
-      if (
-         runningScripts.has(script.name) &&
-         script.pid !== runningScripts.get(script.name)?.pid
-      ) {
-         // PID mismatch, update in DB
-         script.pid = runningScripts.get(script.name)?.pid
+   const dbScripts = await getDbStartupScripts()
+   const configScripts = config.startupScripts || []
+   const combinedScripts = [...configScripts, ...dbScripts]
+
+   const scriptMap = new Map(combinedScripts.map((s) => [s.name, s]))
+
+   for (const script of combinedScripts) {
+      const runningProcess = runningScripts.get(script.name)
+      if (runningProcess && script.pid !== runningProcess.pid) {
+         script.pid = runningProcess.pid
          script.status = 'running'
-         await saveStartupScript(script)
-      } else if (
-         !runningScripts.has(script.name) &&
-         script.status === 'running'
-      ) {
-         // Script was running but is no longer tracked, mark as stopped/error
+         if (!configScripts.find((cs) => cs.name === script.name)) {
+            await saveStartupScript(script)
+         }
+      } else if (!runningProcess && script.status === 'running') {
          script.pid = undefined
-         script.status = 'stopped' // Assume stopped, could be error but we don't have exit code here
-         await saveStartupScript(script)
+         script.status = 'stopped'
+         if (!configScripts.find((cs) => cs.name === script.name)) {
+            await saveStartupScript(script)
+         }
       }
    }
-   return getAllStartupScripts() // Re-fetch to get the latest updated statuses
+   return Array.from(scriptMap.values())
 }

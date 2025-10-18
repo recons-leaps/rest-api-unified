@@ -1,5 +1,5 @@
-import dotenv from 'dotenv';
-dotenv.config();
+import dotenv from 'dotenv'
+dotenv.config()
 
 import express, { Application, Request, Response, NextFunction } from 'express'
 import https from 'https'
@@ -24,14 +24,24 @@ import { sendToSlack } from './utils/slack'
 import bodyParser from 'body-parser'
 import slackMessagesRouter from './routes/messages/slack'
 import verifySlackSignature from './middleware/slackAuth'
-import { initializeScripts } from './utils/scriptManager'
+import {
+   initializePreDbScripts,
+   initializePostDbScripts,
+} from './utils/scriptManager'
 import { loadTools } from './utils/toolRegistry'
 
-const pkg = require('../package.json')
+const pkg = JSON.parse(fs.readFileSync('./package.json', 'utf-8'))
 
 const app: Application = express()
 
-app.use(bodyParser.json({ verify: (req, res, buf) => { (req as any).rawBody = buf }, limit: '50mb' }))
+app.use(
+   bodyParser.json({
+      verify: (req, res, buf) => {
+         ;(req as any).rawBody = buf
+      },
+      limit: '50mb',
+   })
+)
 app.use(bodyParser.urlencoded({ extended: true }))
 app.use(express.static('public'))
 app.use(loggingMiddleware)
@@ -68,6 +78,9 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 // Start HTTP and HTTPS servers
 export const startServer = async () => {
    try {
+      // Initialize pre-DB scripts first
+      await initializePreDbScripts()
+
       // Connect to MongoDB and log status
       const db = await connectToMongo()
       logMessage(
@@ -108,11 +121,12 @@ export const startServer = async () => {
 
       // Start periodicChecker after startup
       logMessage(LogLevel.Info, 'Starting periodic message checker')
-      startPeriodicChecker()
 
       // Initialize scripts and load tools
-      await initializeScripts()
+      await initializePostDbScripts()
       await loadTools()
+
+      startPeriodicChecker()
    } catch (error) {
       logMessage(LogLevel.Error, `Failed to start servers: ${error}`)
       // Rethrow so callers (like ensureServerRunning) can handle the failure
@@ -179,7 +193,7 @@ export const ensureServerRunning = async (): Promise<boolean> => {
 
 // If this file is run directly, start the server. When required by tests, callers
 // should use `ensureServerRunning()` to control startup.
-if (require.main === module) {
+if (process.argv[1] === path.resolve(process.cwd(), 'src/index.ts')) {
    startServer()
 }
 

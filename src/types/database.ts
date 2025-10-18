@@ -64,4 +64,5 @@ export interface StartupScript {
    enabled: boolean
    pid?: number
    status?: 'running' | 'stopped' | 'error'
+   stage?: 'pre-db' | 'post-db'
 }

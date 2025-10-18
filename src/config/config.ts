@@ -1,3 +1,5 @@
+import { StartupScript } from '../types/database'
+
 export const development = {
    ports: {
       http: 3001,
@@ -22,6 +24,27 @@ export const deployment =
    process?.env?.REST_API_ENVIRONMENT == 'development'
       ? development
       : production
+
+const startupScripts: StartupScript[] = [
+   {
+      name: 'reverse_ssh_tunnel',
+      command: `ssh -N -R 443:localhost:${deployment?.ports?.https} root@api.tjcoder.com`,
+      enabled: false,
+   },
+   {
+      name: 'database_ssh_tunnel',
+      command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com',
+      enabled: process.env.REST_API_ENVIRONMENT == 'development',
+      stage: 'pre-db',
+   },
+   {
+      name: 'reverse_ssh_tunnel_from_production',
+      command: `ssh -N -R ${deployment?.ports?.proxy}:localhost:${deployment?.ports?.http} tj@api.tjcoder.com`,
+      enabled:
+         process.env.REST_API_ENVIRONMENT == 'development' &&
+         deployment?.ports?.proxy > 0,
+   },
+]
 
 export const config = {
    host: 'api.tjcoder.com',
@@ -60,25 +83,7 @@ export const config = {
    background: '<Insert bio here>',
    route: '/messages',
 
-   startupScripts: [
-      {
-         name: 'reverse_ssh_tunnel',
-         command: `ssh -N -R 443:localhost:${deployment?.ports?.https} root@api.tjcoder.com`,
-         enabled: false,
-      },
-      {
-         name: 'database_ssh_tunnel',
-         command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com',
-         enabled: process.env.REST_API_ENVIRONMENT == 'development',
-      },
-      {
-         name: 'reverse_ssh_tunnel_from_production',
-         command: `ssh -N -R ${deployment?.ports?.proxy}:localhost:${deployment?.ports?.http} tj@api.tjcoder.com`,
-         enabled:
-            process.env.REST_API_ENVIRONMENT == 'development' &&
-            deployment?.ports?.proxy > 0,
-      },
-   ],
+   startupScripts,
    api: {
       keys: [
          {
