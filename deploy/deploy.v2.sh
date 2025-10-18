@@ -152,7 +152,7 @@ ssh "${REMOTE_TARGET}" "source ~/.bashrc && cd ${REMOTE_DIR} && pm2 delete ${PM2
 
 # 7. Verify application is running
 echo -e "${GREEN}7. Verifying application status...${NC}"
-MAX_RETRIES=12
+MAX_RETRIES=24
 RETRY_INTERVAL=5
 APP_READY=false
 
