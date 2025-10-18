@@ -12,7 +12,7 @@ import shareRouter from './routes/share'
 import configureRouter from './routes/configure'
 import { proxyMiddleware } from './middleware/proxy'
 import { loggingMiddleware } from './middleware/logging'
-import { logMessage, LogLevel } from './utils/logger'
+import { logMessage, LogLevel, logIntroduction } from './utils/logger'
 import { prepopulateDatabase } from './data/prepopulate'
 import { connectToMongo, closeMongoConnection } from './data'
 import {
@@ -30,7 +30,7 @@ import {
 } from './utils/scriptManager'
 import { loadTools } from './utils/toolRegistry'
 
-const pkg = JSON.parse(fs.readFileSync('./package.json', 'utf-8'))
+export const pkg = JSON.parse(fs.readFileSync('./package.json', 'utf-8'))
 
 const app: Application = express()
 
@@ -78,7 +78,9 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 // Start HTTP and HTTPS servers
 export const startServer = async () => {
    try {
-      logMessage(LogLevel.Debug, 'Initializing predb scripts.')
+      //
+      await logIntroduction()
+
       // Initialize pre-DB scripts first
       await initializePreDbScripts()
 

@@ -1,8 +1,14 @@
 {
    "name": "@ergo/data",
-   "version": "0.7.60",
+   "author": {
+      "email": "tj@tjcoder.com",
+      "name": "Tajddin (T.J.) Maghni",
+      "url": "https://tjcoder.com"
+   },
+   "version": "0.7.64",
    "main": "dist/data/index.js",
    "types": "dist/data/index.d.ts",
+   "description": "Ergo Autonomous Agent Program",
    "bin": {
       "ergo": "./cli/ergo.sh"
    },
@@ -15,6 +21,7 @@
    "scripts": {
       "build": "tsc",
       "start": "IS_SERVER_PROCESS=true node dist/index.js",
+      "production": "REST_API_ENVIRONMENT=production IS_SERVER_PROCESS=true ts-node src/index.ts",
       "dev": "REST_API_ENVIRONMENT=development IS_SERVER_PROCESS=true ts-node-dev --respawn --transpile-only --watch src/agents src/index.ts",
       "prompt": "ts-node cli/generate-prompt.ts",
       "run:agent": "ts-node cli/run-agent.ts",

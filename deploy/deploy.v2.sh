@@ -126,7 +126,7 @@ EOF
 
 # 3. Sync project files to remote
 echo -e "${GREEN}3. Syncing project files...${NC}"
-rsync -avz --progress --exclude 'node_modules' --exclude 'deploy' . "${REMOTE_TARGET}:${REMOTE_DIR}"
+rsync -avzk --progress --exclude 'node_modules' --exclude 'deploy' . "${REMOTE_TARGET}:${REMOTE_DIR}"
 
 # Set correct ownership and permissions on remote files
 echo -e "${BLUE}INFO:${NC} Setting ownership and permissions on remote files..."

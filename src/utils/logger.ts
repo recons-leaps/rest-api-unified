@@ -6,6 +6,7 @@ import { config } from '../config/config'
 import { sendErrorToSlack } from './slack'
 import { dispatchMessage } from './dispatcher'
 import { Message } from '../types/database'
+import { pkg } from '..'
 
 export enum LogLevel {
    Log = 'log',
@@ -127,4 +128,41 @@ export interface PrintOptions {
 export const print = ({ level, verbose, args }: PrintOptions) => {
    // Currently ignoring verbose but can be extended
    logMessage(level, ...args)
+}
+export async function logIntroduction() {
+   const authorLine = `Author: ${util.inspect(pkg.author, {
+      colors: true,
+      depth: 10,
+   })}`
+   const authorLinePlain = `Author: ${util.inspect(pkg.author, {
+      colors: false,
+      depth: 10,
+   })}`
+
+   const infoLines = [
+      pkg.description,
+      authorLine,
+      `Version: ${pkg.version}`,
+      `Copyright: \u00A9 ${new Date().getFullYear()}`,
+   ]
+
+   const plainInfoLines = [
+      pkg.description,
+      authorLinePlain,
+      `Version: ${pkg.version}`,
+      `Copyright: \u00A9 ${new Date().getFullYear()}`,
+   ]
+
+   const maxLength = Math.max(...plainInfoLines.map((line) => line.length))
+   const horizontalRule = `+${'-'.repeat(maxLength + 2)}+`
+
+   const tableContent = infoLines
+      .map((line, index) => {
+         const padding = ' '.repeat(maxLength - plainInfoLines[index].length)
+         return `| ${line}${padding} |`
+      })
+      .join('\n')
+
+   const table = `\n${horizontalRule}\n${tableContent}\n${horizontalRule}`
+   logMessage(LogLevel.Info, table)
 }
