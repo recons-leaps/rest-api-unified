@@ -58,7 +58,7 @@ class ProxyActivatorService {
          this.isProxyConfigured = true
 
          const slackMessage: Message = {
-            sender: { type: 'assistant' },
+            sender: { type: 'system' },
             recipients: [],
             role: 'assistant',
             content: `*Development Proxy Enabled*\nTraffic from \`${deployment?.endpoint}\` is now being tunneled to \`${deployment.ports.proxy}:localhost:${deployment.ports.http}\`.`,
@@ -66,8 +66,9 @@ class ProxyActivatorService {
             platform: 'slack',
             processedBy: ['system'],
             metadata: {},
-            platformData: { channelId: config.slack.channels.general },
+            platformData: { channel: config.slack.channels.general },
             rawEvent: {},
+            channelId: config?.slack?.channels?.general,
          }
          await dispatchMessage({ message: slackMessage })
          logMessage(

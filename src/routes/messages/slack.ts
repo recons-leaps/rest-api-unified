@@ -79,6 +79,62 @@ router.post('/', async (req: Request, res: Response) => {
       // Respond immediately to prevent duplicate processing.
       return res.status(200).send()
    }
+   // Handle Slack Interactivity Payloads (e.g., button clicks)
+   if (req.body.payload) {
+      try {
+         const payload = JSON.parse(req.body.payload)
+
+         if (payload.type === 'block_actions' && payload.actions.length > 0) {
+            const action = payload.actions[0]
+            const user = payload.user
+            const channel = payload.channel
+            const threadTs = payload.container?.thread_ts
+
+            const message: Message = {
+               platform: 'slack',
+               id: payload.actions[0].action_ts, // Use action timestamp for a unique ID
+               threadId: threadTs,
+               channelId: channel.id,
+               sender: {
+                  slack: user.id,
+                  type: 'user',
+               },
+               recipients: [],
+               role: 'user',
+               content: action.value, // The command text is in the action's value
+               timestamp: new Date(
+                  parseFloat(payload.actions[0].action_ts) * 1000
+               ),
+               rawEvent: payload,
+               platformData: {
+                  team_id: payload.team.id,
+               },
+               metadata: {},
+            }
+
+            logMessage(
+               LogLevel.Info,
+               'Saving new message from block_action to DB:',
+               JSON.stringify(message, null, 2)
+            )
+            await saveMessage(message)
+            logMessage(LogLevel.Info, 'Block action message saved to DB')
+
+            // Acknowledge the action immediately
+            return res.status(200).send()
+         }
+      } catch (error) {
+         logMessage(
+            LogLevel.Error,
+            'Error processing Slack interactive payload:',
+            error
+         )
+         return res
+            .status(500)
+            .json({ error: 'Failed to process interactive payload' })
+      }
+   }
+
    // Slack URL verification
    if (req.body && req.body.type === 'url_verification') {
       logMessage(LogLevel.Info, 'Received Slack URL verification request')

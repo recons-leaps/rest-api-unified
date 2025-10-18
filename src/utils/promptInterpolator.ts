@@ -14,6 +14,7 @@ import {
 import { getToolDefinitions } from './toolRegistry'
 import { Message } from '../types/database'
 import { Db } from 'mongodb'
+import { deployment } from '../config/config'
 
 const execAsync = promisify(exec)
 
@@ -62,7 +63,7 @@ export async function interpolatePrompt(
    db?: Db
 ): Promise<string> {
    const directiveRegex =
-      /\{\{((?:env|file|exec|shares|tools|slack_context):?.*?)\}\}/g
+      /\{\{((?:env|file|exec|shares|tools|slack_context|api_endpoint):?.*?)\}\}/g
 
    const promises = Array.from(text.matchAll(directiveRegex)).map((match) => {
       const fullDirective = match[0]
@@ -88,7 +89,14 @@ export async function interpolatePrompt(
             case 'file':
                try {
                   const filePath = path.resolve(basePath, value)
-                  replacement = await fs.readFile(filePath, 'utf-8')
+                  const fileContent = await fs.readFile(filePath, 'utf-8')
+                  // Recursively interpolate the file content
+                  replacement = await interpolatePrompt(
+                     fileContent,
+                     path.dirname(filePath),
+                     msg,
+                     db
+                  )
                } catch (error) {
                   console.error(
                      `Error reading file for directive {{file:${value}}} at path ${path.resolve(
@@ -128,6 +136,10 @@ export async function interpolatePrompt(
                   console.error('Error getting tool definitions:', error)
                   replacement = '[Error getting tool definitions]'
                }
+               break
+            case 'api_endpoint':
+               replacement =
+                  deployment?.endpoint || '[API endpoint not configured]'
                break
             case 'slack_context':
                if (msg?.channelId) {

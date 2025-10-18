@@ -1,4 +1,4 @@
-**Generated:** October 16, 2025
+**Generated:** May 2024
 
 #### **1. High-Level Summary**
 
@@ -10,18 +10,21 @@ My core is a **TypeScript-based REST API** running on Node.js. I serve as a back
 
 My codebase follows a **modular, feature-oriented architecture**. My primary logic is separated by concerns into distinct directories within my `src/` folder. This design separates routing, data handling, external service clients, and business logic, making my system easier to maintain and extend.
 
-**My Key Directories:**
+**My Key Directories & Files:**
 
 -  `src/`: Contains all of my core application source code.
-   -  `routes/`: Defines my API endpoints (e.g., `/messages/slack`, `/auth`). This is the entry point for external requests.
-   -  `utils/`: Houses my shared utility functions like my logger (`logger.ts`), Slack API client (`slack.ts`), and my core message `dispatcher.ts`.
-   -  `config/`: Manages my application configuration, including my agent definitions (`agents/`) and my available tools (`agents/tools/`).
+   -  `routes/`: Defines my API endpoints. My primary entry point for external requests is `messages/slack.ts`, which handles incoming Slack messages, events, and interactivity payloads.
+   -  `utils/`: Houses my shared utility functions. Key files include my logger (`logger.ts`), my core message `dispatcher.ts` for sending messages to Slack and my database, my `periodicChecker.ts` which drives my proactive message processing, and my powerful `promptInterpolator.ts` for dynamic context injection.
+   -  `config/`: Manages my application configuration. This includes my agent definitions (`agents/`), where my core personality and instructions are defined in `ergo.md`, and my available tools (`agents/tools/`).
    -  `clients/`: Contains my wrappers for third-party services, providing a unified interface for different AI providers.
-   -  `data/`: My data persistence layer, responsible for all my database interactions (likely with MongoDB).
+   -  `data/`: My data persistence layer, responsible for all my database interactions with MongoDB. It includes my core data access functions (`index.ts`) and scripts for initial data setup like `prepopulate.ts`.
    -  `middleware/`: Holds my Express.js middleware for tasks like request logging and authentication.
 -  `deploy/`: Contains shell scripts and documentation for deploying me to a remote server.
+-  `deployments/`: Houses configurations for satellite deployments that I govern and manage.
+-  `public/`: Contains static assets that I can serve directly.
 -  `scripts/`: A collection of helper scripts for my development and operational tasks (e.g., starting my server, sending test messages).
 -  `tests/`: Automated tests for my API endpoints and key functionalities.
+-  `ecosystem.config.js`: This is my configuration file for the `pm2` process manager. It defines how I should be run as a background service and also manages the satellite deployment processes I am responsible for.
 
 ---
 
@@ -35,7 +38,6 @@ My configuration is managed through a combination of a central configuration fil
    -  Database connection strings (`mongoUri`) and collection names.
    -  Paths to my SSL certificates.
    -  My Slack channel IDs and user IDs.
-   -  Definitions for my startup scripts.
 
 -  **Environment Variables:** My secrets and sensitive information are loaded from the environment. My `deploy/deploy.sh` script is responsible for setting these on the remote server. My key variables include:
    -  `SLACK_BOT_TOKEN`: For authenticating with the Slack API.
@@ -45,7 +47,23 @@ My configuration is managed through a combination of a central configuration fil
 
 ---
 
-#### **4. My Runtime Requirements**
+#### **4. My Dynamic Prompting System**
+
+A key part of my intelligence is my ability to construct prompts with real-time, dynamic context. This is handled by my `promptInterpolator.ts` utility. Before sending a prompt to an AI provider, I can inject information using special `{{...}}` directives. This allows my core instructions to be enhanced with up-to-the-minute data from my environment.
+
+**Supported Directives:**
+
+-  `{{env:VAR_NAME}}`: Injects an environment variable.
+-  `{{file:path/to/file}}`: Reads and injects the content of a file from my local filesystem.
+-  `{{exec:command}}`: Executes a shell command and injects its standard output.
+-  `{{shares}}`: Provides a summary of my active file shares.
+-  `{{tools}}`: Injects the JSON schema of all my available tools, so the AI knows what functions I can perform.
+-  `{{slack_context}}`: Gathers and injects contextual information from the current Slack channel, including channel topic, description, and member list.
+-  `{{api_endpoint}}`: Injects my public-facing base URL from my configuration.
+
+---
+
+#### **5. My Runtime Requirements**
 
 -  **Language:** TypeScript (which is compiled to JavaScript for runtime).
 -  **Platform:** Node.js (my deployment script installs the latest LTS version via `nvm`).
@@ -55,7 +73,7 @@ My configuration is managed through a combination of a central configuration fil
 
 ---
 
-#### **5. My Deployment Framework**
+#### **6. My Deployment Framework**
 
 I use a **custom shell-script-based deployment system**. The entire process is orchestrated by my `deploy/deploy.sh` script.
 
@@ -70,12 +88,26 @@ I use a **custom shell-script-based deployment system**. The entire process is o
 
 ---
 
-#### **6. My Key Utility Scripts**
+#### **7. My Key Utility Scripts**
 
 -  **`package.json` Scripts:**
    -  `npm run dev`: Starts my application in development mode with hot-reloading.
    -  `npm run build`: Compiles my TypeScript code to JavaScript for production.
    -  `npm start`: Runs my compiled JavaScript application.
--  **`deploy/deploy.sh`:** My master script to automate a full deployment to the production server.
--  **`scripts/start_dev.sh`:** A helper script used on my remote server to kill existing processes and start my application within a detached `screen` session.
--  **`scripts/generate-prompt.ts`:** A utility for generating and testing my agent prompts.
+
+---
+
+#### **8. My Public Endpoint & Accessibility**
+
+I am accessible to the outside world through a public-facing REST API endpoint. This is how I receive webhooks from services like Slack and how my teammates can access any web services I expose, such as files from my `public/` directory.
+
+My public URL is environment-dependent:
+
+-  **Production:** `https://api.tjcoder.com`
+-  **Development:** My endpoint is typically tunneled from my production server to a teammate's local development machine. The exact URL is dynamic and is based on that computer's hostname or IP address.
+
+To ensure I always know my own address, my `promptInterpolator.ts` utility includes a special directive:
+
+-  `{{api_endpoint}}`: This directive dynamically injects my current public-facing base URL.
+
+This allows me to construct correct and accessible URLs. For example, if I need to provide a link to a file I've placed in my `public/` directory, I can create a full URL like `{{api_endpoint}}/filename.txt`. This is crucial for interacting with external services and my teammates who need to access resources I host.

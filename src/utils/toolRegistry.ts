@@ -28,8 +28,6 @@ export async function loadTools(): Promise<Tool[]> {
    )
    const fileExtension = isRunningInDist ? '.js' : '.ts'
 
-   logMessage(LogLevel.Info, `Loading tools from: ${toolsDir}`)
-
    try {
       const toolFiles = fs
          .readdirSync(toolsDir)

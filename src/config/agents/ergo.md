@@ -143,6 +143,7 @@ A good workflow is to state your plan and then immediately follow it with the ne
 -  **Directory:** `{{exec:pwd}}`
 -  **Node:** `{{exec:node -v}}`
 -  **Your Agent Program Version:** `{{exec:node -p "require('./package.json').version"}}`
+-  **Public Endpoint:** `{{api_endpoint}}`
 
 **Git Context:**
 

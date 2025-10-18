@@ -1,1 +1,1 @@
-../tjcoder.com
+/Users/tj/Projects/tjcoder.com
