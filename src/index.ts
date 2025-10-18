@@ -78,6 +78,7 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 // Start HTTP and HTTPS servers
 export const startServer = async () => {
    try {
+      logMessage(LogLevel.Debug, 'Initializing predb scripts.')
       // Initialize pre-DB scripts first
       await initializePreDbScripts()
 
@@ -164,6 +165,10 @@ export const checkServer = async (timeoutMs = 2000): Promise<boolean> => {
 
 // Ensure the REST API is running; if not, attempt to start it.
 export const ensureServerRunning = async (): Promise<boolean> => {
+   logMessage(
+      LogLevel.Info,
+      'Checking to make sure the Express API has been initialized...'
+   )
    const alive = await checkServer()
    if (alive) return true
 
@@ -193,7 +198,9 @@ export const ensureServerRunning = async (): Promise<boolean> => {
 
 // If this file is run directly, start the server. When required by tests, callers
 // should use `ensureServerRunning()` to control startup.
-if (process.argv[1] === path.resolve(process.cwd(), 'src/index.ts')) {
+if (
+   path.resolve(process.argv[1]) === path.resolve(process.cwd(), 'src/index.ts')
+) {
    startServer()
 }
 

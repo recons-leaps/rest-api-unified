@@ -1,6 +1,6 @@
 {
    "name": "@ergo/data",
-   "version": "0.7.59",
+   "version": "0.7.60",
    "main": "dist/data/index.js",
    "types": "dist/data/index.d.ts",
    "bin": {
@@ -15,7 +15,7 @@
    "scripts": {
       "build": "tsc",
       "start": "IS_SERVER_PROCESS=true node dist/index.js",
-      "dev": "IS_SERVER_PROCESS=true ts-node-dev --respawn --transpile-only --watch src/agents src/index.ts",
+      "dev": "REST_API_ENVIRONMENT=development IS_SERVER_PROCESS=true ts-node-dev --respawn --transpile-only --watch src/agents src/index.ts",
       "prompt": "ts-node cli/generate-prompt.ts",
       "run:agent": "ts-node cli/run-agent.ts",
       "agent": "ts-node cli/ergo-cli.ts",

@@ -30,6 +30,7 @@ const startupScripts: StartupScript[] = [
       name: 'reverse_ssh_tunnel',
       command: `ssh -N -R 443:localhost:${deployment?.ports?.https} root@api.tjcoder.com`,
       enabled: false,
+      stage: 'pre-db',
    },
    {
       name: 'database_ssh_tunnel',
