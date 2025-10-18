@@ -42,6 +42,7 @@ export interface Message {
    metadata?: Record<string, any> // Additional flags or properties
    threadId?: string
    channelId?: string
+   blocks?: any
 }
 
 // Memory type for persistent agent context data managed independently

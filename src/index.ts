@@ -79,7 +79,7 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 export const startServer = async () => {
    try {
       //
-      await logIntroduction()
+      await logIntroduction({ dispatch: true })
 
       // Initialize pre-DB scripts first
       await initializePreDbScripts()
@@ -201,7 +201,9 @@ export const ensureServerRunning = async (): Promise<boolean> => {
 // If this file is run directly, start the server. When required by tests, callers
 // should use `ensureServerRunning()` to control startup.
 if (
-   path.resolve(process.argv[1]) === path.resolve(process.cwd(), 'src/index.ts')
+   path.resolve(process.argv[1]) ===
+      path.resolve(process.cwd(), 'src/index.ts') ||
+   process.env?.REST_API_ENVIRONMENT === 'production'
 ) {
    startServer()
 }

@@ -126,7 +126,7 @@ EOF
 
 # 3. Sync project files to remote
 echo -e "${GREEN}3. Syncing project files...${NC}"
-rsync -avzk --progress --exclude 'node_modules' --exclude 'deploy' . "${REMOTE_TARGET}:${REMOTE_DIR}"
+./deploy/deploy.rsync.sh "${REMOTE_TARGET}" "${REMOTE_DIR}"
 
 # Set correct ownership and permissions on remote files
 echo -e "${BLUE}INFO:${NC} Setting ownership and permissions on remote files..."
@@ -148,7 +148,7 @@ ssh "${REMOTE_TARGET}" "
 
 # 6. Start or restart the application with PM2
 echo -e "${GREEN}6. Starting/restarting application with PM2...${NC}"
-ssh "${REMOTE_TARGET}" "source ~/.bashrc && cd ${REMOTE_DIR} && pm2 delete ${PM2_APP_NAME} > /dev/null 2>&1 || true && pm2 start ecosystem.config.js --env production && pm2 save"
+./deploy/deploy.pm2.sh "${REMOTE_TARGET}" "${REMOTE_DIR}" "${PM2_APP_NAME}"
 
 # 7. Verify application is running
 echo -e "${GREEN}7. Verifying application status...${NC}"

@@ -34,6 +34,7 @@ export async function sendToSlack(
       const res = await slackClient.chat.postMessage({
          channel: channel,
          text: message.content,
+         blocks: message?.blocks,
          thread_ts, // Only set if valid
       })
 

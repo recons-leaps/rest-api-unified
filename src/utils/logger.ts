@@ -129,19 +129,11 @@ export const print = ({ level, verbose, args }: PrintOptions) => {
    // Currently ignoring verbose but can be extended
    logMessage(level, ...args)
 }
-export async function logIntroduction() {
-   const authorLine = `Author: ${util.inspect(pkg.author, {
-      colors: true,
-      depth: 10,
-   })}`
-   const authorLinePlain = `Author: ${util.inspect(pkg.author, {
-      colors: false,
-      depth: 10,
-   })}`
-
+export async function logIntroduction(options?: { dispatch?: boolean }) {
+   const authorLinePlain = `Author: ${pkg?.author?.name}`
    const infoLines = [
       pkg.description,
-      authorLine,
+      authorLinePlain,
       `Version: ${pkg.version}`,
       `Copyright: \u00A9 ${new Date().getFullYear()}`,
    ]
@@ -165,4 +157,81 @@ export async function logIntroduction() {
 
    const table = `\n${horizontalRule}\n${tableContent}\n${horizontalRule}`
    logMessage(LogLevel.Info, table)
+   if (options?.dispatch) {
+      const authorString =
+         typeof pkg.author === 'string'
+            ? pkg.author
+            : `${pkg.author.name} <${pkg.author.email}>${
+                 pkg.author.slack ? ` (<@${pkg.author.slack}>)` : ''
+              }`
+
+      const blocks = [
+         {
+            type: 'divider',
+         },
+         {
+            type: 'header',
+            text: {
+               type: 'plain_text',
+               text: `${pkg.description}`,
+               emoji: true,
+            },
+         },
+         {
+            type: 'section',
+            text: {
+               type: 'mrkdwn',
+               text: `Deployed \`${
+                  process.env.GIT_BRANCH || 'unknown'
+               }\` branch to \`${
+                  process?.env?.REST_API_ENVIRONMENT
+               }\` successfully.`,
+            },
+         },
+
+         {
+            type: 'section',
+            fields: [
+               {
+                  type: 'mrkdwn',
+                  text: `*Platform Version*\n${pkg.version}`,
+               },
+               {
+                  type: 'mrkdwn',
+                  text: `*Author*\n${authorString}`,
+               },
+               {
+                  type: 'mrkdwn',
+                  text: `*Copyright* © ${new Date().getFullYear()}`,
+               },
+            ],
+         },
+         {
+            type: 'divider',
+         },
+      ]
+
+      await dispatchMessage({
+         message: {
+            platform: 'slack',
+            sender: { type: 'system' },
+            recipients: [],
+            role: 'assistant',
+            content: `${pkg.name} v${pkg.version} initialized.`,
+            blocks: blocks,
+            timestamp: new Date(),
+            platformData: {
+               channel: config.slack.channels.general,
+               team_id: config.slack.team_id,
+            },
+            processedBy: ['system', config.name],
+            metadata: {},
+            rawEvent: {},
+            channelId: config.slack.channels.general,
+         },
+         transmit: options?.dispatch,
+         store: false,
+      })
+   }
+   await new Promise((resolve) => setTimeout(resolve, 2000))
 }

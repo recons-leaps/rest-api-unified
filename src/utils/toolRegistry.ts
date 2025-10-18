@@ -20,16 +20,23 @@ export async function loadTools(): Promise<Tool[]> {
       return tools
    }
 
-   const toolsDir = path.resolve(process.cwd(), 'src/config/agents/tools')
+   // Check if running from dist or src
+   const isRunningInDist = __dirname.includes('dist')
+   const toolsDir = path.resolve(
+      process.cwd(),
+      isRunningInDist ? 'dist/config/agents/tools' : 'src/config/agents/tools'
+   )
+   const fileExtension = isRunningInDist ? '.js' : '.ts'
+
    logMessage(LogLevel.Info, `Loading tools from: ${toolsDir}`)
 
    try {
       const toolFiles = fs
          .readdirSync(toolsDir)
-         .filter((file) => file.endsWith('.ts'))
+         .filter((file) => file.endsWith(fileExtension))
 
       for (const file of toolFiles) {
-         const toolName = path.basename(file, '.ts')
+         const toolName = path.basename(file, fileExtension)
          try {
             const toolModule = await import(path.join(toolsDir, file))
             const execute = toolModule[toolName]
