@@ -2,12 +2,13 @@ import { StartupScript } from '../types/database'
 
 export const development = {
    ports: {
-      http: 3001,
-      https: 3000,
+      http: 1986,
+      https: 1987,
       mongodb: 27017,
-      proxy: 3001,
+      proxy: 0,
    },
    endpoint: 'https://api.tjcoder.com',
+   cronEnabled: true,
 }
 
 export const production = {
@@ -18,6 +19,7 @@ export const production = {
       proxy: 0,
    },
    endpoint: 'https://api.tjcoder.com',
+   cronEnabled: false,
 }
 
 export const deployment =
@@ -99,4 +101,5 @@ export const config = {
    promptFile: './src/config/agents/ergo.md',
    processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
    cronSchedule: '*/5 * * * * *', // Cron schedule for periodic message checker,
+   cronEnabled: deployment?.cronEnabled ?? true,
 }

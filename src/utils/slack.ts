@@ -1,4 +1,8 @@
-import { WebClient, ChatPostMessageResponse } from '@slack/web-api'
+import {
+   WebClient,
+   ChatPostMessageResponse,
+   SearchMessagesResponse,
+} from '@slack/web-api'
 import { config } from '../config/config'
 import { Message } from '../data'
 import { logMessage, LogLevel } from './logger'
@@ -6,6 +10,22 @@ import util from 'util'
 
 const slackToken = process.env.SLACK_BOT_TOKEN || ''
 export const slackClient = new WebClient(slackToken)
+
+export async function searchMessages(
+   query: string
+): Promise<SearchMessagesResponse> {
+   try {
+      const response = await slackClient.search.messages({
+         query,
+         sort: 'timestamp',
+         sort_dir: 'desc',
+      })
+      return response
+   } catch (error) {
+      logMessage(LogLevel.Error, 'Error searching Slack messages', error)
+      throw error
+   }
+}
 
 // Helper to validate Slack timestamp format
 function isValidSlackTs(ts: unknown): boolean {

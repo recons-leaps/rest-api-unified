@@ -478,6 +478,10 @@ async function periodicCheck() {
 
 // Schedule the periodicCheck to run according to CRON_SCHEDULE
 export function startPeriodicChecker() {
+   if (!config.cronEnabled) {
+      logMessage(LogLevel.Info, 'Periodic checker is disabled in config.')
+      return
+   }
    if (cronTask) {
       logMessage(LogLevel.Info, 'Periodic checker is already running.')
       return
