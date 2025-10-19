@@ -350,6 +350,13 @@ export class UnifiedAIClient {
          } catch (e) {
             /* ignore */
          }
+
+         // Extract and parse embedded <tool_code> blocks
+         const { cleanedContent, toolCalls: embeddedToolCalls } =
+            this._extractAndParseToolCode(res.text)
+         res.text = cleanedContent // Update the response text
+         tools.push(...embeddedToolCalls) // Add extracted tools
+
          return { content: res.text, text: res.text, raw: res.raw, tools }
       }
 
@@ -399,52 +406,11 @@ export class UnifiedAIClient {
                /* ignore */
             }
 
-            // Fallback for <execute_tool> tags
-            if (gres.text) {
-               const toolRegex = /<execute_tool>([\s\S]*?)<\/execute_tool>/g
-               let match
-               const newContentParts = []
-               let lastIndex = 0
-
-               while ((match = toolRegex.exec(gres.text)) !== null) {
-                  newContentParts.push(
-                     gres.text.substring(lastIndex, match.index)
-                  )
-                  lastIndex = toolRegex.lastIndex
-
-                  try {
-                     let jsonString = match[1].trim()
-                     jsonString = jsonString
-                        .replace(/^```(json)?\s*/, '')
-                        .replace(/\s*```$/, '')
-                        .trim()
-
-                     const toolData = JSON.parse(jsonString)
-
-                     if (toolData.tool_name) {
-                        const toolName = toolData.tool_name
-                        delete toolData.tool_name
-                        tools.push({
-                           name: toolName,
-                           args: toolData,
-                           raw: match[0],
-                        })
-                     }
-                  } catch (e) {
-                     newContentParts.push(match[0])
-                  }
-               }
-               newContentParts.push(gres.text.substring(lastIndex))
-               const newText = newContentParts.join('').trim()
-
-               // Only update if changes were made
-               if (tools.length > 0 && newText !== gres.text) {
-                  gres.text = newText
-                  if (gres.content) {
-                     gres.content = newText
-                  }
-               }
-            }
+            // Extract and parse embedded <tool_code> blocks
+            const { cleanedContent, toolCalls: embeddedToolCalls } =
+               this._extractAndParseToolCode(gres.text)
+            gres.text = cleanedContent // Update the response text
+            tools.push(...embeddedToolCalls) // Add extracted tools
 
             return { content: gres.text, text: gres.text, raw: gres.raw, tools }
          } else {
@@ -481,6 +447,65 @@ export class UnifiedAIClient {
          code: 'NO_PROVIDER_DETECTED',
          provider: 'auto',
       })
+   }
+
+   /**
+    * Extracts tool calls embedded in <tool_code> blocks from a string.
+    * @param content The raw text content from the model response.
+    * @returns An object containing the cleaned content and an array of tool calls.
+    */
+   private _extractAndParseToolCode(
+      content: string | undefined | null
+   ): {
+      cleanedContent: string
+      toolCalls: Array<{ name: string; args?: any }>
+   } {
+      if (!content) {
+         return { cleanedContent: '', toolCalls: [] }
+      }
+
+      const toolCalls: Array<{ name: string; args?: any }> = []
+      const toolCodeRegex = /<tool_code>([\s\S]*?)<\/tool_code>/g
+
+      // Use replace with a function to both extract tool calls and clean the content
+      const cleanedContent = content
+         .replace(toolCodeRegex, (match, jsonString) => {
+            try {
+               const toolData = JSON.parse(jsonString.trim())
+               let toolName: string | undefined
+               let toolArgs: any
+
+               // Handle nested format: { "tool_name": "...", "props": { ... } }
+               if (toolData.tool_name && toolData.props) {
+                  toolName = toolData.tool_name
+                  toolArgs = toolData.props
+               }
+               // Handle flattened format: { "tool": "...", ... }
+               else if (toolData.tool) {
+                  toolName = toolData.tool
+                  delete toolData.tool
+                  toolArgs = toolData
+               }
+
+               if (toolName) {
+                  toolCalls.push({ name: toolName, args: toolArgs })
+                  return '' // Remove the tool_code block from the content
+               }
+            } catch (error) {
+               print({
+                  level: LogLevel.Error,
+                  verbose: true,
+                  args: [
+                     'Failed to parse embedded tool_code JSON:',
+                     { error, jsonString },
+                  ],
+               })
+            }
+            return match // Keep original content if parsing fails or format is wrong
+         })
+         .trim()
+
+      return { cleanedContent, toolCalls }
    }
 }
 

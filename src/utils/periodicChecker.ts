@@ -35,11 +35,11 @@ function delay(ms: number) {
 }
 
 async function handleToolCall(
-   toolCall: { name: string; args: any },
+   toolCall: { name: string; args?: any },
    msg: Message,
    processorName: string
 ) {
-   const { name, args } = toolCall
+   const { name, args = {} } = toolCall
 
    // Inject channel and thread_ts from the original message into the tool args
    args.channel =
@@ -343,64 +343,8 @@ async function processNextAgentMessage() {
          }
       }
 
-      let responseContent = response.content ?? ''
-      const toolCallsFromContent: { name: string; args: any }[] = []
-
-      // Check for <tool_code> in the response content
-      if (response.content) {
-         const toolCodeRegex = /<tool_code>([\s\S]*?)<\/tool_code>/g
-         const matches = [...response.content.matchAll(toolCodeRegex)]
-
-         for (const match of matches) {
-            const toolCodeJson = match[1]
-            try {
-               const parsedToolCall = JSON.parse(toolCodeJson)
-               let toolName: string | undefined
-               let toolArgs: any | undefined
-
-               if (parsedToolCall.tool_name && parsedToolCall.props) {
-                  // Handles { "tool_name": "...", "props": { ... } }
-                  toolName = parsedToolCall.tool_name
-                  toolArgs = parsedToolCall.props
-               } else if (parsedToolCall.tool) {
-                  // Handles { "tool": "...", "arg1": "...", "arg2": "..." }
-                  toolName = parsedToolCall.tool
-                  const { tool, ...args } = parsedToolCall
-                  toolArgs = args
-               }
-
-               if (toolName && toolArgs) {
-                  toolCallsFromContent.push({
-                     name: toolName,
-                     args: toolArgs,
-                  })
-                  // Remove the tool code from the content that will be posted
-                  responseContent = responseContent.replace(match[0], '').trim()
-               } else {
-                  await logMessage(
-                     LogLevel.Warn,
-                     'Could not parse tool from <tool_code> due to unknown format',
-                     parsedToolCall
-                  )
-               }
-            } catch (error) {
-               await logMessage(
-                  LogLevel.Error,
-                  'Failed to parse tool from <tool_code>',
-                  error
-               )
-            }
-         }
-      }
-
-      // Combine tool calls from both sources
-      const allToolCalls = [
-         ...(response.tools || []).map((t) => ({
-            name: t.name,
-            args: t.args,
-         })),
-         ...toolCallsFromContent,
-      ]
+      const responseContent = response.content ?? ''
+      const allToolCalls = response.tools || []
 
       // If there is remaining content, post it as a message
       if (responseContent) {
@@ -466,11 +410,16 @@ async function processNextAgentMessage() {
          )
       }
 
-      // Execute all found tool calls
+      // Execute all found tool calls in parallel
       if (allToolCalls.length > 0) {
-         for (const toolCall of allToolCalls) {
-            await handleToolCall(toolCall, msg, PROCESSOR_NAME)
-         }
+         await logMessage(
+            LogLevel.Info,
+            `Executing ${allToolCalls.length} tool(s) in parallel.`
+         )
+         const toolPromises = allToolCalls.map((toolCall) =>
+            handleToolCall(toolCall, msg, PROCESSOR_NAME)
+         )
+         await Promise.all(toolPromises)
       }
 
       // Wait for rate limit delay before processing the next message
