@@ -6,7 +6,7 @@
       "url": "https://tjcoder.com",
       "slackUserId": "U088DSKB9NJ"
    },
-   "version": "0.8.4",
+   "version": "0.8.6",
    "main": "dist/data/index.js",
    "types": "dist/data/index.d.ts",
    "description": "Ergo Autonomous Agent Platform",
@@ -30,7 +30,8 @@
       "agent:ergo": "ts-node cli/ergo-cli.ts ergo",
       "deploy": "./deploy/deploy.sh",
       "test": "jest",
-      "test:health": "npx jest tests/health-check.test.ts -i -t \"Health Check Endpoint\" --runInBand --detectOpenHandles"
+      "test:health": "npx jest tests/health-check.test.ts -i -t \"Health Check Endpoint\" --runInBand --detectOpenHandles",
+      "prepare": "husky install"
    },
    "dependencies": {
       "@azure/identity": "^4.12.0",
@@ -61,6 +62,7 @@
       "@types/jest": "^30.0.0",
       "@types/ms": "^2.1.0",
       "@types/node": "^24.5.2",
+      "husky": "^9.1.7",
       "jest": "^30.2.0",
       "ts-jest": "^29.4.5",
       "ts-node-dev": "^2.0.0",

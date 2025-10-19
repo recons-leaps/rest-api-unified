@@ -169,7 +169,7 @@ export const checkServer = async (timeoutMs = 2000): Promise<boolean> => {
 export const ensureServerRunning = async (): Promise<boolean> => {
    logMessage(
       LogLevel.Info,
-      'Checking to make sure the Express API has been initialized...'
+      `Confirming ${pkg?.name} Express API has been initialized...`
    )
    const alive = await checkServer()
    if (alive) return true
@@ -198,16 +198,6 @@ export const ensureServerRunning = async (): Promise<boolean> => {
    return false
 }
 
-// If this file is run directly, start the server. When required by tests, callers
-// should use `ensureServerRunning()` to control startup.
-if (
-   path.resolve(process.argv[1]) ===
-      path.resolve(process.cwd(), 'src/index.ts') ||
-   process.env?.REST_API_ENVIRONMENT === 'production'
-) {
-   startServer()
-}
-
 const gracefulShutdown = async () => {
    logMessage(LogLevel.Info, 'Shutting down gracefully...')
    // Deactivate proxy first
@@ -230,3 +220,5 @@ const gracefulShutdown = async () => {
 // Listen for shutdown signals
 process.on('SIGTERM', gracefulShutdown)
 process.on('SIGINT', gracefulShutdown)
+
+ensureServerRunning()

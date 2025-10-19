@@ -31,7 +31,7 @@ const startupScripts: StartupScript[] = [
    {
       name: 'reverse_ssh_tunnel',
       command: `ssh -N -R 443:localhost:${deployment?.ports?.https} root@api.tjcoder.com`,
-      enabled: false,
+      enabled: true,
       stage: 'pre-db',
    },
    {
@@ -101,5 +101,5 @@ export const config = {
    promptFile: './src/config/agents/ergo.md',
    processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
    cronSchedule: '*/5 * * * * *', // Cron schedule for periodic message checker,
-   cronEnabled: deployment?.cronEnabled ?? true,
+   cronEnabled: deployment?.cronEnabled,
 }

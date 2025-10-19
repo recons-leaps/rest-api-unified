@@ -1,6 +1,7 @@
 import http from 'http'
 import express from 'express'
 import { config } from '../config/config'
+import { LogLevel, logMessage } from '../utils/logger'
 
 let serverInstance: http.Server | null = null
 
@@ -32,6 +33,7 @@ export const checkServer = async (timeoutMs = 2000): Promise<boolean> => {
 export const startTestServer = async (
    mountMessagesRouter = false
 ): Promise<boolean> => {
+   logMessage(LogLevel.Debug, 'Initializing test server...')
    if (await checkServer()) return true
 
    if (serverInstance) return true

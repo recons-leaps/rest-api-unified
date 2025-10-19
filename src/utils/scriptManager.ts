@@ -18,6 +18,8 @@ export async function initializePreDbScripts() {
       for (const script of scripts) {
          if (script.enabled) {
             await startScript(script)
+         } else {
+            logMessage(LogLevel.Log, `${script?.name} disabled.`)
          }
       }
    }
@@ -76,8 +78,13 @@ export async function startScript(
 
       scriptToStart.pid = child.pid
       scriptToStart.status = 'running'
-      if (typeof script === 'string') {
-         await saveStartupScript(scriptToStart)
+
+      // Persist state for scripts that exist in the database
+      const dbScript = await getStartupScript(name)
+      if (dbScript) {
+         dbScript.pid = child.pid
+         dbScript.status = 'running'
+         await saveStartupScript(dbScript)
       }
 
       child.unref()
@@ -118,8 +125,13 @@ export async function startScript(
       )
       scriptToStart.pid = undefined
       scriptToStart.status = 'error'
-      if (typeof script === 'string') {
-         await saveStartupScript(scriptToStart)
+
+      // Persist error state for scripts that exist in the database
+      const dbScript = await getStartupScript(name)
+      if (dbScript) {
+         dbScript.pid = undefined
+         dbScript.status = 'error'
+         await saveStartupScript(dbScript)
       }
       return `Error starting script '${name}': ${error.message}`
    }
