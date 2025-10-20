@@ -1,12 +1,13 @@
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const pkg = require('../../package.json')
 import util from 'util'
 import chalk from 'chalk'
 import fs from 'fs'
 import path from 'path'
 import { config } from '../config/config'
-import { sendErrorToSlack } from './slack'
+
 import { dispatchMessage } from './dispatcher'
 import { Message } from '../types/database'
-import { pkg } from '..'
 
 export enum LogLevel {
    Log = 'log',
@@ -24,6 +25,24 @@ const levelColors = {
    [LogLevel.Debug]: chalk.cyan,
    [LogLevel.Error]: chalk.red,
    [LogLevel.Exception]: chalk.magenta,
+}
+
+export const colors = {
+   red: chalk.red,
+   green: chalk.green,
+   yellow: chalk.yellow,
+   blue: chalk.blue,
+   magenta: chalk.magenta,
+   cyan: chalk.cyan,
+   white: chalk.white,
+   gray: chalk.gray,
+   redBright: chalk.redBright,
+   greenBright: chalk.greenBright,
+   yellowBright: chalk.yellowBright,
+   blueBright: chalk.blueBright,
+   magentaBright: chalk.magentaBright,
+   cyanBright: chalk.cyanBright,
+   whiteBright: chalk.whiteBright,
 }
 
 /**
@@ -133,9 +152,9 @@ export async function logIntroduction(options?: { dispatch?: boolean }) {
    const authorLinePlain = `Author: ${pkg?.author?.name}`
    const infoLines = [
       pkg.description,
-      authorLinePlain,
-      `Version: ${pkg.version}`,
-      `Copyright: \u00A9 ${new Date().getFullYear()}`,
+      `Author: ${colors.cyan(pkg?.author?.name)}`,
+      `Version: ${colors.yellow(pkg.version)}`,
+      `Copyright: ${colors.magenta(`\u00A9 ${new Date().getFullYear()}`)}`,
    ]
 
    const plainInfoLines = [
@@ -157,6 +176,40 @@ export async function logIntroduction(options?: { dispatch?: boolean }) {
 
    const table = `\n${horizontalRule}\n${tableContent}\n${horizontalRule}`
    logMessage(LogLevel.Info, table)
+
+   const apiEnv =
+      process.env.REST_API_ENVIRONMENT === 'development'
+         ? 'development'
+         : 'production'
+   const nodeEnv = process.env.NODE_ENV || 'not set'
+
+   const envInfoLines = [
+      `REST API Environment: ${colors.yellow(apiEnv)}`,
+      `Node Environment: ${colors.yellow(nodeEnv)}`,
+   ]
+
+   const plainEnvInfoLines = [
+      `REST API Environment: ${apiEnv}`,
+      `Node Environment: ${nodeEnv}`,
+   ]
+
+   const envMaxLength = Math.max(
+      ...plainEnvInfoLines.map((line) => line.length)
+   )
+   const envHorizontalRule = `+${'-'.repeat(envMaxLength + 2)}+`
+
+   const envTableContent = envInfoLines
+      .map((line, index) => {
+         const padding = ' '.repeat(
+            envMaxLength - plainEnvInfoLines[index].length
+         )
+         return `| ${line}${padding} |`
+      })
+      .join('\n')
+
+   const envTable = `\n${envHorizontalRule}\n${envTableContent}\n${envHorizontalRule}`
+   logMessage(LogLevel.Info, envTable)
+
    if (options?.dispatch) {
       const authorString =
          typeof pkg.author === 'string'

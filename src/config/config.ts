@@ -19,7 +19,7 @@ export const production = {
       proxy: 0,
    },
    endpoint: 'https://api.tjcoder.com',
-   cronEnabled: false,
+   cronEnabled: true,
 }
 
 export const deployment =
@@ -29,6 +29,12 @@ export const deployment =
 
 const startupScripts: StartupScript[] = [
    {
+      name: 'kill_ports',
+      command: `(kill -9 $(lsof -t -i:${deployment.ports.http}) || true) && (kill -9 $(lsof -t -i:${deployment.ports.https}) || true) && (kill -9 $(lsof -t -i:${deployment.ports.mongodb}) || true)`,
+      enabled: false, //process.env.REST_API_ENVIRONMENT == 'development',
+      stage: 'pre-db',
+   },
+   {
       name: 'reverse_ssh_tunnel',
       command: `ssh -N -R 443:localhost:${deployment?.ports?.https} root@api.tjcoder.com`,
       enabled: true,
@@ -37,7 +43,7 @@ const startupScripts: StartupScript[] = [
    {
       name: 'database_ssh_tunnel',
       command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com',
-      enabled: process.env.REST_API_ENVIRONMENT == 'development',
+      enabled: true,
       stage: 'pre-db',
    },
    {
@@ -70,11 +76,22 @@ export const config = {
       channels: {
          general: 'C088LCR3AP5',
          errors: 'C09LXG8LH5X',
+         engineering: 'C09LW3YP6CQ',
       },
       team_id: 'T08999XM3LY',
       api_app_id: 'A09J8EJ1648',
       user_id: 'U088DSKB9NJ',
       tj_user_id: 'U088DSKB9NJ',
+      users: [
+         {
+            name: 'TJ',
+            user_id: 'U088DSKB9NJ',
+         },
+         {
+            name: 'Ergo',
+            user_id: 'U09HC5YSMK7',
+         },
+      ],
    },
 
    httpPort: deployment?.ports?.http,

@@ -17,4 +17,4 @@ REMOTE_DIR=${2:-$DEFAULT_REMOTE_DIR}
 
 # --- Build on remote ---
 echo -e "${GREEN}Building project on ${REMOTE_TARGET}...${NC}"
-ssh "${REMOTE_TARGET}" "source ~/.bashrc && cd ${REMOTE_DIR} && npm install && npm run build"
+ssh "${REMOTE_TARGET}" "source ~/.bashrc && cd ${REMOTE_DIR} && npm install && npm run build && sudo npm link"

@@ -5,6 +5,8 @@ import { saveMessage } from '../../data'
 import { User, Message } from '../../types/database'
 import { proxyActivatorService } from '../../services/proxyActivator'
 import { config } from '../../config/config'
+import { periodicCheck } from '../../utils/periodicChecker'
+import { dispatchMessage } from '../../utils/dispatcher'
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const packageJson = require('../../../package.json')
@@ -114,11 +116,14 @@ router.post('/', async (req: Request, res: Response) => {
 
             logMessage(
                LogLevel.Info,
-               'Saving new message from block_action to DB:',
+               'Dispatching new message from block_action to be stored:',
                JSON.stringify(message, null, 2)
             )
-            await saveMessage(message)
-            logMessage(LogLevel.Info, 'Block action message saved to DB')
+            await dispatchMessage({ message, store: true, transmit: false })
+            logMessage(
+               LogLevel.Info,
+               'Block action message dispatched for storage.'
+            )
 
             // Acknowledge the action immediately
             return res.status(200).send()

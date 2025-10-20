@@ -23,11 +23,15 @@ export const definition = {
    },
 }
 
-export async function create_startup_script(
-   name: string,
-   command: string,
+export async function create_startup_script({
+   name,
+   command,
+   enabled,
+}: {
+   name: string
+   command: string
    enabled: boolean
-) {
+}) {
    try {
       return await createScript(name, command, enabled)
    } catch (error: any) {

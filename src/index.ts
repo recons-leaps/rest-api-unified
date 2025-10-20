@@ -105,16 +105,46 @@ export const startServer = async () => {
          cert: fs.readFileSync(certPath),
       }
 
+      // Create HTTP server
+      const httpServer = http.createServer(app)
+
+      // Add error handling for HTTP server
+      httpServer.on('error', (e: NodeJS.ErrnoException) => {
+         if (e.code === 'EADDRINUSE') {
+            logMessage(
+               LogLevel.Warn,
+               `HTTP port ${config.httpPort} is already in use.`
+            )
+         } else {
+            throw e
+         }
+      })
+
       // Start HTTP server
-      http.createServer(app).listen(config.httpPort, () => {
+      httpServer.listen(config.httpPort, () => {
          logMessage(
             LogLevel.Info,
             `HTTP server running on port ${config.httpPort}`
          )
       })
 
+      // Create HTTPS server
+      const httpsServer = https.createServer(httpsOptions, app)
+
+      // Add error handling for HTTPS server
+      httpsServer.on('error', (e: NodeJS.ErrnoException) => {
+         if (e.code === 'EADDRINUSE') {
+            logMessage(
+               LogLevel.Warn,
+               `HTTPS port ${config.httpsPort} is already in use.`
+            )
+         } else {
+            throw e
+         }
+      })
+
       // Start HTTPS server
-      https.createServer(httpsOptions, app).listen(config.httpsPort, () => {
+      httpsServer.listen(config.httpsPort, () => {
          logMessage(
             LogLevel.Info,
             `HTTPS server running on port ${config.httpsPort}`

@@ -5,6 +5,17 @@
    "version": "0.2.0",
    "configurations": [
       {
+         "name": "Debug ts-node-dev",
+         "type": "node",
+         "request": "launch",
+         "args": ["src/index.ts"],
+         "runtimeExecutable": "ts-node-dev",
+         "runtimeArgs": ["--respawn", "--transpile-only"],
+         "cwd": "${workspaceFolder}",
+         "console": "integratedTerminal",
+         "internalConsoleOptions": "neverOpen"
+      },
+      {
          "name": "ts-node",
          "type": "node",
          "request": "launch",

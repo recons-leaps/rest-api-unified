@@ -19,3 +19,4 @@ export async function get_startup_scripts_status() {
       return `Error getting startup script status: ${error.message}`
    }
 }
+

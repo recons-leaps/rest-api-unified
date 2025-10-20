@@ -124,65 +124,6 @@ export async function prepopulateDatabase() {
    console.log('Prepopulated users TJ and Ergo into database')
 }
 
-export async function getUnprocessedMessagesBySender(
-   senderSlackId: string,
-   processorName: string
-): Promise<Message[]> {
-   const database = await connectToMongo()
-   const collection = database.collection<Message>('messages')
-   return collection
-      .find({
-         'sender.slack': senderSlackId,
-         '$or': [
-            { processedBy: { $exists: false } },
-            { processedBy: { $not: { $elemMatch: { $eq: processorName } } } },
-         ],
-      })
-      .toArray()
-}
-
-export async function getAndMarkNextUnprocessedMessage(
-   senderSlackId: string,
-   processorName: string
-): Promise<Message | null> {
-   const database = await connectToMongo()
-   const collection = database.collection<Message>('messages')
-   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000)
-
-   const query = {
-      'sender.slack': senderSlackId,
-      '$and': [
-         {
-            $or: [
-               { processedBy: { $exists: false } },
-               {
-                  processedBy: {
-                     $not: { $elemMatch: { $eq: processorName } },
-                  },
-               },
-            ],
-         },
-         {
-            $or: [
-               { isProcessing: { $ne: true } },
-               { processingStartedAt: { $lt: fiveMinutesAgo } }, // Re-process if stuck for 5+ mins
-            ],
-         },
-      ],
-   }
-
-   const update = {
-      $set: { isProcessing: true, processingStartedAt: new Date() },
-   }
-
-   const result = await collection.findOneAndUpdate(query, update, {
-      sort: { timestamp: 1 }, // Process the oldest message first
-      returnDocument: 'after',
-   })
-
-   return result.value
-}
-
 export async function getLastMessagesBySender(
    senderSlackId: string,
    limit = 100,
@@ -200,129 +141,105 @@ export async function getLastMessagesBySender(
    return collection.find(query).sort({ timestamp: -1 }).limit(limit).toArray()
 }
 
-export async function getAndMarkNextUnprocessedAgentMessage(
-   senderSlackId: string | null,
-   processorName: string,
-   agentBotUserId: string,
-   agentTeamId: string
-): Promise<Message | null> {
-   const database = await connectToMongo()
-   const collection = database.collection<Message>('messages')
-   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000)
-
-   const senderOrRecipientConditions: any[] = [
-      {
-         recipients: {
-            $elemMatch: {
-               'slack': agentBotUserId,
-               'platformData.team': agentTeamId,
-            },
-         },
-      },
-      // Condition to capture general user messages in channels where the bot is active
-      {
-         'role': 'user',
-         'platform': 'slack',
-         'rawEvent.event.channel_type': 'channel',
-         'rawEvent.event.team': agentTeamId,
-         'rawEvent.event.user': { $ne: agentBotUserId },
-      },
-   ]
-
-   if (senderSlackId) {
-      senderOrRecipientConditions.unshift({ 'sender.slack': senderSlackId })
-   }
-
-   const query = {
-      $and: [
-         { $or: senderOrRecipientConditions },
-         {
-            $or: [
-               { processedBy: { $exists: false } },
-               {
-                  processedBy: {
-                     $not: { $elemMatch: { $eq: processorName } },
-                  },
-               },
-            ],
-         },
-         {
-            $or: [
-               { isProcessing: { $ne: true } },
-               { processingStartedAt: { $lt: fiveMinutesAgo } }, // Re-process if stuck for 5+ mins
-            ],
-         },
-      ],
-   }
-
-   const update = {
-      $set: { isProcessing: true, processingStartedAt: new Date() },
-   }
-
-   const result = await collection.findOneAndUpdate(query, update, {
-      sort: { timestamp: 1 }, // Process the oldest message first
-      returnDocument: 'after',
-   })
-
-   return result.value
+export async function getAllMessagesInThread(
+   threadId: string
+): Promise<Message[]> {
+   const collection = await getMessageCollection()
+   return collection.find({ threadId }).sort({ timestamp: 1 }).toArray()
 }
 
-export async function getUnprocessedAgentMessages(
-   senderSlackId: string | null,
-   processorName: string,
-   agentBotUserId: string,
-   agentTeamId: string
-): Promise<Message[]> {
-   const database = await connectToMongo()
-   const collection = database.collection<Message>('messages')
-   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000)
+export async function getAndLockNextThreadForProcessing(): Promise<{
+   threadId: string
+   channelId: string
+} | null> {
+   const collection = await getMessageCollection()
 
-   const senderOrRecipientConditions: any[] = [
+   const pipeline = [
+      // Stage 1: Find all unprocessed user/tool messages for me
       {
-         recipients: {
-            $elemMatch: {
-               'slack': agentBotUserId,
-               'platformData.team': agentTeamId,
-            },
+         $match: {
+            role: { $in: ['user', 'tool'] },
+            processedBy: { $ne: 'ergo' },
          },
       },
-      // Condition to capture general user messages in channels where the bot is active
+      // Stage 2: Sort them to find the oldest unprocessed message first
       {
-         'role': 'user',
-         'platform': 'slack',
-         'rawEvent.event.channel_type': 'channel',
-         'rawEvent.event.team': agentTeamId,
-         'rawEvent.event.user': { $ne: agentBotUserId },
+         $sort: {
+            timestamp: 1,
+         },
       },
-   ]
-
-   if (senderSlackId) {
-      senderOrRecipientConditions.unshift({ 'sender.slack': senderSlackId })
-   }
-
-   const query = {
-      $and: [
-         { $or: senderOrRecipientConditions },
-         {
-            $or: [
-               { processedBy: { $exists: false } },
+      // Stage 3: Group by thread to get one candidate message per thread
+      {
+         $group: {
+            _id: '$threadId',
+            channelId: { $first: '$channelId' },
+            unprocessedMessageTs: { $first: '$timestamp' },
+         },
+      },
+      // Stage 4: Look up the parent message for each of these threads
+      {
+         $lookup: {
+            from: 'messages',
+            let: { thread_id: '$_id' },
+            pipeline: [
                {
-                  processedBy: {
-                     $not: { $elemMatch: { $eq: processorName } },
+                  $match: {
+                     $expr: {
+                        $and: [
+                           { $eq: ['$rawEvent.event.ts', '$$thread_id'] },
+                           { $eq: ['$threadId', '$$thread_id'] },
+                        ],
+                     },
                   },
                },
             ],
+            as: 'parentMessage',
          },
-         {
-            $or: [
-               { isProcessing: { $ne: true } },
-               { processingStartedAt: { $lt: fiveMinutesAgo } }, // Re-process if stuck for 5+ mins
-            ],
+      },
+      // Stage 5: Deconstruct the parent message array
+      {
+         $unwind: '$parentMessage',
+      },
+      // Stage 6: Filter out threads where the parent is already locked
+      {
+         $match: {
+            'parentMessage.isProcessing': { $ne: true },
          },
-      ],
+      },
+      // Stage 7: Sort the threads themselves to get the oldest one
+      {
+         $sort: {
+            unprocessedMessageTs: 1,
+         },
+      },
+      // Stage 8: Limit to the single next thread to process
+      {
+         $limit: 1,
+      },
+   ]
+
+   const result = await collection.aggregate(pipeline).toArray()
+
+   if (result.length > 0) {
+      const thread = result[0]
+      const threadId = thread._id
+
+      // Atomically find and update the parent message to lock it
+      const updateResult = await collection.findOneAndUpdate(
+         { 'rawEvent.event.ts': threadId, 'threadId': threadId },
+         { $set: { isProcessing: true, processingStartedAt: new Date() } },
+         { returnDocument: 'after' }
+      )
+
+      if (updateResult.value) {
+         return {
+            threadId: threadId,
+            channelId: thread.channelId,
+         }
+      }
    }
 
-   return collection.find(query).sort({ timestamp: 1 }).toArray()
+   return null
 }
 
 export async function getDbStartupScripts(): Promise<StartupScript[]> {

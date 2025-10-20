@@ -1,9 +1,9 @@
 import { spawn, ChildProcess } from 'child_process'
-import { logMessage, LogLevel } from './logger'
+import { logMessage, LogLevel, colors } from './logger'
 import {
    getDbStartupScripts,
    saveStartupScript,
-   deleteStartupScript,
+   deleteStartupScript as dbDeleteStartupScript,
    getStartupScript,
 } from '../data'
 import { StartupScript } from '../types/database'
@@ -12,22 +12,42 @@ import { config } from '../config/config'
 const runningScripts: Map<string, ChildProcess> = new Map()
 
 export async function initializePreDbScripts() {
-   logMessage(LogLevel.Info, 'Initializing pre-database startup scripts...')
+   logMessage(
+      LogLevel.Info,
+      `${colors.cyan('ScriptManager')}: Initializing ${colors.yellow(
+         'pre-database'
+      )} startup scripts...`
+   )
    const scripts = config.startupScripts?.filter((s) => s.stage === 'pre-db')
    if (scripts) {
       for (const script of scripts) {
          if (script.enabled) {
             await startScript(script)
          } else {
-            logMessage(LogLevel.Log, `${script?.name} disabled.`)
+            logMessage(
+               LogLevel.Log,
+               `${colors.cyan('ScriptManager')}: Script '${colors.yellow(
+                  script.name
+               )}' is ${colors.gray('disabled')}, skipping.`
+            )
          }
       }
    }
-   logMessage(LogLevel.Info, 'Pre-database startup scripts initialized.')
+   logMessage(
+      LogLevel.Info,
+      `${colors.cyan(
+         'ScriptManager'
+      )}: Pre-database startup scripts initialization complete.`
+   )
 }
 
 export async function initializePostDbScripts() {
-   logMessage(LogLevel.Info, 'Initializing post-database startup scripts...')
+   logMessage(
+      LogLevel.Info,
+      `${colors.cyan('ScriptManager')}: Initializing ${colors.yellow(
+         'post-database'
+      )} startup scripts...`
+   )
    const configScripts =
       config.startupScripts?.filter((s) => s.stage !== 'pre-db') || []
    const dbScripts = await getDbStartupScripts()
@@ -46,7 +66,12 @@ export async function initializePostDbScripts() {
          await startScript(script)
       }
    }
-   logMessage(LogLevel.Info, 'Post-database startup scripts initialized.')
+   logMessage(
+      LogLevel.Info,
+      `${colors.cyan(
+         'ScriptManager'
+      )}: Post-database startup scripts initialization complete.`
+   )
 }
 
 export async function startScript(
@@ -71,7 +96,14 @@ export async function startScript(
       }.`
    }
 
-   logMessage(LogLevel.Info, `Starting script: ${name}`)
+   logMessage(
+      LogLevel.Info,
+      `${colors.cyan(
+         'ScriptManager'
+      )}: Attempting to start script '${colors.yellow(
+         name
+      )}' with command: '${colors.green(command)}'`
+   )
    try {
       const child = spawn(command, { shell: true, detached: true })
       runningScripts.set(name, child)
@@ -92,7 +124,13 @@ export async function startScript(
       child.on('exit', async (code, signal) => {
          logMessage(
             LogLevel.Info,
-            `Script '${name}' (PID: ${child.pid}) exited with code ${code} and signal ${signal}`
+            `${colors.cyan('ScriptManager')}: Script '${colors.yellow(
+               name
+            )}' (PID: ${colors.blue(
+               child.pid
+            )}) has exited with code ${colors.magenta(
+               code
+            )} and signal ${colors.magenta(signal)}.`
          )
          runningScripts.delete(name)
          const freshScript = await getStartupScript(name)
@@ -106,7 +144,11 @@ export async function startScript(
       child.on('error', async (err) => {
          logMessage(
             LogLevel.Error,
-            `Failed to start script '${name}' (PID: ${child.pid}): ${err.message}`
+            `${colors.cyan('ScriptManager')}: Script '${colors.yellow(
+               name
+            )}' (PID: ${colors.blue(
+               child.pid
+            )}) encountered an error: ${colors.red(err.message)}`
          )
          runningScripts.delete(name)
          const freshScript = await getStartupScript(name)
@@ -121,7 +163,11 @@ export async function startScript(
    } catch (error: any) {
       logMessage(
          LogLevel.Error,
-         `Error spawning script '${name}': ${error.message}`
+         `${colors.cyan(
+            'ScriptManager'
+         )}: An error occurred while spawning script '${colors.yellow(
+            name
+         )}': ${colors.red(error.message)}`
       )
       scriptToStart.pid = undefined
       scriptToStart.status = 'error'
@@ -150,7 +196,11 @@ export async function stopScript(name: string): Promise<string> {
 
    logMessage(
       LogLevel.Info,
-      `Stopping script: ${script.name} (PID: ${child.pid})`
+      `${colors.cyan(
+         'ScriptManager'
+      )}: Attempting to stop script '${colors.yellow(
+         script.name
+      )}' (PID: ${colors.blue(child.pid)}).`
    )
    try {
       process.kill(-child.pid, 'SIGTERM')
@@ -162,7 +212,11 @@ export async function stopScript(name: string): Promise<string> {
    } catch (error: any) {
       logMessage(
          LogLevel.Error,
-         `Error stopping script '${name}' (PID: ${child.pid}): ${error.message}`
+         `${colors.cyan(
+            'ScriptManager'
+         )}: An error occurred while stopping script '${colors.yellow(
+            name
+         )}' (PID: ${colors.blue(child.pid)}): ${colors.red(error.message)}`
       )
       script.status = 'error'
       await saveStartupScript(script)
@@ -171,7 +225,12 @@ export async function stopScript(name: string): Promise<string> {
 }
 
 export async function restartScript(name: string): Promise<string> {
-   logMessage(LogLevel.Info, `Restarting script: ${name}`)
+   logMessage(
+      LogLevel.Info,
+      `${colors.cyan(
+         'ScriptManager'
+      )}: Attempting to restart script: ${colors.yellow(name)}`
+   )
    const stopResult = await stopScript(name)
    await new Promise((resolve) => setTimeout(resolve, 1000))
    const startResult = await startScript(name)
@@ -229,7 +288,7 @@ export async function deleteScript(name: string): Promise<string> {
       await stopScript(name)
    }
 
-   const deleted = await deleteStartupScript(name)
+   const deleted = await dbDeleteStartupScript(name)
    if (deleted) {
       return `Script '${name}' deleted successfully.`
    } else {

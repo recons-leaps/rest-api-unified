@@ -15,7 +15,7 @@ export const definition = {
    },
 }
 
-export async function stop_startup_script(name: string) {
+export async function stop_startup_script({ name }: { name: string }) {
    try {
       return await stopScript(name)
    } catch (error: any) {

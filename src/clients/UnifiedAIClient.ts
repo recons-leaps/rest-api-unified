@@ -454,9 +454,7 @@ export class UnifiedAIClient {
     * @param content The raw text content from the model response.
     * @returns An object containing the cleaned content and an array of tool calls.
     */
-   private _extractAndParseToolCode(
-      content: string | undefined | null
-   ): {
+   private _extractAndParseToolCode(content: string | undefined | null): {
       cleanedContent: string
       toolCalls: Array<{ name: string; args?: any }>
    } {

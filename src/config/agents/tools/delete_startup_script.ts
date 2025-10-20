@@ -15,7 +15,7 @@ export const definition = {
    },
 }
 
-export async function delete_startup_script(name: string) {
+export async function delete_startup_script({ name }: { name: string }) {
    try {
       return await deleteScript(name)
    } catch (error: any) {

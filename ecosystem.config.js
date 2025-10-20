@@ -1,11 +1,18 @@
 module.exports = {
    apps: [
       {
-         name: 'rest-api-stable',
+         name: 'rest-api-0.9',
          script: './dist/index.js',
          watch: true, // Optional: Watch for file changes and reload
 
-         ignore_watch: ['node_modules', 'logs', '.git', 'deploy', '.env', 'src'],
+         ignore_watch: [
+            'node_modules',
+            'logs',
+            '.git',
+            'deploy',
+            '.env',
+            'src',
+         ],
          env: {
             NODE_ENV: 'development',
          },

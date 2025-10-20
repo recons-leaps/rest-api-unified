@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import { logMessage, LogLevel } from './logger'
+import { logMessage, LogLevel, colors } from './logger'
 
 export interface Tool {
    name: string
@@ -52,18 +52,20 @@ export async function loadTools(): Promise<Tool[]> {
                })
                logMessage(
                   LogLevel.Info,
-                  `Successfully loaded tool: ${definition.name}`
+                  `Successfully loaded tool: ${colors.green(definition.name)}`
                )
             } else {
                logMessage(
                   LogLevel.Info,
-                  `Tool ${toolName} from ${file} is missing its function export or a valid 'definition' export.`
+                  `Tool ${colors.yellow(
+                     toolName
+                  )} from ${file} is missing its function export or a valid 'definition' export.`
                )
             }
          } catch (error) {
             logMessage(
                LogLevel.Error,
-               `Error loading tool from ${file}:`,
+               `Error loading tool from ${colors.red(file)}:`,
                error
             )
          }
@@ -73,12 +75,14 @@ export async function loadTools(): Promise<Tool[]> {
       if (error.code === 'ENOENT') {
          logMessage(
             LogLevel.Info,
-            `Tools directory not found at ${toolsDir}. No tools will be loaded.`
+            `Tools directory not found at ${colors.yellow(
+               toolsDir
+            )}. No tools will be loaded.`
          )
       } else {
          logMessage(
             LogLevel.Error,
-            `Error reading tools directory at ${toolsDir}:`,
+            `Error reading tools directory at ${colors.red(toolsDir)}:`,
             error
          )
       }
@@ -105,14 +109,18 @@ export async function executeTool(name: string, args: any): Promise<any> {
    const tool = tools.find((t) => t.name === name)
    if (!tool) {
       const errorMsg = `Tool not found: ${name}`
-      logMessage(LogLevel.Error, errorMsg)
+      logMessage(LogLevel.Error, `Tool not found: ${colors.red(name)}`)
       throw new Error(errorMsg)
    }
    try {
       return await tool.execute(args)
    } catch (error) {
       const errorMsg = `Error executing tool ${name}:`
-      logMessage(LogLevel.Error, errorMsg, error)
+      logMessage(
+         LogLevel.Error,
+         `Error executing tool ${colors.red(name)}:`,
+         error
+      )
       throw error
    }
 }

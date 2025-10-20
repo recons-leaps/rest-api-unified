@@ -16,6 +16,10 @@ DEFAULT_REMOTE_TARGET="${REMOTE_USER}@${REMOTE_HOST}"
 REMOTE_TARGET=${1:-$DEFAULT_REMOTE_TARGET}
 REMOTE_DIR=${2:-$DEFAULT_REMOTE_DIR}
 
+# --- Ensure remote directory exists ---
+echo -e "${GREEN}Ensuring remote directory exists at ${REMOTE_TARGET}:${REMOTE_DIR}...${NC}"
+ssh "${REMOTE_TARGET}" "mkdir -p ${REMOTE_DIR}"
+
 # --- Sync project files to remote ---
 echo -e "${GREEN}Syncing project files via rsync to ${REMOTE_TARGET}:${REMOTE_DIR}...${NC}"
 rsync -avzk --progress --exclude 'node_modules' --exclude 'deploy' . "${REMOTE_TARGET}:${REMOTE_DIR}"

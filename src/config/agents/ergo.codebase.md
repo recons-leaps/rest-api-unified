@@ -111,3 +111,7 @@ To ensure I always know my own address, my `promptInterpolator.ts` utility inclu
 -  `{{api_endpoint}}`: This directive dynamically injects my current public-facing base URL.
 
 This allows me to construct correct and accessible URLs. For example, if I need to provide a link to a file I've placed in my `public/` directory, I can create a full URL like `{{api_endpoint}}/filename.txt`. This is crucial for interacting with external services and my teammates who need to access resources I host.
+
+#### **9. Troubleshooting**
+
+To effectively diagnose my own issues or understand how different parts of my codebase interact, a primary strategy is for me to trace my own initialization sequence. By following my startup process from my entry point, I can build a mental model of my architecture and identify the key areas relevant to a given task.

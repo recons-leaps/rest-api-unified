@@ -4,8 +4,8 @@ import path from 'path'
 import {
    saveMessage,
    connectToMongo,
-   getLastMessagesBySender,
-   getAndMarkNextUnprocessedAgentMessage,
+   getAndLockNextThreadForProcessing,
+   getAllMessagesInThread,
 } from '../data'
 import { Message } from '../types/database'
 import { logMessage, LogLevel } from './logger'
@@ -153,17 +153,16 @@ async function processNextAgentMessage() {
       return // Exit if we can't connect to the database
    }
 
-   const msg = await getAndMarkNextUnprocessedAgentMessage(
-      null, // No specific sender, look for any message addressed to the agent
-      PROCESSOR_NAME,
-      config.slack.bot.user_id,
-      config.slack.team_id
-   )
+   const threadInfo = await getAndLockNextThreadForProcessing()
 
-   if (!msg) {
-      await logMessage(LogLevel.Info, `No new messages to process for agent`)
-      return // Exit if no message is found
+   if (!threadInfo) {
+      await logMessage(LogLevel.Info, `No new threads to process for agent`)
+      return // Exit if no thread is found
    }
+
+   const { threadId, channelId } = threadInfo
+   const threadContext = await getAllMessagesInThread(threadId)
+   const msg = threadContext[threadContext.length - 1]
 
    // If we have a message, ensure the prompt is generated (only once per run)
    let systemPrompt: string | undefined
@@ -189,7 +188,6 @@ async function processNextAgentMessage() {
    }
 
    const reaction = 'eyes'
-   const channelId = msg.channelId ?? msg.rawEvent?.event?.channel
    const timestamp = msg.rawEvent?.event?.ts
 
    try {
@@ -197,25 +195,10 @@ async function processNextAgentMessage() {
          await addReactionToMessage(channelId, timestamp, reaction)
       }
 
-      await logMessage(
-         LogLevel.Debug,
-         `Fetching last 100 messages for message ${
-            msg._id?.toString() ?? '<unknown>'
-         }`
-      )
-      // Fetch last 100 messages including processed for context
-      const last100Messages = await getLastMessagesBySender(
-         msg.sender.type === 'user' && msg.sender.slack
-            ? msg.sender.slack.userId
-            : '',
-         100,
-         msg.threadId
-      )
-
       // Create a payload for the model: system prompt + context plus oldest unprocessed message
       const messagesPayload = [
          { role: 'system', content: systemPrompt },
-         ...last100Messages.map((m) => {
+         ...threadContext.map((m) => {
             let content = m.content
             // For user messages, prepend sender, timestamp, and threadId for context.
             if (m.role === 'user') {
@@ -245,34 +228,6 @@ async function processNextAgentMessage() {
                content: content,
             }
          }),
-         {
-            role: msg.role,
-            content: (() => {
-               if (msg.role === 'user') {
-                  const sender = (msg.sender as any)?.slack
-                  const timestamp = msg.rawEvent?.event?.ts
-                  const threadId = msg.threadId
-
-                  let prefix = ''
-                  if (sender) {
-                     prefix += `<@${sender}>`
-                  }
-
-                  const meta = []
-                  if (timestamp) meta.push(`ts: ${timestamp}`)
-                  if (threadId) meta.push(`thread_ts: ${threadId}`)
-
-                  if (meta.length > 0) {
-                     prefix += ` (${meta.join(', ')})`
-                  }
-
-                  if (prefix) {
-                     return `${prefix}: ${msg.content}`
-                  }
-               }
-               return msg.content
-            })(),
-         },
       ]
 
       await logMessage(
@@ -400,7 +355,7 @@ async function processNextAgentMessage() {
          // eslint-disable-next-line @typescript-eslint/no-explicit-any
          delete (botReplyMessage as any)._id
 
-         await dispatchMessage({ message: botReplyMessage })
+         await dispatchMessage({ message: botReplyMessage, threadContext })
 
          await logMessage(
             LogLevel.Info,
@@ -448,7 +403,7 @@ async function processNextAgentMessage() {
 }
 
 // Main periodic checker function
-async function periodicCheck() {
+export async function periodicCheck() {
    if (isProcessing) {
       await logMessage(
          LogLevel.Info,

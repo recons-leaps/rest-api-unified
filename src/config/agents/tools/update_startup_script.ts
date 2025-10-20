@@ -24,11 +24,15 @@ export const definition = {
    },
 }
 
-export async function update_startup_script(
-   name: string,
-   new_command?: string,
+export async function update_startup_script({
+   name,
+   new_command,
+   new_enabled,
+}: {
+   name: string
+   new_command?: string
    new_enabled?: boolean
-) {
+}) {
    try {
       return await updateScript(name, new_command, new_enabled)
    } catch (error: any) {

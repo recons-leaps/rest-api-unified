@@ -40,8 +40,12 @@ chmod 600 "$HOME/.ssh/known_hosts" || true
 echo -e "${GREEN}1. Creating remote project directory...${NC}"
 ssh "${REMOTE_TARGET}" "mkdir -p ${REMOTE_DIR}"
 
-# 2. Execute setup script on the remote server
-echo -e "${GREEN}2. Executing setup on remote server...${NC}"
+# 2. Copy packet filter script to remote
+echo -e "${GREEN}2. Copying packet filter script...${NC}"
+scp ./deploy/packetfilter.sh "${REMOTE_TARGET}:/tmp/deploy.packetfilter.sh"
+
+# 3. Execute setup script on the remote server
+echo -e "${GREEN}3. Executing setup on remote server...${NC}"
 ssh -t "${REMOTE_TARGET}" sudo bash << 'EOF'
 set -e
 
@@ -66,30 +70,8 @@ echo -e "${BLUE}INFO:${NC} Installing core utilities (rsync, psmisc, lsof, curl,
 apt-get install -y rsync psmisc lsof curl gnupg
 
 # --- iptables Port Forwarding ---
-echo -e "${GREEN}--- Configuring iptables Port Forwarding ---${NC}"
-if ! dpkg-query -W -f='${Status}' iptables-persistent 2>/dev/null | grep -q "install ok installed"; then
-    echo -e "${BLUE}INFO:${NC} Installing iptables-persistent..."
-    apt-get install -y iptables-persistent
-else
-    echo -e "${BLUE}INFO:${NC} iptables-persistent is already installed."
-fi
-
-echo -e "${BLUE}INFO:${NC} Enabling IP forwarding..."
-sysctl -w net.ipv4.ip_forward=1
-if ! grep -qF "net.ipv4.ip_forward=1" /etc/sysctl.conf; then
-    echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf
-fi
-
-echo -e "${BLUE}INFO:${NC} Flushing existing NAT rules and setting up new ones..."
-iptables -t nat -F
-iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 1986
-iptables -t nat -A PREROUTING -p tcp --dport 443 -j REDIRECT --to-port 1987
-iptables -t nat -A OUTPUT -p tcp -d 127.0.0.1 --dport 80 -j REDIRECT --to-port 1986
-iptables -t nat -A OUTPUT -p tcp -d 127.0.0.1 --dport 443 -j REDIRECT --to-port 1987
-
-echo -e "${BLUE}INFO:${NC} Saving iptables rules..."
-netfilter-persistent save
-echo -e "${GREEN}iptables rules configured and saved.${NC}"
+chmod +x /tmp/deploy.packetfilter.sh
+/tmp/deploy.packetfilter.sh
 
 # --- MongoDB Installation ---
 echo -e "${GREEN}--- Checking and Installing MongoDB ---${NC}"
@@ -124,8 +106,8 @@ npm install -g pm2 typescript ts-node ts-node-dev nodemon
 echo -e "${GREEN}Remote setup complete.${NC}"
 EOF
 
-# 3. Sync project files to remote
-echo -e "${GREEN}3. Syncing project files...${NC}"
+# 4. Sync project files to remote
+echo -e "${GREEN}4. Syncing project files...${NC}"
 ./deploy/deploy.rsync.sh "${REMOTE_TARGET}" "${REMOTE_DIR}"
 
 # Set correct ownership and permissions on remote files
@@ -133,12 +115,12 @@ echo -e "${BLUE}INFO:${NC} Setting ownership and permissions on remote files..."
 ssh -t "${REMOTE_TARGET}" "sudo chown -R ${REMOTE_USER}:${REMOTE_USER} ${REMOTE_DIR} && find ${REMOTE_DIR} -type d -exec chmod 755 {} \; && find ${REMOTE_DIR} -type f -exec chmod 644 {} \; || true"
 ssh -t "${REMOTE_TARGET}" "find ${REMOTE_DIR}/scripts -type f -name '*.sh' -exec chmod +x {} \; || true"
 
-# 4. Sync production environment file
-echo -e "${GREEN}4. Syncing production environment file...${NC}"
+# 5. Sync production environment file
+echo -e "${GREEN}5. Syncing production environment file...${NC}"
 scp .production.env "${REMOTE_TARGET}:${REMOTE_DIR}/.env"
 
-# 5. Install npm dependencies on remote
-echo -e "${GREEN}5. Installing npm dependencies on remote...${NC}"
+# 6. Install npm dependencies on remote
+echo -e "${GREEN}6. Installing npm dependencies on remote...${NC}"
 ssh "${REMOTE_TARGET}" "
     cd ${REMOTE_DIR}
     source ~/.bashrc
@@ -146,12 +128,12 @@ ssh "${REMOTE_TARGET}" "
     npm run build
 "
 
-# 6. Start or restart the application with PM2
-echo -e "${GREEN}6. Starting/restarting application with PM2...${NC}"
+# 7. Start or restart the application with PM2
+echo -e "${GREEN}7. Starting/restarting application with PM2...${NC}"
 ./deploy/deploy.pm2.sh "${REMOTE_TARGET}" "${REMOTE_DIR}" "${PM2_APP_NAME}"
 
-# 7. Verify application is running
-echo -e "${GREEN}7. Verifying application status...${NC}"
+# 8. Verify application is running
+echo -e "${GREEN}8. Verifying application status...${NC}"
 MAX_RETRIES=24
 RETRY_INTERVAL=5
 APP_READY=false
