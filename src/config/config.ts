@@ -77,6 +77,7 @@ export const config = {
          general: 'C088LCR3AP5',
          errors: 'C09LXG8LH5X',
          engineering: 'C09LW3YP6CQ',
+         testing: 'C09L1G3MYRG',
       },
       team_id: 'T08999XM3LY',
       api_app_id: 'A09J8EJ1648',
