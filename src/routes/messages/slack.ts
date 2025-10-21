@@ -159,7 +159,11 @@ router.post('/', async (req: Request, res: Response) => {
    }
 
    // Slack message event handling
-   if (req.body.event && req.body.event.type === 'message') {
+   if (
+      req.body.event &&
+      (req.body.event.type === 'message' ||
+         req.body.event.type === 'app_mention')
+   ) {
       const event = req.body.event
 
       // FIX: Ignore messages from the bot itself to prevent feedback loops

@@ -47,40 +47,11 @@ export async function edit_slack_message({
    channelId,
    ts,
    new_text,
-   statusActivity,
-   statusCompletion,
 }: {
    channelId: string
    ts: string
    new_text: string
-   statusActivity: string
-   statusCompletion: string
 }): Promise<string> {
-   const activityMessage: Message = {
-      sender: { type: 'assistant' },
-      recipients: [],
-      role: 'assistant',
-      content: statusActivity,
-      platform: 'slack',
-      platformData: { channel: channelId },
-      threadId: ts,
-      timestamp: new Date(),
-   }
-   await sendToSlack(activityMessage)
-
    await updateMessage(channelId, ts, new_text)
-
-   const completionMessage: Message = {
-      sender: { type: 'assistant' },
-      recipients: [],
-      role: 'assistant',
-      content: statusCompletion,
-      platform: 'slack',
-      platformData: { channel: channelId },
-      threadId: ts,
-      timestamp: new Date(),
-   }
-   await sendToSlack(completionMessage)
-
    return `Message ${ts} in channel ${channelId} has been updated.`
 }

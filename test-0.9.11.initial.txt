@@ -1,0 +1,239 @@
+
+> @ergo/rest-api@0.9.11 dev
+> NODE_ENV=development REST_API_ENVIRONMENT=development IS_SERVER_PROCESS=true ts-node-dev --respawn --transpile-only --watch src/agents src/index.ts
+
+[INFO] 22:49:10 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 5.9.2)
+[INFO] Confirming @ergo/rest-api Express API has been initialized...
+[INFO] Successfully loaded tool: add_slack_reaction
+[INFO] Successfully loaded tool: create_startup_script
+[INFO] Successfully loaded tool: delete_slack_message
+[INFO] Successfully loaded tool: delete_startup_script
+[INFO] Successfully loaded tool: download_slack_file
+[INFO] Successfully loaded tool: edit_slack_message
+[INFO] Successfully loaded tool: get_slack_channel_info
+[INFO] Successfully loaded tool: get_slack_members
+[INFO] Successfully loaded tool: get_startup_scripts_status
+[INFO] Successfully loaded tool: read_file
+[INFO] Successfully loaded tool: remove_slack_reaction
+[INFO] Successfully loaded tool: reply_with_block_kit
+[INFO] Successfully loaded tool: restart_startup_script
+[INFO] Successfully loaded tool: run_in_terminal
+[INFO] Successfully loaded tool: schedule_slack_reminder
+[INFO] Successfully loaded tool: search_slack_messages
+[INFO] Successfully loaded tool: set_slack_channel_details
+[INFO] Successfully loaded tool: share_file
+[INFO] Successfully loaded tool: start_startup_script
+[INFO] Successfully loaded tool: stop_startup_script
+[INFO] Successfully loaded tool: update_share
+[INFO] Successfully loaded tool: update_startup_script
+[INFO] Successfully loaded tool: upload_file_to_slack
+[INFO] Successfully loaded tool: write_file
+[INFO] 
++--------------------------------+
+| Ergo Autonomous Agent Platform |
+| Author: Tajddin (T.J.) Maghni  |
+| Version: 0.9.11                |
+| Copyright: © 2025              |
++--------------------------------+
+[INFO] 
++-----------------------------------+
+| REST API Environment: development |
+| Node Environment: development     |
++-----------------------------------+
+[INFO] Sent message to Slack channel C088LCR3AP5
+[INFO] ScriptManager: Initializing pre-database startup scripts...
+[LOG] ScriptManager: Script 'kill_ports' is disabled, skipping.
+[INFO] ScriptManager: Attempting to start script 'database_ssh_tunnel' with command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com'
+[INFO] ScriptManager: Attempting to start script 'reverse_ssh_tunnel' with command: 'ssh -N -R 443:localhost:1987 root@api.tjcoder.com'
+[INFO] ScriptManager: Pre-database startup scripts initialization complete.
+[INFO] Connected to MongoDB database: ergo
+[INFO] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] Mongoose connected
+Prepopulated users TJ and Ergo into database
+[INFO] Initializing Deployment Manager...
+[INFO] Syncing deployments from config to database...
+[INFO] Starting periodic message checker
+[INFO] ScriptManager: Initializing post-database startup scripts...
+[INFO] HTTP server running on port 1986
+[INFO] HTTPS server running on port 1987
+[INFO] Proxy activation skipped: Not in development environment, tunnel not enabled, or proxy port not configured.
+[INFO] ScriptManager: Post-database startup scripts initialization complete.
+[INFO] Periodic checker started.
+[DEBUG] Incoming request: GET /
+[INFO] Proxy Middleware: [1mnull[22m Enabled: false undefined
+[INFO] Synced deployment: tjcoder.com
+[INFO] Checking status of all deployments...
+[INFO] Deployment tjcoder.com is not running. Attempting to start...
+[INFO] Updated deployment tjcoder.com status to building
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Starting processing next agent message
+[INFO] No new threads to process for agent
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Starting processing next agent message
+[INFO] No new threads to process for agent
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Starting processing next agent message
+[INFO] No new threads to process for agent
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Starting processing next agent message
+[INFO] No new threads to process for agent
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Starting processing next agent message
+[INFO] No new threads to process for agent
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Starting processing next agent message
+[INFO] No new threads to process for agent
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Starting processing next agent message
+[INFO] No new threads to process for agent
+[INFO] Finished periodic message processing check
+[ERROR] Error initializing deployment manager in background: Error: Script 'build' failed with code 1.
+    at ChildProcess.<anonymous> [90m(/Users/tj/Projects/rest-api-unified/[39msrc/services/deploymentManager.ts:124:19[90m)[39m
+[90m    at ChildProcess.emit (node:events:531:35)[39m
+[90m    at maybeClose (node:internal/child_process:1101:16)[39m
+[90m    at Socket.<anonymous> (node:internal/child_process:456:11)[39m
+[90m    at Socket.emit (node:events:519:28)[39m
+[90m    at Pipe.<anonymous> (node:net:346:12)[39m
+[INFO] Updated deployment tjcoder.com status to error
+[INFO] Sent Block Kit message to Slack channel C09LXG8LH5X
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Starting processing next agent message
+[INFO] No new threads to process for agent
+[INFO] Finished periodic message processing check
+[DEBUG] Incoming request: POST /messages/slack
+[INFO] Proxy Middleware: [1mnull[22m Enabled: false {
+  user: [32m'U09HC5YSMK7'[39m,
+  type: [32m'message'[39m,
+  ts: [32m'1761025771.754369'[39m,
+  bot_id: [32m'B09HC5YSGH3'[39m,
+  app_id: [32m'A09J8EJ1648'[39m,
+  text: [32m"My agent program has experienced an exception. Error: Error initializing deployment manager in background: Error: Script 'build' failed with code 1.     at ChildProcess.&lt;anonymous&gt; (/Users/tj/Projects/rest-api-unified/src/services/deploymentManager.ts:124:19)     at ChildProcess.emit (node:events:531:35)     at maybeClose (node:internal/child_process:1101:16)     at Socket.&lt;anonymous&gt; (node:internal/child_process:456:11)     at Socket.emit (node:events:519:28)     at Pipe.&lt;anonymous&gt; (node:net:346:12)"[39m,
+  team: [32m'T08999XM3LY'[39m,
+  bot_profile: {
+    id: [32m'B09HC5YSGH3'[39m,
+    deleted: [33mfalse[39m,
+    name: [32m'Ergo'[39m,
+    updated: [33m1760566434[39m,
+    app_id: [32m'A09J8EJ1648'[39m,
+    user_id: [32m'U09HC5YSMK7'[39m,
+    icons: {
+      image_36: [32m'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg'[39m,
+      image_48: [32m'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg'[39m,
+      image_72: [32m'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'[39m
+    },
+    team_id: [32m'T08999XM3LY'[39m
+  },
+  blocks: [
+    {
+      type: [32m'section'[39m,
+      block_id: [32m'IbDM6'[39m,
+      text: {
+        type: [32m'mrkdwn'[39m,
+        text: [32m'My agent program has experienced an exception. Before proceeding with resolving the issue, I must wait for authorization from my developer <@U088DSKB9NJ>.'[39m,
+        verbatim: [33mfalse[39m
+      }
+    },
+    {
+      type: [32m'section'[39m,
+      block_id: [32m'dnrb6'[39m,
+      text: {
+        type: [32m'mrkdwn'[39m,
+        text: [32m'```\n'[39m +
+          [32m"Error initializing deployment manager in background: Error: Script 'build' failed with code 1.\n"[39m +
+          [32m'    at ChildProcess.&lt;anonymous&gt; (/Users/tj/Projects/rest-api-unified/src/services/deploymentManager.ts:124:19)\n'[39m +
+          [32m'    at ChildProcess.emit (node:events:531:35)\n'[39m +
+          [32m'    at maybeClose (node:internal/child_process:1101:16)\n'[39m +
+          [32m'    at Socket.&lt;anonymous&gt; (node:internal/child_process:456:11)\n'[39m +
+          [32m'    at Socket.emit (node:events:519:28)\n'[39m +
+          [32m'    at Pipe.&lt;anonymous&gt; (node:net:346:12)\n'[39m +
+          [32m'```'[39m,
+        verbatim: [33mfalse[39m
+      }
+    }
+  ],
+  channel: [32m'C09LXG8LH5X'[39m,
+  event_ts: [32m'1761025771.754369'[39m,
+  channel_type: [32m'channel'[39m
+}
+[INFO] Received POST request on /messages/slack {
+  "token": "KpZUd2JRmNCMU4KfHdAOOUPx",
+  "team_id": "T08999XM3LY",
+  "context_team_id": "T08999XM3LY",
+  "context_enterprise_id": null,
+  "api_app_id": "A09J8EJ1648",
+  "event": {
+    "user": "U09HC5YSMK7",
+    "type": "message",
+    "ts": "1761025771.754369",
+    "bot_id": "B09HC5YSGH3",
+    "app_id": "A09J8EJ1648",
+    "text": "My agent program has experienced an exception. Error: Error initializing deployment manager in background: Error: Script 'build' failed with code 1.     at ChildProcess.&lt;anonymous&gt; (/Users/tj/Projects/rest-api-unified/src/services/deploymentManager.ts:124:19)     at ChildProcess.emit (node:events:531:35)     at maybeClose (node:internal/child_process:1101:16)     at Socket.&lt;anonymous&gt; (node:internal/child_process:456:11)     at Socket.emit (node:events:519:28)     at Pipe.&lt;anonymous&gt; (node:net:346:12)",
+    "team": "T08999XM3LY",
+    "bot_profile": {
+      "id": "B09HC5YSGH3",
+      "deleted": false,
+      "name": "Ergo",
+      "updated": 1760566434,
+      "app_id": "A09J8EJ1648",
+      "user_id": "U09HC5YSMK7",
+      "icons": {
+        "image_36": "https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg",
+        "image_48": "https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg",
+        "image_72": "https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg"
+      },
+      "team_id": "T08999XM3LY"
+    },
+    "blocks": [
+      {
+        "type": "section",
+        "block_id": "IbDM6",
+        "text": {
+          "type": "mrkdwn",
+          "text": "My agent program has experienced an exception. Before proceeding with resolving the issue, I must wait for authorization from my developer <@U088DSKB9NJ>.",
+          "verbatim": false
+        }
+      },
+      {
+        "type": "section",
+        "block_id": "dnrb6",
+        "text": {
+          "type": "mrkdwn",
+          "text": "```\nError initializing deployment manager in background: Error: Script 'build' failed with code 1.\n    at ChildProcess.&lt;anonymous&gt; (/Users/tj/Projects/rest-api-unified/src/services/deploymentManager.ts:124:19)\n    at ChildProcess.emit (node:events:531:35)\n    at maybeClose (node:internal/child_process:1101:16)\n    at Socket.&lt;anonymous&gt; (node:internal/child_process:456:11)\n    at Socket.emit (node:events:519:28)\n    at Pipe.&lt;anonymous&gt; (node:net:346:12)\n```",
+          "verbatim": false
+        }
+      }
+    ],
+    "channel": "C09LXG8LH5X",
+    "event_ts": "1761025771.754369",
+    "channel_type": "channel"
+  },
+  "type": "event_callback",
+  "event_id": "Ev09MJ8T15K7",
+  "event_time": 1761025771,
+  "authorizations": [
+    {
+      "enterprise_id": null,
+      "team_id": "T08999XM3LY",
+      "user_id": "U09HC5YSMK7",
+      "is_bot": true,
+      "is_enterprise_install": false
+    }
+  ],
+  "is_ext_shared_channel": false,
+  "event_context": "4-eyJldCI6Im1lc3NhZ2UiLCJ0aWQiOiJUMDg5OTlYTTNMWSIsImFpZCI6IkEwOUo4RUoxNjQ4IiwiY2lkIjoiQzA5TFhHOExINVgifQ"
+}
+[INFO] Ignoring message from self (bot) to prevent feedback loop.

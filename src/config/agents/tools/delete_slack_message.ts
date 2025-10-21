@@ -34,39 +34,10 @@ export const definition = {
 export async function delete_slack_message({
    channelId,
    ts,
-   statusActivity,
-   statusCompletion,
 }: {
    channelId: string
    ts: string
-   statusActivity: string
-   statusCompletion: string
 }): Promise<string> {
-   const activityMessage: Message = {
-      sender: { type: 'assistant' },
-      recipients: [],
-      role: 'assistant',
-      content: statusActivity,
-      platform: 'slack',
-      platformData: { channel: channelId },
-      threadId: ts,
-      timestamp: new Date(),
-   }
-   await sendToSlack(activityMessage)
-
    await deleteMessage(channelId, ts)
-
-   const completionMessage: Message = {
-      sender: { type: 'assistant' },
-      recipients: [],
-      role: 'assistant',
-      content: statusCompletion,
-      platform: 'slack',
-      platformData: { channel: channelId },
-      threadId: ts,
-      timestamp: new Date(),
-   }
-   await sendToSlack(completionMessage)
-
    return `Message ${ts} in channel ${channelId} has been deleted.`
 }

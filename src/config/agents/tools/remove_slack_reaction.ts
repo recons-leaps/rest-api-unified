@@ -51,10 +51,6 @@ export async function remove_slack_reaction({
    timestamp: string
    reaction: string
 }): Promise<string> {
-   try {
-      await removeReactionFromMessage(channelId, timestamp, reaction)
-      return `Successfully removed reaction :${reaction}: from message.`
-   } catch (error: any) {
-      return `Error removing reaction: ${error.message}`
-   }
+   await removeReactionFromMessage(channelId, timestamp, reaction)
+   return `Successfully removed reaction :${reaction}: from message.`
 }

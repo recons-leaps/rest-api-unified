@@ -80,7 +80,16 @@ class DeploymentManager {
                deployment.name
             )} is not running. Attempting to start...`
          )
-         await this.startDeployment(deployment)
+         try {
+            await this.startDeployment(deployment)
+         } catch (startError) {
+            logMessage(
+               LogLevel.Error,
+               `Failed to start deployment ${colors.yellow(deployment.name)}:`,
+               startError
+            )
+            await this.updateDeploymentStatus(deployment.name, 'error')
+         }
       }
    }
 

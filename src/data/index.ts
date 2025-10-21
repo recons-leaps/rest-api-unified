@@ -238,10 +238,13 @@ export async function getAndLockNextThreadForProcessing(): Promise<{
       {
          $unwind: '$parentMessage',
       },
-      // Stage 6: Filter out threads where the parent is already locked
+      // Stage 6: Filter out threads where the parent is already locked or in backoff
       {
          $match: {
             'parentMessage.isProcessing': { $ne: true },
+            'parentMessage.backoffUntil': {
+               $not: { $gt: new Date() },
+            },
          },
       },
       // Stage 7: Sort the threads themselves to get the oldest one
@@ -286,6 +289,23 @@ export async function unlockThreadById(id: ObjectId) {
    await collection.updateOne(
       { _id: id },
       {
+         $unset: {
+            isProcessing: '',
+            processingStartedAt: '',
+            backoffUntil: '',
+         },
+      }
+   )
+}
+
+export async function setThreadBackoff(threadId: string, backoffUntil: Date) {
+   const collection = await getMessageCollection()
+   await collection.updateOne(
+      { 'rawEvent.event.ts': threadId, 'threadId': threadId },
+      {
+         $set: {
+            backoffUntil: backoffUntil,
+         },
          $unset: {
             isProcessing: '',
             processingStartedAt: '',

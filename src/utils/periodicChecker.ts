@@ -7,6 +7,7 @@ import {
    getAndLockNextThreadForProcessing,
    getAllMessagesInThread,
    unlockThreadById,
+   setThreadBackoff,
 } from '../data'
 import { Message } from '../types/database'
 import { logMessage, LogLevel } from './logger'
@@ -17,16 +18,14 @@ import { executeTool, getToolDefinitions } from './toolRegistry'
 import { interpolatePrompt } from './promptInterpolator'
 import { dispatchMessage } from './dispatcher'
 
-let isProcessing = false // Lock to prevent overlapping runs
 let cronTask: ScheduledTask | null = null
-
-export const isPeriodicCheckerProcessing = () => isProcessing
 
 // User/agent name to check processing for
 const PROCESSOR_NAME = 'ergo'
 
 // Interval schedule string: runs every minute
 const CRON_SCHEDULE = config.cronSchedule
+const BACKOFF_SECONDS = 30
 
 const client = new UnifiedAIClient()
 client.init()
@@ -63,7 +62,7 @@ async function handleToolCall(
          timestamp: new Date(),
          platformData: {
             ...msg.platformData,
-            channel: msg.channelId ?? msg.rawEvent?.event?.channel,
+            channel: args.channel,
          },
          processedBy: [processorName],
          metadata: {},
@@ -73,7 +72,7 @@ async function handleToolCall(
    }
 
    let resultString: string
-
+   let success = false
    try {
       // 2. Execute the tool
       await logMessage(LogLevel.Info, `Executing tool: ${name}`, args)
@@ -85,6 +84,7 @@ async function handleToolCall(
             : typeof toolResult === 'string'
             ? toolResult
             : JSON.stringify(toolResult, null, 2)
+      success = true
    } catch (error) {
       await logMessage(LogLevel.Error, `Error executing tool: ${name}`, error)
       resultString = `Error executing tool "${name}":\n${
@@ -92,21 +92,18 @@ async function handleToolCall(
       }`
    }
 
-   // 3. Save the tool result (or error) to the database
+   // 3. Save the tool result (or error) to the database for context
    const toolResultMessage: Message = {
       sender: { type: 'assistant' },
       recipients: [{ ...msg.sender }],
       role: 'tool',
       content: resultString,
       timestamp: new Date(),
-      processedBy: [],
+      processedBy: [], // This message is intended to be processed
       platform: msg.platform,
       platformData: {
          ...msg.platformData,
-         channel:
-            msg.platformData?.channel ??
-            msg.channelId ??
-            msg.rawEvent?.event?.channel,
+         channel: args.channel,
       },
       threadId:
          msg.threadId ??
@@ -115,10 +112,11 @@ async function handleToolCall(
       metadata: { toolCall: { name, args } },
       rawEvent: {},
    }
+   // Store the result directly to ensure the thought cycle continues
    await saveMessage(toolResultMessage)
 
-   // 4. Send statusCompletion message if provided
-   if (args.statusCompletion) {
+   // 4. Send statusCompletion message ONLY on success
+   if (success && args.statusCompletion) {
       await dispatchMessage({
          message: {
             sender: { type: 'assistant' },
@@ -129,7 +127,7 @@ async function handleToolCall(
             platform: msg.platform,
             platformData: {
                ...msg.platformData,
-               channel: msg.channelId ?? msg.rawEvent?.event?.channel,
+               channel: args.channel,
             },
             threadId:
                msg.threadId ??
@@ -143,44 +141,185 @@ async function handleToolCall(
 
 // Function to process messages for a sender
 async function processNextAgentMessage(): Promise<boolean> {
-   await logMessage(LogLevel.Info, `Starting processing next agent message`)
+   // This function will now lock a thread and loop internally until the thought process is complete.
+   let lockedMessageId: any | null = null
 
-   // Ensure a database connection is established before processing
    try {
       await connectToMongo()
+      const threadInfo = await getAndLockNextThreadForProcessing()
+
+      if (!threadInfo) {
+         // No new threads to process, so we return false as before.
+         return false
+      }
+
+      lockedMessageId = threadInfo.lockedMessageId
+      const { threadId, channelId } = threadInfo
+
+      // Start the thought process loop.
+      while (true) {
+         const threadContext = await getAllMessagesInThread(threadId)
+         const lastMessage = threadContext[threadContext.length - 1]
+
+         // Exit condition: If the last message is from the assistant and has no tool calls,
+         // or has already been processed, the thought is complete.
+         if (
+            lastMessage.processedBy?.includes(PROCESSOR_NAME) ||
+            (lastMessage.role === 'assistant' && !lastMessage.metadata?.tools)
+         ) {
+            break
+         }
+
+         // Anchor reactions to the last user message in the thread.
+         const lastUserMessage = [...threadContext]
+            .reverse()
+            .find((m) => m.role === 'user')
+         const reaction = 'gear'
+         const reactionTs =
+            lastUserMessage?.rawEvent?.event?.subtype === 'message_changed'
+               ? lastUserMessage.rawEvent.event.message.ts
+               : lastUserMessage?.rawEvent?.event?.ts
+         const reactionChannelId =
+            lastUserMessage?.channelId || lastUserMessage?.platformData?.channel
+
+         // Add reaction to indicate processing.
+         if (reactionChannelId && reactionTs) {
+            try {
+               await addReactionToMessage(
+                  reactionChannelId,
+                  reactionTs,
+                  reaction
+               )
+            } catch (error: any) {
+               if (error.data?.error !== 'already_reacted') {
+                  logMessage(
+                     LogLevel.Error,
+                     'Failed to add reaction in periodicChecker',
+                     error
+                  )
+               }
+            }
+         }
+
+         const systemPrompt = await getSystemPrompt(lastMessage)
+         const messagesPayload = createMessagesPayload(
+            systemPrompt,
+            threadContext,
+            channelId
+         )
+
+         await logMessage(
+            LogLevel.Info,
+            `Processing message ${
+               lastMessage._id?.toString() ?? '<unknown>'
+            } for agent`
+         )
+
+         let response
+         try {
+            response = await getModelResponse(messagesPayload)
+         } catch (error) {
+            const errorMessage = String(error)
+            if (
+               errorMessage.includes('503') &&
+               errorMessage.toUpperCase().includes('UNAVAILABLE')
+            ) {
+               await logMessage(
+                  LogLevel.Error,
+                  `Model overloaded. Setting a ${BACKOFF_SECONDS}-second backoff for thread ${threadId}.`,
+                  error
+               )
+               const backoffUntil = new Date(
+                  Date.now() + BACKOFF_SECONDS * 1000
+               )
+               await setThreadBackoff(threadId, backoffUntil)
+               // Break the loop, but don't unlock the thread in the finally block.
+               lockedMessageId = null
+               break
+            } else {
+               throw error // Re-throw other errors
+            }
+         }
+
+         const responseContent = response.content ?? ''
+         const allToolCalls = response.tools || []
+
+         // Mark the last message as processed before handling the response.
+         lastMessage.processedBy = lastMessage.processedBy || []
+         if (!lastMessage.processedBy.includes(PROCESSOR_NAME)) {
+            lastMessage.processedBy.push(PROCESSOR_NAME)
+         }
+         await saveMessage(lastMessage)
+
+         if (responseContent) {
+            await dispatchMessage({
+               message: {
+                  sender: { type: 'assistant' },
+                  recipients: [{ ...lastMessage.sender }],
+                  role: 'assistant',
+                  content: responseContent,
+                  timestamp: new Date(),
+                  processedBy: [PROCESSOR_NAME],
+                  platform: lastMessage.platform,
+                  platformData: {
+                     channel:
+                        lastMessage.platformData?.channel ??
+                        lastMessage.channelId ??
+                        lastMessage.rawEvent?.event?.channel,
+                  },
+                  rawEvent: response.raw ?? {},
+                  threadId: threadId,
+                  ...(response.tools
+                     ? { metadata: { tools: response.tools } }
+                     : {}),
+               } as Message,
+            })
+            // Content was produced, so the thought is complete.
+            break
+         }
+
+         if (allToolCalls.length > 0) {
+            const toolPromises = allToolCalls.map((toolCall) =>
+               handleToolCall(toolCall, lastMessage, PROCESSOR_NAME)
+            )
+            await Promise.all(toolPromises)
+            // After tool calls, continue the loop to process their results.
+            continue
+         }
+
+         // If there's no content and no tool calls, something is wrong. Break to avoid infinite loop.
+         logMessage(
+            LogLevel.Warn,
+            'Model returned no content and no tool calls. Breaking loop.'
+         )
+         break
+      } // End of while loop
+
+      // The thought process is complete for this thread.
+      return true
    } catch (error) {
       await logMessage(
          LogLevel.Error,
-         'Failed to connect to MongoDB in periodic checker. Aborting this cycle.',
+         'Error during processNextAgentMessage',
          error
       )
-      return false
+      // Return true because we've handled the error and don't want to halt the checker.
+      return true
+   } finally {
+      if (lockedMessageId) {
+         await unlockThreadById(lockedMessageId)
+      }
    }
+}
 
-   const threadInfo = await getAndLockNextThreadForProcessing()
-
-   if (!threadInfo) {
-      await logMessage(LogLevel.Info, `No new threads to process for agent`)
-      return false
-   }
-
-   const { threadId, channelId, lockedMessageId } = threadInfo
-   const threadContext = await getAllMessagesInThread(threadId)
-   const msg = threadContext[threadContext.length - 1]
-
-   // If we have a message, ensure the prompt is generated (only once per run)
-   let systemPrompt: string | undefined
+async function getSystemPrompt(msg: Message): Promise<string> {
    try {
       const promptFilePath = path.resolve(process.cwd(), config.promptFile)
       const rawPrompt = fs.readFileSync(promptFilePath, 'utf-8')
-      systemPrompt = await interpolatePrompt(
+      return await interpolatePrompt(
          rawPrompt,
          path.dirname(promptFilePath),
          msg
-      )
-      await logMessage(
-         LogLevel.Info,
-         `Successfully loaded and interpolated system prompt for this run.`
       )
    } catch (error) {
       await logMessage(
@@ -188,255 +327,93 @@ async function processNextAgentMessage(): Promise<boolean> {
          `Failed to read/interpolate prompt file at ${config.promptFile}. Using fallback prompt.`,
          error
       )
-      systemPrompt = `You are Ergo, an expert software and AI engineer assistant. Your interaction environment is Slack, so keep your responses concise, clear, and precise. Use a modern, professional tone that blends beauty in language with a touch of nerdy charm. Occasionally, inject lighthearted humor to make conversations engaging, but remain always ready to implement new ideas, fix bugs, explore solutions, and brainstorm effectively.`
+      return `You are Ergo, an expert software and AI engineer assistant. Your interaction environment is Slack, so keep your responses concise, clear, and precise. Use a modern, professional tone that blends beauty in language with a touch of nerdy charm. Occasionally, inject lighthearted humor to make conversations engaging, but remain always ready to implement new ideas, fix bugs, explore solutions, and brainstorm effectively.`
    }
+}
 
-   const reaction = 'eyes'
-   const event = msg.rawEvent?.event
-   const timestamp =
-      event?.subtype === 'message_changed' ? event?.message?.ts : event?.ts
+function createMessagesPayload(
+   systemPrompt: string,
+   threadContext: Message[],
+   channelId: string
+): any[] {
+   return [
+      { role: 'system', content: systemPrompt },
+      ...threadContext.map((m) => {
+         let content = m.content
+         const sender = (m.sender as any)?.slack
+         const timestamp = m.rawEvent?.event?.ts || m.platformData?.ts
+         const threadId = m.threadId
+         const messageChannelId =
+            m.channelId || m.platformData?.channel || channelId
+         let prefix = ''
 
+         if (m.role === 'user' && sender) {
+            prefix += `<@${sender}>`
+         } else if (m.role === 'assistant') {
+            prefix += `assistant`
+         } else if (m.role === 'tool') {
+            prefix += `tool result for '${m.metadata?.toolCall?.name}'`
+         }
+
+         const meta = []
+         if (messageChannelId) meta.push(`channel: ${messageChannelId}`)
+         if (timestamp) meta.push(`ts: ${timestamp}`)
+         if (threadId && timestamp && threadId !== timestamp) {
+            meta.push(`thread_ts: ${threadId}`)
+         }
+         const reactions =
+            m.rawEvent?.event?.reactions ||
+            m.rawEvent?.event?.message?.reactions
+         if (reactions && reactions.length > 0) {
+            const reactionSummary = reactions
+               .map((r: any) => `:${r.name}:`)
+               .join(' ')
+            meta.push(`reactions: ${reactionSummary}`)
+         }
+
+         if (meta.length > 0) {
+            prefix += ` (${meta.join(', ')})`
+         }
+         if (prefix) {
+            content = `${prefix}:\n${content}`
+         }
+         return { role: m.role, content: content }
+      }),
+   ]
+}
+
+async function getModelResponse(messagesPayload: any[]): Promise<any> {
    try {
-      if (channelId && timestamp) {
-         await addReactionToMessage(channelId, timestamp, reaction)
-      }
-
-      // Create a payload for the model: system prompt + context plus oldest unprocessed message
-      const messagesPayload = [
-         { role: 'system', content: systemPrompt },
-         ...threadContext.map((m) => {
-            let content = m.content
-
-            // Prepend metadata to all message types to give the model full context for tool use.
-            const sender = (m.sender as any)?.slack
-            const timestamp = m.rawEvent?.event?.ts || m.platformData?.ts
-            const threadId = m.threadId
-            const messageChannelId =
-               m.channelId || m.platformData?.channel || channelId
-
-            let prefix = ''
-
-            if (m.role === 'user' && sender) {
-               prefix += `<@${sender}>`
-            } else if (m.role === 'assistant') {
-               prefix += `assistant` // The model knows its own identity.
-            } else if (m.role === 'tool') {
-               prefix += `tool result for '${m.metadata?.toolCall?.name}'`
-            }
-
-            const meta = []
-            if (messageChannelId) meta.push(`channel: ${messageChannelId}`)
-            if (timestamp) meta.push(`ts: ${timestamp}`)
-            // Only add thread_ts if it's a threaded message (ts != thread_ts)
-            if (threadId && timestamp && threadId !== timestamp) {
-               meta.push(`thread_ts: ${threadId}`)
-            }
-
-            if (meta.length > 0) {
-               prefix += ` (${meta.join(', ')})`
-            }
-
-            if (prefix) {
-               content = `${prefix}:\n${content}`
-            }
-
-            return {
-               role: m.role,
-               content: content,
-            }
-         }),
-      ]
-
-      await logMessage(
-         LogLevel.Info,
-         `Processing message ${msg._id?.toString() ?? '<unknown>'} for agent`
-      )
-
-      let response
-      let usedFallback = false
-
-      try {
-         // Call the completion API with the default model
-         response = await client.createCompletion({
-            messages: messagesPayload,
-            tools: getToolDefinitions(),
-         })
-      } catch (error) {
+      return await client.createCompletion({
+         messages: messagesPayload,
+         tools: getToolDefinitions(),
+      })
+   } catch (error) {
+      const errorMessage = String(error)
+      if (
+         errorMessage.includes('503') &&
+         errorMessage.toUpperCase().includes('UNAVAILABLE')
+      ) {
          await logMessage(
-            LogLevel.Error,
-            `Initial completion API call failed for message ${
-               msg._id?.toString() ?? '<unknown>'
-            }`,
+            LogLevel.Warn,
+            `Model overloaded. Attempting fallback.`,
             error
          )
-
-         // Check if the error is due to model overload (HTTP 503 UNAVAILABLE)
-         const errorMessage = String(error)
-         const isModelOverloaded =
-            errorMessage.includes(
-               'GoogleGenAIClient: generateContent failed'
-            ) &&
-            errorMessage.includes('"code":503') &&
-            errorMessage.includes('"status":"UNAVAILABLE"')
-
-         if (isModelOverloaded) {
-            await logMessage(
-               LogLevel.Warn,
-               `Model overloaded error detected. Attempting fallback to 'gemini-2.5-flash' for message ${
-                  msg._id?.toString() ?? '<unknown>'
-               }`
-            )
-            try {
-               // Retry with the fallback model
-               response = await client.createCompletion({
-                  messages: messagesPayload,
-                  tools: getToolDefinitions(),
-                  model: 'gemini-2.5-flash', // Specify fallback model
-               })
-               usedFallback = true
-               await logMessage(
-                  LogLevel.Info,
-                  `Successfully used fallback model 'gemini-2.5-flash' for message ${
-                     msg._id?.toString() ?? '<unknown>'
-                  }`
-               )
-            } catch (fallbackError) {
-               await logMessage(
-                  LogLevel.Error,
-                  `Fallback to 'gemini-2.5-flash' also failed for message ${
-                     msg._id?.toString() ?? '<unknown>'
-                  }`,
-                  fallbackError
-               )
-               throw fallbackError // Re-throw if fallback also fails
-            }
-         } else {
-            throw error // Re-throw if it's a different error
-         }
+         return await client.createCompletion({
+            messages: messagesPayload,
+            tools: getToolDefinitions(),
+            model: 'gemini-2.5-flash',
+         })
       }
-
-      const responseContent = response.content ?? ''
-      const allToolCalls = response.tools || []
-
-      // If there is remaining content, post it as a message
-      if (responseContent) {
-         // If no tool is called, proceed with the regular response
-         await logMessage(
-            LogLevel.Debug,
-            `Received completion response for message ${
-               msg._id?.toString() ?? '<unknown>'
-            }: ${responseContent ?? '<no content>'}`
-         )
-
-         // On success, mark message as processed by this processor
-         msg.processedBy = msg.processedBy || []
-         if (!msg.processedBy.includes(PROCESSOR_NAME)) {
-            msg.processedBy.push(PROCESSOR_NAME)
-         }
-
-         await saveMessage(msg)
-
-         await logMessage(
-            LogLevel.Debug,
-            `Saved processed state for message ${msg.id}`
-         )
-
-         // Save bot reply message
-         // To create a thread from a top-level message, we use the message's own timestamp ('ts')
-         const threadTimestamp = msg.threadId ?? msg.rawEvent?.event?.ts
-
-         const botReplyMessage: Message = {
-            sender: {
-               type: 'assistant',
-            },
-            recipients: [{ ...msg.sender }],
-            role: 'assistant',
-            content: responseContent ?? '',
-            timestamp: new Date(),
-            processedBy: [PROCESSOR_NAME],
-            metadata: {},
-            platform: msg.platform, // Add platform property from original message
-            platformData: {
-               channel:
-                  msg.platformData?.channel ??
-                  msg.channelId ??
-                  msg.rawEvent?.event?.channel,
-            },
-            rawEvent: response.raw ?? {},
-            threadId: threadTimestamp, // Use the original message's timestamp to start or continue a thread
-            ...(response.tools ? { metadata: { tools: response.tools } } : {}),
-         }
-
-         // Remove _id if present to prevent duplicate key error
-         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-         delete (botReplyMessage as any)._id
-
-         await dispatchMessage({ message: botReplyMessage, threadContext })
-
-         await logMessage(
-            LogLevel.Info,
-            `Sent bot reply message to Slack for message ${
-               msg._id?.toString() ?? '<unknown>'
-            }`
-         )
-      }
-
-      // Execute all found tool calls in parallel
-      if (allToolCalls.length > 0) {
-         await logMessage(
-            LogLevel.Info,
-            `Executing ${allToolCalls.length} tool(s) in parallel.`
-         )
-         const toolPromises = allToolCalls.map((toolCall) =>
-            handleToolCall(toolCall, msg, PROCESSOR_NAME)
-         )
-         await Promise.all(toolPromises)
-      }
-
-      // Wait for rate limit delay before processing the next message
-      await delay(config.processorRateLimitMs)
-
-      await logMessage(
-         LogLevel.Info,
-         `Waiting for ${config.processorRateLimitMs}ms before processing the next message`
-      )
-   } catch (error) {
-      await logMessage(
-         LogLevel.Error,
-         'Error processing message',
-         (msg as any)?._id?.toString() ?? '<unknown>',
-         error instanceof Error ? error.message : error
-      )
-   } finally {
-      if (lockedMessageId) {
-         await unlockThreadById(lockedMessageId)
-      }
-      if (channelId && timestamp) {
-         await removeReactionFromMessage(channelId, timestamp, reaction)
-      }
+      throw error
    }
-   return true
 }
 
 // Main periodic checker function
 export async function periodicCheck() {
-   if (isProcessing) {
-      await logMessage(
-         LogLevel.Info,
-         'Periodic check already in progress, skipping this interval'
-      )
-      return
-   }
-   isProcessing = true
    await logMessage(LogLevel.Info, 'Starting periodic message processing check')
-
    try {
-      while (true) {
-         const hasProcessed = await processNextAgentMessage()
-         if (!hasProcessed) {
-            break
-         }
-      }
+      await processNextAgentMessage()
    } catch (error) {
       await logMessage(
          LogLevel.Error,
@@ -448,7 +425,6 @@ export async function periodicCheck() {
          LogLevel.Info,
          'Finished periodic message processing check'
       )
-      isProcessing = false
    }
 }
 

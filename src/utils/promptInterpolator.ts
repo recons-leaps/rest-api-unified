@@ -16,6 +16,7 @@ import { getToolDefinitions } from './toolRegistry'
 import { Message } from '../types/database'
 import { Db } from 'mongodb'
 import { deployment } from '../config/config'
+import { LogLevel, logMessage } from './logger'
 
 const execAsync = promisify(exec)
 
@@ -209,5 +210,6 @@ export async function interpolatePrompt(
       interpolatedText = interpolatedText.replace(fullDirective, replacement)
    }
 
+   // logMessage(LogLevel.Debug, interpolatedText)
    return interpolatedText
 }
