@@ -44,10 +44,14 @@ export async function add_slack_reaction({
    channelId,
    timestamp,
    reaction,
+   statusActivity,
+   statusCompletion,
 }: {
    channelId: string
    timestamp: string
    reaction: string
+   statusActivity: string
+   statusCompletion: string
 }): Promise<string> {
    try {
       await addReactionToMessage(channelId, timestamp, reaction)

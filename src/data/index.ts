@@ -148,9 +148,47 @@ export async function getAllMessagesInThread(
    return collection.find({ threadId }).sort({ timestamp: 1 }).toArray()
 }
 
+export async function findAndUpdateMessageByTs(
+   ts: string,
+   newContent: string,
+   rawEvent: any
+) {
+   const collection = await getMessageCollection()
+   const result = await collection.findOneAndUpdate(
+      { 'rawEvent.event.ts': ts },
+      {
+         $set: {
+            'content': newContent,
+            'metadata.lastEditEvent': rawEvent, // Store new event in metadata
+            'processedBy': [], // Reset processedBy to allow reprocessing
+         },
+         $unset: {
+            isProcessing: '',
+            processingStartedAt: '',
+         },
+      },
+      { returnDocument: 'after' }
+   )
+   return result.value
+}
+
+export async function unlockMessageByTs(ts: string) {
+   const collection = await getMessageCollection()
+   await collection.updateOne(
+      { 'rawEvent.event.ts': ts },
+      {
+         $unset: {
+            isProcessing: '',
+            processingStartedAt: '',
+         },
+      }
+   )
+}
+
 export async function getAndLockNextThreadForProcessing(): Promise<{
    threadId: string
    channelId: string
+   lockedMessageId: ObjectId
 } | null> {
    const collection = await getMessageCollection()
 
@@ -235,11 +273,25 @@ export async function getAndLockNextThreadForProcessing(): Promise<{
          return {
             threadId: threadId,
             channelId: thread.channelId,
+            lockedMessageId: updateResult.value._id,
          }
       }
    }
 
    return null
+}
+
+export async function unlockThreadById(id: ObjectId) {
+   const collection = await getMessageCollection()
+   await collection.updateOne(
+      { _id: id },
+      {
+         $unset: {
+            isProcessing: '',
+            processingStartedAt: '',
+         },
+      }
+   )
 }
 
 export async function getDbStartupScripts(): Promise<StartupScript[]> {

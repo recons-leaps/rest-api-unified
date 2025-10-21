@@ -6,6 +6,7 @@ import {
    connectToMongo,
    getAndLockNextThreadForProcessing,
    getAllMessagesInThread,
+   unlockThreadById,
 } from '../data'
 import { Message } from '../types/database'
 import { logMessage, LogLevel } from './logger'
@@ -98,11 +99,14 @@ async function handleToolCall(
       role: 'tool',
       content: resultString,
       timestamp: new Date(),
-      processedBy: [processorName],
+      processedBy: [],
       platform: msg.platform,
       platformData: {
          ...msg.platformData,
-         channel: msg.channelId ?? msg.rawEvent?.event?.channel,
+         channel:
+            msg.platformData?.channel ??
+            msg.channelId ??
+            msg.rawEvent?.event?.channel,
       },
       threadId:
          msg.threadId ??
@@ -138,7 +142,7 @@ async function handleToolCall(
 }
 
 // Function to process messages for a sender
-async function processNextAgentMessage() {
+async function processNextAgentMessage(): Promise<boolean> {
    await logMessage(LogLevel.Info, `Starting processing next agent message`)
 
    // Ensure a database connection is established before processing
@@ -150,17 +154,17 @@ async function processNextAgentMessage() {
          'Failed to connect to MongoDB in periodic checker. Aborting this cycle.',
          error
       )
-      return // Exit if we can't connect to the database
+      return false
    }
 
    const threadInfo = await getAndLockNextThreadForProcessing()
 
    if (!threadInfo) {
       await logMessage(LogLevel.Info, `No new threads to process for agent`)
-      return // Exit if no thread is found
+      return false
    }
 
-   const { threadId, channelId } = threadInfo
+   const { threadId, channelId, lockedMessageId } = threadInfo
    const threadContext = await getAllMessagesInThread(threadId)
    const msg = threadContext[threadContext.length - 1]
 
@@ -188,7 +192,9 @@ async function processNextAgentMessage() {
    }
 
    const reaction = 'eyes'
-   const timestamp = msg.rawEvent?.event?.ts
+   const event = msg.rawEvent?.event
+   const timestamp =
+      event?.subtype === 'message_changed' ? event?.message?.ts : event?.ts
 
    try {
       if (channelId && timestamp) {
@@ -200,29 +206,40 @@ async function processNextAgentMessage() {
          { role: 'system', content: systemPrompt },
          ...threadContext.map((m) => {
             let content = m.content
-            // For user messages, prepend sender, timestamp, and threadId for context.
-            if (m.role === 'user') {
-               const sender = (m.sender as any)?.slack
-               const timestamp = m.rawEvent?.event?.ts
-               const threadId = m.threadId
 
-               let prefix = ''
-               if (sender) {
-                  prefix += `<@${sender}>`
-               }
+            // Prepend metadata to all message types to give the model full context for tool use.
+            const sender = (m.sender as any)?.slack
+            const timestamp = m.rawEvent?.event?.ts || m.platformData?.ts
+            const threadId = m.threadId
+            const messageChannelId =
+               m.channelId || m.platformData?.channel || channelId
 
-               const meta = []
-               if (timestamp) meta.push(`ts: ${timestamp}`)
-               if (threadId) meta.push(`thread_ts: ${threadId}`)
+            let prefix = ''
 
-               if (meta.length > 0) {
-                  prefix += ` (${meta.join(', ')})`
-               }
-
-               if (prefix) {
-                  content = `${prefix}: ${content}`
-               }
+            if (m.role === 'user' && sender) {
+               prefix += `<@${sender}>`
+            } else if (m.role === 'assistant') {
+               prefix += `assistant` // The model knows its own identity.
+            } else if (m.role === 'tool') {
+               prefix += `tool result for '${m.metadata?.toolCall?.name}'`
             }
+
+            const meta = []
+            if (messageChannelId) meta.push(`channel: ${messageChannelId}`)
+            if (timestamp) meta.push(`ts: ${timestamp}`)
+            // Only add thread_ts if it's a threaded message (ts != thread_ts)
+            if (threadId && timestamp && threadId !== timestamp) {
+               meta.push(`thread_ts: ${threadId}`)
+            }
+
+            if (meta.length > 0) {
+               prefix += ` (${meta.join(', ')})`
+            }
+
+            if (prefix) {
+               content = `${prefix}:\n${content}`
+            }
+
             return {
                role: m.role,
                content: content,
@@ -316,7 +333,6 @@ async function processNextAgentMessage() {
          if (!msg.processedBy.includes(PROCESSOR_NAME)) {
             msg.processedBy.push(PROCESSOR_NAME)
          }
-         delete msg.isProcessing // Remove the processing flag
 
          await saveMessage(msg)
 
@@ -391,15 +407,15 @@ async function processNextAgentMessage() {
          (msg as any)?._id?.toString() ?? '<unknown>',
          error instanceof Error ? error.message : error
       )
-
-      // Ensure the processing flag is removed even if an error occurs
-      delete msg.isProcessing
-      await saveMessage(msg)
    } finally {
+      if (lockedMessageId) {
+         await unlockThreadById(lockedMessageId)
+      }
       if (channelId && timestamp) {
          await removeReactionFromMessage(channelId, timestamp, reaction)
       }
    }
+   return true
 }
 
 // Main periodic checker function
@@ -415,7 +431,12 @@ export async function periodicCheck() {
    await logMessage(LogLevel.Info, 'Starting periodic message processing check')
 
    try {
-      await processNextAgentMessage()
+      while (true) {
+         const hasProcessed = await processNextAgentMessage()
+         if (!hasProcessed) {
+            break
+         }
+      }
    } catch (error) {
       await logMessage(
          LogLevel.Error,

@@ -42,17 +42,7 @@ if [ ! -d "./deploy" ]; then
    exit 1
 fi
 
-# --- Configuration Menu ---
-echo -e "${BLUE}--- Deployment Configuration ---${NC}"
-echo "Current settings:"
-echo -e "  A) Remote Directory: ${YELLOW}${REMOTE_DIR}${NC}"
-echo -e "  B) PM2 App Name:    ${YELLOW}${PM2_APP_NAME}${NC}"
-echo -e "  C) HTTP Port:       ${YELLOW}${HTTP_PORT}${NC}"
-echo -e "  D) HTTPS Port:      ${YELLOW}${HTTPS_PORT}${NC}"
-echo ""
-read -p "Press Enter to accept, or type 'c' to change: " configure_choice
-
-if [[ "$configure_choice" == "c" || "$configure_choice" == "C" ]]; then
+function configure_settings() {
    read -p "Enter new Remote Directory [${REMOTE_DIR}]: " new_remote_dir
    REMOTE_DIR=${new_remote_dir:-$REMOTE_DIR}
 
@@ -72,21 +62,40 @@ if [[ "$configure_choice" == "c" || "$configure_choice" == "C" ]]; then
    echo "HTTPS_PORT=\"${HTTPS_PORT}\"" >> "$CONFIG_FILE"
    echo -e "${GREEN}Configuration saved to ${CONFIG_FILE}${NC}"
    echo ""
+}
+
+# --- Configuration Menu ---
+echo -e "${BLUE}--- Deployment Configuration ---${NC}"
+echo "Current settings:"
+echo -e "  A) Remote Directory: ${YELLOW}${REMOTE_DIR}${NC}"
+echo -e "  B) PM2 App Name:    ${YELLOW}${PM2_APP_NAME}${NC}"
+echo -e "  C) HTTP Port:       ${YELLOW}${HTTP_PORT}${NC}"
+echo -e "  D) HTTPS Port:      ${YELLOW}${HTTPS_PORT}${NC}"
+echo ""
+read -p "Press Enter to accept, or type 'c' to change: " configure_choice
+
+if [[ "$configure_choice" == "c" || "$configure_choice" == "C" ]]; then
+   configure_settings
 fi
 
 function display_menu() {
-   echo -e "\033[1;34m--- Ergo Platform Deployment v${PACKAGE_VERSION} ---${NC}"
+   echo -e "\033[1;34m--- Ergo Deployment Assistant ---${NC}"
+   echo -e "Version: ${YELLOW}${PACKAGE_VERSION}${NC}"
    echo -e "Branch: ${YELLOW}$(git rev-parse --abbrev-ref HEAD)${NC}"
    echo ""
    echo "Please select a deployment option:"
    echo ""
-   echo -e "1. Synchronize and upload files to ${GREEN}${REMOTE_HOST}${NC}"
-   echo -e "2. Remotely build the deployment in directory ${GREEN}${REMOTE_DIR}${NC}"
-   echo -e "3. Remotely install/reinstall/start PM2 instance"
-   echo -e "4. Remotely configure packet filter rules"
-   echo -e "5. Full Deployment (runs steps 1-4)"
-   echo -e "6. Disable packet filter rules"
-   echo -e "7. Exit"
+   echo -e "[1] Synchronize and upload files to ${GREEN}${REMOTE_HOST}${NC}"
+   echo -e "[2] Remotely build the deployment in directory ${GREEN}${REMOTE_DIR}${NC}"
+   echo -e "[3] Remotely install/reinstall/start PM2 instance"
+   echo -e "[4] Remotely configure packet filter rules"
+   echo -e "[5] Full Deployment (runs steps 1-4)"
+   echo -e "[6] Disable packet filter rules"
+   echo -e "[7] Verify packet filter status/configuration"
+   echo -e "[8] PM2 Operations"
+   echo ""
+   echo -e "- [C] Change Settings"
+   echo -e "- [Q] Quit Deployment Assistant"
    echo ""
 }
 
@@ -94,7 +103,7 @@ while true; do
    display_menu
 
    # --- User Input ---
-   read -p "Enter your choice [1-7]: " choice
+   read -p "Enter your choice [1-8, C, Q]: " choice
 
    # --- Action ---
    # The other deploy scripts are expected to be in the './deploy/' subdirectory.
@@ -111,7 +120,6 @@ while true; do
          ;;
       3)
          echo -e "${GREEN}--- Option 3: Managing PM2 instance... ---${NC}\n"
-         # Note: deploy.pm2.sh is not provided but is assumed to exist and be executable.
          ./deploy/deploy.pm2.sh "${REMOTE_TARGET}" "${REMOTE_DIR}" "${PM2_APP_NAME}"
          ;;
       4)
@@ -140,7 +148,20 @@ while true; do
          ssh -t "${REMOTE_TARGET}" "chmod +x /tmp/deploy.pf.disable.sh && sudo /tmp/deploy.pf.disable.sh ${HTTP_PORT} ${HTTPS_PORT}"
          ;;
       7)
-         echo -e "${BLUE}Exiting deployment assistant.${NC}\n"
+         echo -e "${GREEN}--- Option 7: Verifying packet filter status... ---${NC}\n"
+         ssh -t "${REMOTE_TARGET}" "sudo iptables -t nat -L"
+         ;;
+      8)
+         echo -e "${GREEN}--- Option 8: Entering PM2 Operations menu... ---${NC}\n"
+         chmod +x ./deploy/deploy.pm2.ops.sh
+         ./deploy/deploy.pm2.ops.sh "${REMOTE_TARGET}" "${REMOTE_DIR}" "${PM2_APP_NAME}"
+         ;;
+      c|C)
+         configure_settings
+         continue
+         ;;
+      q|Q)
+         echo -e "${BLUE}Quitting deployment assistant.${NC}\n"
          exit 0
          ;;
       *)

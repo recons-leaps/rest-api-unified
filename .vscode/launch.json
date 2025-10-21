@@ -13,7 +13,11 @@
          "runtimeArgs": ["--respawn", "--transpile-only"],
          "cwd": "${workspaceFolder}",
          "console": "integratedTerminal",
-         "internalConsoleOptions": "neverOpen"
+         "internalConsoleOptions": "neverOpen",
+         "env": {
+            "NODE_ENV": "development"
+         },
+         "envFile": "${workspaceFolder}/.env"
       },
       {
          "name": "ts-node",

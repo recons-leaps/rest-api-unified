@@ -1,11 +1,14 @@
 import { Router, Request, Response } from 'express'
 import os from 'os'
 import { LogLevel, logMessage } from '../../utils/logger'
-import { saveMessage } from '../../data'
+import {
+   findAndUpdateMessageByTs,
+   saveMessage,
+   unlockMessageByTs,
+} from '../../data'
 import { User, Message } from '../../types/database'
 import { proxyActivatorService } from '../../services/proxyActivator'
 import { config } from '../../config/config'
-import { periodicCheck } from '../../utils/periodicChecker'
 import { dispatchMessage } from '../../utils/dispatcher'
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -27,42 +30,50 @@ router.get('/health', (req: Request, res: Response) => {
 
 async function handleMessageChanged(event: any, body: any, res: Response) {
    logMessage(LogLevel.Info, 'Received Slack message_changed event:', event)
-   const updatedMessage = event.message
+   const { message } = event
 
-   const message: Message = {
-      platform: 'slack',
-      id: updatedMessage.ts, // Use the original message timestamp as the ID
-      threadId: updatedMessage.thread_ts,
-      channelId: event.channel,
-      sender: {
-         slack: updatedMessage.user,
-         type: 'user',
-      },
-      recipients: [],
-      role: 'user',
-      content: updatedMessage.text,
-      timestamp: new Date(parseFloat(updatedMessage.ts) * 1000),
-      rawEvent: body,
-      platformData: {
-         team_id: body.team_id,
-      },
-      metadata: {
-         edited_ts: event.ts,
-      },
-   }
+   const instructionalContent = `THE FOLLOWING MESSAGE (ts: ${message.ts}) HAS BEEN UPDATED BY THE USER:
+----
+${message.text}
+----
+THE TRANSCRIPT YOU RECEIVE REMAINS THE SAME ASIDE FROM THIS MESSAGE. PLEASE REVIEW YOUR RESPONSES IN THE THREAD AND USE YOUR TOOLS TO UPDATE OR DELETE ANY OF YOUR MESSAGES TO ENSURE THAT YOUR RESPONSES ARE STILL APPLICABLE.`
 
    try {
-      logMessage(
-         LogLevel.Info,
-         'Saving updated message to DB:',
-         JSON.stringify(message, null, 2)
+      const updatedMessage = await findAndUpdateMessageByTs(
+         message.ts,
+         instructionalContent,
+         body
       )
-      await saveMessage(message) // Assuming saveMessage handles updates (upsert)
-      logMessage(LogLevel.Info, 'Updated message saved to DB')
-      return res.status(200).json({ received: true })
+
+      if (updatedMessage) {
+         logMessage(
+            LogLevel.Info,
+            'Successfully found and updated message in DB with instructional prompt:',
+            JSON.stringify(updatedMessage, null, 2)
+         )
+
+         // If a reply was edited, we must also unlock the parent message
+         // to ensure the thread can be reprocessed.
+         const isReply = message.thread_ts && message.thread_ts !== message.ts
+         if (isReply) {
+            await unlockMessageByTs(message.thread_ts)
+            logMessage(
+               LogLevel.Info,
+               `Unlocked parent message with ts: ${message.thread_ts}`
+            )
+         }
+
+         return res.status(200).json({ received: true })
+      } else {
+         logMessage(
+            LogLevel.Warn,
+            'Message with original timestamp not found for update.'
+         )
+         return res.status(404).json({ error: 'Original message not found' })
+      }
    } catch (error) {
-      logMessage(LogLevel.Error, 'Error saving updated message:', error)
-      return res.status(500).json({ error: 'Failed to save updated message' })
+      logMessage(LogLevel.Error, 'Error updating message:', error)
+      return res.status(500).json({ error: 'Failed to update message' })
    }
 }
 
@@ -90,7 +101,8 @@ router.post('/', async (req: Request, res: Response) => {
             const action = payload.actions[0]
             const user = payload.user
             const channel = payload.channel
-            const threadTs = payload.container?.thread_ts
+            const threadTs =
+               payload.container?.thread_ts || payload.container?.message_ts
 
             const message: Message = {
                platform: 'slack',
@@ -169,7 +181,7 @@ router.post('/', async (req: Request, res: Response) => {
       const message: Message = {
          platform: 'slack',
          id: event.client_msg_id || event.ts,
-         threadId: event.thread_ts,
+         threadId: event.thread_ts || event.ts,
          channelId: event.channel,
          sender: {
             slack: event.user,

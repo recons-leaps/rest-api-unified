@@ -10,7 +10,6 @@ import { StartupScript } from '../types/database'
 import { config } from '../config/config'
 
 const runningScripts: Map<string, ChildProcess> = new Map()
-
 export async function initializePreDbScripts() {
    logMessage(
       LogLevel.Info,
@@ -22,7 +21,40 @@ export async function initializePreDbScripts() {
    if (scripts) {
       for (const script of scripts) {
          if (script.enabled) {
-            await startScript(script)
+            const MAX_RETRIES = 3
+            const RETRY_DELAY_MS = 2000
+            let success = false
+            for (let i = 0; i < MAX_RETRIES; i++) {
+               const result = await startScript(script)
+               if (!result.startsWith('Error')) {
+                  success = true
+                  break
+               }
+               logMessage(
+                  LogLevel.Warn,
+                  `${colors.cyan(
+                     'ScriptManager'
+                  )}: Failed to start pre-DB script '${colors.yellow(
+                     script.name
+                  )}'. Retrying in ${RETRY_DELAY_MS}ms... (${
+                     i + 1
+                  }/${MAX_RETRIES})`
+               )
+               await new Promise((resolve) =>
+                  setTimeout(resolve, RETRY_DELAY_MS)
+               )
+            }
+            if (!success) {
+               logMessage(
+                  LogLevel.Error,
+                  `${colors.cyan(
+                     'ScriptManager'
+                  )}: Critical pre-DB script '${colors.yellow(
+                     script.name
+                  )}' failed to start after ${MAX_RETRIES} attempts. Terminating.`
+               )
+               process.exit(1)
+            }
          } else {
             logMessage(
                LogLevel.Log,
@@ -138,6 +170,21 @@ export async function startScript(
             freshScript.pid = undefined
             freshScript.status = code !== 0 ? 'error' : 'stopped'
             await saveStartupScript(freshScript)
+
+            // If the script is persistent, attempt to restart it
+            if (freshScript.persistent) {
+               logMessage(
+                  LogLevel.Info,
+                  `${colors.cyan(
+                     'ScriptManager'
+                  )}: Persistent script '${colors.yellow(
+                     name
+                  )}' has exited. Attempting to restart in 5 seconds...`
+               )
+               setTimeout(() => {
+                  startScript(name)
+               }, 5000)
+            }
          }
       })
 

@@ -274,6 +274,48 @@ export async function addReactionToMessage(
    }
 }
 
+export async function updateMessage(
+   channelId: string,
+   ts: string,
+   text: string
+): Promise<void> {
+   try {
+      const res = await slackClient.chat.update({
+         channel: channelId,
+         ts: ts,
+         text: text,
+      })
+      if (!res.ok) {
+         logMessage(
+            LogLevel.Error,
+            `Slack API error updating message: ${res.error ?? 'unknown error'}`
+         )
+      }
+   } catch (error) {
+      logMessage(LogLevel.Error, 'Error updating message', error)
+   }
+}
+
+export async function deleteMessage(
+   channelId: string,
+   ts: string
+): Promise<void> {
+   try {
+      const res = await slackClient.chat.delete({
+         channel: channelId,
+         ts: ts,
+      })
+      if (!res.ok) {
+         logMessage(
+            LogLevel.Error,
+            `Slack API error deleting message: ${res.error ?? 'unknown error'}`
+         )
+      }
+   } catch (error) {
+      logMessage(LogLevel.Error, 'Error deleting message', error)
+   }
+}
+
 export async function removeReactionFromMessage(
    channelId: string,
    timestamp: string,

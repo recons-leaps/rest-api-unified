@@ -34,17 +34,20 @@ const startupScripts: StartupScript[] = [
       enabled: false, //process.env.REST_API_ENVIRONMENT == 'development',
       stage: 'pre-db',
    },
-   {
-      name: 'reverse_ssh_tunnel',
-      command: `ssh -N -R 443:localhost:${deployment?.ports?.https} root@api.tjcoder.com`,
-      enabled: true,
-      stage: 'pre-db',
-   },
+
    {
       name: 'database_ssh_tunnel',
       command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com',
-      enabled: true,
+      enabled: process?.env?.REST_API_DEPLOYMENT == 'development',
       stage: 'pre-db',
+      persistent: true,
+   },
+   {
+      name: 'reverse_ssh_tunnel',
+      command: `ssh -N -R 443:localhost:${deployment?.ports?.https} root@api.tjcoder.com`,
+      enabled: process?.env?.REST_API_DEPLOYMENT == 'development',
+      stage: 'pre-db',
+      persistent: true,
    },
    {
       name: 'reverse_ssh_tunnel_from_production',
@@ -118,6 +121,6 @@ export const config = {
    loggingToSlackEnabled: true,
    promptFile: './src/config/agents/ergo.md',
    processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
-   cronSchedule: '*/5 * * * * *', // Cron schedule for periodic message checker,
+   cronSchedule: '*/2 * * * * *', // Cron schedule for periodic message checker,
    cronEnabled: deployment?.cronEnabled,
 }
