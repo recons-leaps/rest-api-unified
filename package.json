@@ -6,7 +6,7 @@
       "url": "https://tjcoder.com",
       "slackUserId": "U088DSKB9NJ"
    },
-   "version": "0.9.8",
+   "version": "0.9.9",
    "main": "dist/data/index.js",
    "types": "dist/data/index.d.ts",
    "description": "Ergo Autonomous Agent Platform",
@@ -56,6 +56,7 @@
       "ms": "^2.1.3",
       "nanoid": "^5.1.6",
       "node-cron": "^4.2.1",
+      "node-fetch": "^2.7.0",
       "openai": "^5.23.1"
    },
    "devDependencies": {
@@ -65,6 +66,7 @@
       "@types/jest": "^30.0.0",
       "@types/ms": "^2.1.0",
       "@types/node": "^24.5.2",
+      "@types/node-fetch": "^2.6.13",
       "husky": "^9.1.7",
       "jest": "^30.2.0",
       "ts-jest": "^29.4.5",

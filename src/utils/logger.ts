@@ -132,7 +132,7 @@ export async function logMessage(level: LogLevel, ...args: any[]) {
          message: errorMessageToSave,
          transmit: true,
          store: true,
-         cacheOptions: { cache: true },
+         cacheOptions: { cache: true, expirationMs: 3600000 },
       })
    }
    writeLog(level, ...args)

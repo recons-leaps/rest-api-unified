@@ -10,6 +10,7 @@ import { StartupScript } from '../types/database'
 import { config } from '../config/config'
 
 const runningScripts: Map<string, ChildProcess> = new Map()
+const persistentScripts: Map<string, ChildProcess> = new Map()
 export async function initializePreDbScripts() {
    logMessage(
       LogLevel.Info,
@@ -139,6 +140,10 @@ export async function startScript(
    try {
       const child = spawn(command, { shell: true, detached: true })
       runningScripts.set(name, child)
+
+      if (scriptToStart.persistent) {
+         persistentScripts.set(name, child)
+      }
 
       scriptToStart.pid = child.pid
       scriptToStart.status = 'running'
@@ -367,4 +372,44 @@ export async function getScriptsStatus(): Promise<StartupScript[]> {
       }
    }
    return Array.from(scriptMap.values())
+}
+
+export async function waitForPersistentScripts() {
+   const promises = Array.from(persistentScripts.values()).map((child) => {
+      return new Promise<void>((resolve, reject) => {
+         const timeout = setTimeout(() => {
+            logMessage(
+               LogLevel.Error,
+               `Timed out waiting for persistent script to start`
+            )
+            reject(
+               new Error('Timed out waiting for persistent script to start')
+            )
+         }, 10000) // 10 second timeout
+
+         child.on('close', (code) => {
+            clearTimeout(timeout)
+            if (code === 0) {
+               resolve()
+            } else {
+               reject(new Error(`Script exited with code ${code}`))
+            }
+         })
+
+         child.on('error', (err) => {
+            clearTimeout(timeout)
+            reject(err)
+         })
+
+         // A small delay to allow the script to start and potentially error out
+         setTimeout(() => {
+            if (!child.killed) {
+               clearTimeout(timeout)
+               resolve()
+            }
+         }, 1000)
+      })
+   })
+
+   await Promise.all(promises)
 }

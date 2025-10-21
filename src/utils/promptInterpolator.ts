@@ -3,6 +3,7 @@ import { exec } from 'child_process'
 import { promisify } from 'util'
 import * as path from 'path'
 import { connectToMongo } from '../data'
+import { DeploymentModel } from '../models/Deployment'
 import Share from '../models/Share'
 import { formatDistanceToNow } from 'date-fns'
 import {
@@ -135,6 +136,15 @@ export async function interpolatePrompt(
                } catch (error) {
                   console.error('Error getting tool definitions:', error)
                   replacement = '[Error getting tool definitions]'
+               }
+               break
+            case 'deployments':
+               try {
+                  const deployments = await DeploymentModel.find()
+                  replacement = JSON.stringify(deployments, null, 2)
+               } catch (error) {
+                  console.error('Error getting deployments:', error)
+                  replacement = '[Error getting deployments]'
                }
                break
             case 'api_endpoint':

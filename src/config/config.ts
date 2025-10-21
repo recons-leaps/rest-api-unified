@@ -1,4 +1,5 @@
 import { StartupScript } from '../types/database'
+import path from 'path'
 
 export const development = {
    ports: {
@@ -38,14 +39,14 @@ const startupScripts: StartupScript[] = [
    {
       name: 'database_ssh_tunnel',
       command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com',
-      enabled: process?.env?.REST_API_DEPLOYMENT == 'development',
+      enabled: process?.env?.REST_API_ENVIRONMENT == 'development',
       stage: 'pre-db',
       persistent: true,
    },
    {
       name: 'reverse_ssh_tunnel',
       command: `ssh -N -R 443:localhost:${deployment?.ports?.https} root@api.tjcoder.com`,
-      enabled: process?.env?.REST_API_DEPLOYMENT == 'development',
+      enabled: process?.env?.REST_API_ENVIRONMENT == 'development',
       stage: 'pre-db',
       persistent: true,
    },
@@ -57,6 +58,10 @@ const startupScripts: StartupScript[] = [
          deployment?.ports?.proxy > 0,
    },
 ]
+
+export const getDeploymentSourcePath = (name: string): string => {
+   return path.resolve(__dirname, '../../deployments', name)
+}
 
 export const config = {
    host: 'api.tjcoder.com',
@@ -123,4 +128,32 @@ export const config = {
    processorRateLimitMs: 1000, // rate limit delay for processing in milliseconds
    cronSchedule: '*/2 * * * * *', // Cron schedule for periodic message checker,
    cronEnabled: deployment?.cronEnabled,
+   deployments: [
+      {
+         name: 'tjcoder.com',
+         hostnames: ['www.tjcoder.com', 'tjcoder.com'],
+         src: getDeploymentSourcePath('tjcoder.com'),
+         status: '<disabled|building|starting|running|error>',
+         logs: null,
+         git: {
+            repo: 'https://github.com/tmaghni/tjcoder.com.git',
+            stable: 'main',
+            release: 'release',
+            nightly: 'develop',
+         },
+         scripts: {
+            build: 'npm run build',
+            start: 'npm run start',
+            test: 'npm run test',
+         },
+         target: {
+            protocol: 'http',
+            host: 'localhost',
+            ports: {
+               http: 1701,
+               https: 1701,
+            },
+         },
+      },
+   ],
 }

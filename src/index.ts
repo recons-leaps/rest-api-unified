@@ -15,6 +15,7 @@ import { loggingMiddleware } from './middleware/logging'
 import { logMessage, LogLevel, logIntroduction } from './utils/logger'
 import { prepopulateDatabase } from './data/prepopulate'
 import { connectToMongo, closeMongoConnection } from './data'
+import mongoose from 'mongoose'
 import {
    startPeriodicChecker,
    stopPeriodicChecker,
@@ -27,8 +28,10 @@ import verifySlackSignature from './middleware/slackAuth'
 import {
    initializePreDbScripts,
    initializePostDbScripts,
+   waitForPersistentScripts,
 } from './utils/scriptManager'
 import { loadTools } from './utils/toolRegistry'
+import { deploymentManager } from './services/deploymentManager'
 
 export const pkg = JSON.parse(fs.readFileSync('./package.json', 'utf-8'))
 
@@ -84,6 +87,9 @@ export const startServer = async () => {
       // Initialize pre-DB scripts first
       await initializePreDbScripts()
 
+      // Wait for persistent scripts to be ready
+      await waitForPersistentScripts()
+
       // Connect to MongoDB and log status
       const db = await connectToMongo()
       logMessage(
@@ -93,8 +99,21 @@ export const startServer = async () => {
       )
       logMessage(LogLevel.Info, `MongoDB connection string: ${config.mongoUri}`)
 
+      // Connect Mongoose
+      await mongoose.connect(config.mongoUri)
+      logMessage(LogLevel.Info, 'Mongoose connected')
+
       // Prepopulate DB with users
       await prepopulateDatabase()
+
+      // Initialize deployment manager in the background
+      deploymentManager.initialize().catch((error) => {
+         logMessage(
+            LogLevel.Error,
+            'Error initializing deployment manager in background:',
+            error
+         )
+      })
 
       // Load SSL certificates
       const keyPath = path.resolve(config.sslKeyPath)

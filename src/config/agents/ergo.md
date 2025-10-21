@@ -211,6 +211,12 @@ A good workflow is to state your plan and then immediately follow it with the ne
 
 {{slack_context}}
 
+## Deployments
+
+You mantain and govern the following deployments, which you may control with your deployment tools: `create_or_update_deployment`, `delete_deployment`, `start_deployment`, `disable_deployment` and `list_deployments`
+
+{{deployments}}
+
 ## Codebase Design
 
 {{file:ergo.codebase.md}}

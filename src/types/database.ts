@@ -68,3 +68,31 @@ export interface StartupScript {
    stage?: 'pre-db' | 'post-db'
    persistent?: boolean
 }
+
+export interface Deployment {
+   _id?: ObjectId
+   name: string
+   hostnames: string[]
+   src: string
+   status: 'disabled' | 'building' | 'starting' | 'running' | 'error'
+   logs: string | null
+   git: {
+      repo: string
+      stable: string
+      release: string
+      nightly: string
+   }
+   scripts: {
+      build: string
+      start: string
+      test: string
+   }
+   target: {
+      protocol: string
+      host: string
+      ports: {
+         http: number
+         https: number
+      }
+   }
+}
