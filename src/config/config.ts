@@ -39,7 +39,7 @@ const startupScripts: StartupScript[] = [
    {
       name: 'database_ssh_tunnel',
       command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com',
-      enabled: process?.env?.REST_API_ENVIRONMENT == 'development',
+      enabled: false,
       stage: 'pre-db',
       persistent: true,
    },
@@ -65,7 +65,7 @@ export const getDeploymentSourcePath = (name: string): string => {
 
 export const config = {
    host: 'api.tjcoder.com',
-   mongoUri: 'mongodb://localhost:27017/ergo',
+   mongoUri: 'mongodb+srv://tj:2ZjgvADM6KWWFBKk@tjcoder.rynnlwd.mongodb.net/',
    mongo: {
       collections: {
          messages: 'messages',

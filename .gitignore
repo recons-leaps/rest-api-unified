@@ -18,5 +18,4 @@ coverage/
 *.bak
 *.swp
 *.swo
-.env
 deployments/
