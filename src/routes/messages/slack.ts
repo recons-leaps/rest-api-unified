@@ -32,6 +32,7 @@ async function handleMessageChanged(event: any, body: any, res: Response) {
    logMessage(LogLevel.Info, 'Received Slack message_changed event:', event)
    const { message } = event
 
+   // TODO: This should be done instead when the payload is constructed and sent to the model
    const instructionalContent = `THE FOLLOWING MESSAGE (ts: ${message.ts}) HAS BEEN UPDATED BY THE USER:
 ----
 ${message.text}

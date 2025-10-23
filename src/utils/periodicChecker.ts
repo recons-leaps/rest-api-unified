@@ -141,8 +141,13 @@ async function handleToolCall(
 
 // Function to process messages for a sender
 async function processNextAgentMessage(): Promise<boolean> {
-   // This function will now lock a thread and loop internally until the thought process is complete.
    let lockedMessageId: any | null = null
+   let reactionDetails: {
+      channelId: string
+      ts: string
+      reaction: string
+   } | null = null
+   let addedReaction = false
 
    try {
       await connectToMongo()
@@ -158,8 +163,16 @@ async function processNextAgentMessage(): Promise<boolean> {
 
       // Start the thought process loop.
       while (true) {
+         // Add rate limiting delay between iterations
+         await delay(config.processorRateLimitMs || 1000)
+
          const threadContext = await getAllMessagesInThread(threadId)
          const lastMessage = threadContext[threadContext.length - 1]
+
+         // Validate message structure
+         if (!lastMessage || typeof lastMessage !== 'object') {
+            throw new Error('Invalid message structure received')
+         }
 
          // Exit condition: If the last message is from the assistant and has no tool calls,
          // or has already been processed, the thought is complete.
@@ -182,7 +195,7 @@ async function processNextAgentMessage(): Promise<boolean> {
          const reactionChannelId =
             lastUserMessage?.channelId || lastUserMessage?.platformData?.channel
 
-         // Add reaction to indicate processing.
+         // Add reaction to indicate processing and store details for cleanup
          if (reactionChannelId && reactionTs) {
             try {
                await addReactionToMessage(
@@ -190,6 +203,12 @@ async function processNextAgentMessage(): Promise<boolean> {
                   reactionTs,
                   reaction
                )
+               reactionDetails = {
+                  channelId: reactionChannelId,
+                  ts: reactionTs,
+                  reaction,
+               }
+               addedReaction = true
             } catch (error: any) {
                if (error.data?.error !== 'already_reacted') {
                   logMessage(
@@ -279,12 +298,19 @@ async function processNextAgentMessage(): Promise<boolean> {
          }
 
          if (allToolCalls.length > 0) {
-            const toolPromises = allToolCalls.map((toolCall) =>
-               handleToolCall(toolCall, lastMessage, PROCESSOR_NAME)
-            )
-            await Promise.all(toolPromises)
-            // After tool calls, continue the loop to process their results.
-            continue
+            try {
+               const toolPromises = allToolCalls.map(
+                  (toolCall: { name: string; args?: any }) =>
+                     handleToolCall(toolCall, lastMessage, PROCESSOR_NAME)
+               )
+               await Promise.all(toolPromises)
+               await delay(config.processorRateLimitMs || 1000) // Rate limiting between tool calls
+               // After tool calls, continue the loop to process their results.
+               continue
+            } catch (error) {
+               logMessage(LogLevel.Error, 'Tool execution failed', error)
+               break // Exit loop on tool execution failure
+            }
          }
 
          // If there's no content and no tool calls, something is wrong. Break to avoid infinite loop.
@@ -306,6 +332,19 @@ async function processNextAgentMessage(): Promise<boolean> {
       // Return true because we've handled the error and don't want to halt the checker.
       return true
    } finally {
+      // Cleanup: Remove reaction and unlock thread
+      if (addedReaction && reactionDetails) {
+         try {
+            await removeReactionFromMessage(
+               reactionDetails.channelId,
+               reactionDetails.ts,
+               reactionDetails.reaction
+            )
+         } catch (error) {
+            logMessage(LogLevel.Error, 'Failed to remove reaction', error)
+         }
+      }
+
       if (lockedMessageId) {
          await unlockThreadById(lockedMessageId)
       }

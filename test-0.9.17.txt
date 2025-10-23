@@ -1,0 +1,655 @@
+
+> @ergo/rest-api@0.9.17 dev
+> NODE_ENV=development REST_API_ENVIRONMENT=development IS_SERVER_PROCESS=true ts-node-dev --respawn --transpile-only --watch src/agents src/index.ts
+
+[INFO] 01:24:12 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 5.9.2)
+[INFO] Confirming @ergo/rest-api Express API has been initialized...
+[INFO] Successfully loaded tool: add_slack_reaction
+[INFO] Successfully loaded tool: create_startup_script
+[INFO] Successfully loaded tool: delete_slack_message
+[INFO] Successfully loaded tool: delete_startup_script
+[INFO] Successfully loaded tool: download_slack_file
+[INFO] Successfully loaded tool: edit_slack_message
+[INFO] Successfully loaded tool: get_slack_channel_info
+[INFO] Successfully loaded tool: get_slack_members
+[INFO] Successfully loaded tool: get_startup_scripts_status
+[INFO] Successfully loaded tool: read_file
+[INFO] Successfully loaded tool: remove_slack_reaction
+[INFO] Successfully loaded tool: reply_with_block_kit
+[INFO] Successfully loaded tool: restart_startup_script
+[INFO] Successfully loaded tool: run_in_terminal
+[INFO] Successfully loaded tool: schedule_slack_reminder
+[INFO] Successfully loaded tool: search_slack_messages
+[INFO] Successfully loaded tool: set_slack_channel_details
+[INFO] Successfully loaded tool: share_file
+[INFO] Successfully loaded tool: start_startup_script
+[INFO] Successfully loaded tool: stop_startup_script
+[INFO] Successfully loaded tool: update_share
+[INFO] Successfully loaded tool: update_startup_script
+[INFO] Successfully loaded tool: upload_file_to_slack
+[INFO] Successfully loaded tool: write_file
+[INFO] 
++--------------------------------+
+| Ergo Autonomous Agent Platform |
+| Author: Tajddin (T.J.) Maghni  |
+| Version: 0.9.17                |
+| Copyright: © 2025              |
++--------------------------------+
+[INFO] 
++-----------------------------------+
+| REST API Environment: development |
+| Node Environment: development     |
++-----------------------------------+
+[INFO] Sent message to Slack channel C088LCR3AP5
+[INFO] ScriptManager: Initializing pre-database startup scripts...
+[LOG] ScriptManager: Script 'kill_ports' is disabled, skipping.
+[INFO] ScriptManager: Attempting to start script 'database_ssh_tunnel' with command: 'ssh -N -L 27017:localhost:27017 tj@api.tjcoder.com'
+[INFO] ScriptManager: Attempting to start script 'reverse_ssh_tunnel' with command: 'ssh -N -R 443:localhost:1987 root@api.tjcoder.com'
+[INFO] ScriptManager: Pre-database startup scripts initialization complete.
+[INFO] Connected to MongoDB database: ergo
+[INFO] MongoDB connection string: mongodb://localhost:27017/ergo
+[INFO] Mongoose connected
+Prepopulated users TJ and Ergo into database
+[INFO] Initializing Deployment Manager...
+[INFO] Syncing deployments from config to database...
+[INFO] Starting periodic message checker
+[INFO] ScriptManager: Initializing post-database startup scripts...
+[INFO] HTTP server running on port 1986
+[INFO] HTTPS server running on port 1987
+[INFO] Proxy activation skipped: Not in development environment, tunnel not enabled, or proxy port not configured.
+[INFO] ScriptManager: Post-database startup scripts initialization complete.
+[INFO] Periodic checker started.
+[DEBUG] Incoming request: GET /
+[INFO] Proxy Middleware: [1mnull[22m Enabled: false {}
+[INFO] Synced deployment: tjcoder.com
+[INFO] Checking status of all deployments...
+[INFO] Deployment tjcoder.com is not running. Attempting to start...
+[INFO] Updated deployment tjcoder.com status to building
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[ERROR] Failed to start deployment tjcoder.com: Error: Script 'build' failed with code 1.
+    at ChildProcess.<anonymous> [90m(/Users/tj/Projects/rest-api-unified/[39msrc/services/deploymentManager.ts:133:19[90m)[39m
+[90m    at ChildProcess.emit (node:events:531:35)[39m
+[90m    at maybeClose (node:internal/child_process:1101:16)[39m
+[90m    at Socket.<anonymous> (node:internal/child_process:456:11)[39m
+[90m    at Socket.emit (node:events:519:28)[39m
+[90m    at Pipe.<anonymous> (node:net:346:12)[39m
+[INFO] Updated deployment tjcoder.com status to error
+[INFO] Updated deployment tjcoder.com status to error
+[INFO] Sent Block Kit message to Slack channel C09LXG8LH5X
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[DEBUG] Incoming request: POST /messages/slack
+[INFO] Proxy Middleware: [1mnull[22m Enabled: false {
+  token: [32m'KpZUd2JRmNCMU4KfHdAOOUPx'[39m,
+  team_id: [32m'T08999XM3LY'[39m,
+  context_team_id: [32m'T08999XM3LY'[39m,
+  context_enterprise_id: [1mnull[22m,
+  api_app_id: [32m'A09J8EJ1648'[39m,
+  event: {
+    user: [32m'U09HC5YSMK7'[39m,
+    type: [32m'message'[39m,
+    ts: [32m'1761035067.797949'[39m,
+    bot_id: [32m'B09HC5YSGH3'[39m,
+    app_id: [32m'A09J8EJ1648'[39m,
+    text: [32m"My agent program has experienced an exception. Error: Failed to start deployment <http://tjcoder.com|tjcoder.com>: Error: Script 'build' failed with code 1.     at ChildProcess.&lt;anonymous&gt; (/Users/tj/Projects/rest-api-unified/src/services/deploymentManager.ts:133:19)     at ChildProcess.emit (node:events:531:35)     at maybeClose (node:internal/child_process:1101:16)     at Socket.&lt;anonymous&gt; (node:internal/child_process:456:11)     at Socket.emit (node:events:519:28)     at Pipe.&lt;anonymous&gt; (node:net:346:12)"[39m,
+    team: [32m'T08999XM3LY'[39m,
+    bot_profile: {
+      id: [32m'B09HC5YSGH3'[39m,
+      deleted: [33mfalse[39m,
+      name: [32m'Ergo'[39m,
+      updated: [33m1760566434[39m,
+      app_id: [32m'A09J8EJ1648'[39m,
+      user_id: [32m'U09HC5YSMK7'[39m,
+      icons: {
+        image_36: [32m'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg'[39m,
+        image_48: [32m'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg'[39m,
+        image_72: [32m'https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg'[39m
+      },
+      team_id: [32m'T08999XM3LY'[39m
+    },
+    blocks: [
+      {
+        type: [32m'section'[39m,
+        block_id: [32m'WPQsG'[39m,
+        text: {
+          type: [32m'mrkdwn'[39m,
+          text: [32m'My agent program has experienced an exception. Before proceeding with resolving the issue, I must wait for authorization from my developer <@U088DSKB9NJ>.'[39m,
+          verbatim: [33mfalse[39m
+        }
+      },
+      {
+        type: [32m'section'[39m,
+        block_id: [32m'c0y7A'[39m,
+        text: {
+          type: [32m'mrkdwn'[39m,
+          text: [32m'```\n'[39m +
+            [32m"Failed to start deployment <http://tjcoder.com|tjcoder.com>: Error: Script 'build' failed with code 1.\n"[39m +
+            [32m'    at ChildProcess.&lt;anonymous&gt; (/Users/tj/Projects/rest-api-unified/src/services/deploymentManager.ts:133:19)\n'[39m +
+            [32m'    at ChildProcess.emit (node:events:531:35)\n'[39m +
+            [32m'    at maybeClose (node:internal/child_process:1101:16)\n'[39m +
+            [32m'    at Socket.&lt;anonymous&gt; (node:internal/child_process:456:11)\n'[39m +
+            [32m'    at Socket.emit (node:events:519:28)\n'[39m +
+            [32m'    at Pipe.&lt;anonymous&gt; (node:net:346:12)\n'[39m +
+            [32m'```'[39m,
+          verbatim: [33mfalse[39m
+        }
+      }
+    ],
+    channel: [32m'C09LXG8LH5X'[39m,
+    event_ts: [32m'1761035067.797949'[39m,
+    channel_type: [32m'channel'[39m
+  },
+  type: [32m'event_callback'[39m,
+  event_id: [32m'Ev09M72HUFBR'[39m,
+  event_time: [33m1761035067[39m,
+  authorizations: [
+    {
+      enterprise_id: [1mnull[22m,
+      team_id: [32m'T08999XM3LY'[39m,
+      user_id: [32m'U09HC5YSMK7'[39m,
+      is_bot: [33mtrue[39m,
+      is_enterprise_install: [33mfalse[39m
+    }
+  ],
+  is_ext_shared_channel: [33mfalse[39m,
+  event_context: [32m'4-eyJldCI6Im1lc3NhZ2UiLCJ0aWQiOiJUMDg5OTlYTTNMWSIsImFpZCI6IkEwOUo4RUoxNjQ4IiwiY2lkIjoiQzA5TFhHOExINVgifQ'[39m
+}
+[INFO] Received POST request on /messages/slack {
+  "token": "KpZUd2JRmNCMU4KfHdAOOUPx",
+  "team_id": "T08999XM3LY",
+  "context_team_id": "T08999XM3LY",
+  "context_enterprise_id": null,
+  "api_app_id": "A09J8EJ1648",
+  "event": {
+    "user": "U09HC5YSMK7",
+    "type": "message",
+    "ts": "1761035067.797949",
+    "bot_id": "B09HC5YSGH3",
+    "app_id": "A09J8EJ1648",
+    "text": "My agent program has experienced an exception. Error: Failed to start deployment <http://tjcoder.com|tjcoder.com>: Error: Script 'build' failed with code 1.     at ChildProcess.&lt;anonymous&gt; (/Users/tj/Projects/rest-api-unified/src/services/deploymentManager.ts:133:19)     at ChildProcess.emit (node:events:531:35)     at maybeClose (node:internal/child_process:1101:16)     at Socket.&lt;anonymous&gt; (node:internal/child_process:456:11)     at Socket.emit (node:events:519:28)     at Pipe.&lt;anonymous&gt; (node:net:346:12)",
+    "team": "T08999XM3LY",
+    "bot_profile": {
+      "id": "B09HC5YSGH3",
+      "deleted": false,
+      "name": "Ergo",
+      "updated": 1760566434,
+      "app_id": "A09J8EJ1648",
+      "user_id": "U09HC5YSMK7",
+      "icons": {
+        "image_36": "https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_36.jpg",
+        "image_48": "https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_48.jpg",
+        "image_72": "https://avatars.slack-edge.com/2025-09-26/9620668794112_945fd5912b3c91c2a975_72.jpg"
+      },
+      "team_id": "T08999XM3LY"
+    },
+    "blocks": [
+      {
+        "type": "section",
+        "block_id": "WPQsG",
+        "text": {
+          "type": "mrkdwn",
+          "text": "My agent program has experienced an exception. Before proceeding with resolving the issue, I must wait for authorization from my developer <@U088DSKB9NJ>.",
+          "verbatim": false
+        }
+      },
+      {
+        "type": "section",
+        "block_id": "c0y7A",
+        "text": {
+          "type": "mrkdwn",
+          "text": "```\nFailed to start deployment <http://tjcoder.com|tjcoder.com>: Error: Script 'build' failed with code 1.\n    at ChildProcess.&lt;anonymous&gt; (/Users/tj/Projects/rest-api-unified/src/services/deploymentManager.ts:133:19)\n    at ChildProcess.emit (node:events:531:35)\n    at maybeClose (node:internal/child_process:1101:16)\n    at Socket.&lt;anonymous&gt; (node:internal/child_process:456:11)\n    at Socket.emit (node:events:519:28)\n    at Pipe.&lt;anonymous&gt; (node:net:346:12)\n```",
+          "verbatim": false
+        }
+      }
+    ],
+    "channel": "C09LXG8LH5X",
+    "event_ts": "1761035067.797949",
+    "channel_type": "channel"
+  },
+  "type": "event_callback",
+  "event_id": "Ev09M72HUFBR",
+  "event_time": 1761035067,
+  "authorizations": [
+    {
+      "enterprise_id": null,
+      "team_id": "T08999XM3LY",
+      "user_id": "U09HC5YSMK7",
+      "is_bot": true,
+      "is_enterprise_install": false
+    }
+  ],
+  "is_ext_shared_channel": false,
+  "event_context": "4-eyJldCI6Im1lc3NhZ2UiLCJ0aWQiOiJUMDg5OTlYTTNMWSIsImFpZCI6IkEwOUo4RUoxNjQ4IiwiY2lkIjoiQzA5TFhHOExINVgifQ"
+}
+[INFO] Ignoring message from self (bot) to prevent feedback loop.
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[DEBUG] Incoming request: POST /messages/slack
+[INFO] Proxy Middleware: [1mnull[22m Enabled: false {
+  token: [32m'KpZUd2JRmNCMU4KfHdAOOUPx'[39m,
+  team_id: [32m'T08999XM3LY'[39m,
+  context_team_id: [32m'T08999XM3LY'[39m,
+  context_enterprise_id: [1mnull[22m,
+  api_app_id: [32m'A09J8EJ1648'[39m,
+  event: {
+    user: [32m'U088DSKB9NJ'[39m,
+    type: [32m'message'[39m,
+    ts: [32m'1761035074.173589'[39m,
+    client_msg_id: [32m'A21A94DF-A69B-4D0E-B2F8-671AFF1F84B0'[39m,
+    text: [32m"Hello <@U09HC5YSMK7>, once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "[39m,
+    team: [32m'T08999XM3LY'[39m,
+    blocks: [
+      {
+        type: [32m'rich_text'[39m,
+        block_id: [32m'5OxOJ'[39m,
+        elements: [
+          {
+            type: [32m'rich_text_section'[39m,
+            elements: [
+              { type: [32m'text'[39m, text: [32m'Hello '[39m },
+              { type: [32m'user'[39m, user_id: [32m'U09HC5YSMK7'[39m },
+              {
+                type: [32m'text'[39m,
+                text: [32m", once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "[39m
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    channel: [32m'C09L1G3MYRG'[39m,
+    event_ts: [32m'1761035074.173589'[39m,
+    channel_type: [32m'channel'[39m
+  },
+  type: [32m'event_callback'[39m,
+  event_id: [32m'Ev09NGQHUK9N'[39m,
+  event_time: [33m1761035074[39m,
+  authorizations: [
+    {
+      enterprise_id: [1mnull[22m,
+      team_id: [32m'T08999XM3LY'[39m,
+      user_id: [32m'U09HC5YSMK7'[39m,
+      is_bot: [33mtrue[39m,
+      is_enterprise_install: [33mfalse[39m
+    }
+  ],
+  is_ext_shared_channel: [33mfalse[39m,
+  event_context: [32m'4-eyJldCI6Im1lc3NhZ2UiLCJ0aWQiOiJUMDg5OTlYTTNMWSIsImFpZCI6IkEwOUo4RUoxNjQ4IiwiY2lkIjoiQzA5TDFHM01ZUkcifQ'[39m
+}
+[INFO] Received POST request on /messages/slack {
+  "token": "KpZUd2JRmNCMU4KfHdAOOUPx",
+  "team_id": "T08999XM3LY",
+  "context_team_id": "T08999XM3LY",
+  "context_enterprise_id": null,
+  "api_app_id": "A09J8EJ1648",
+  "event": {
+    "user": "U088DSKB9NJ",
+    "type": "message",
+    "ts": "1761035074.173589",
+    "client_msg_id": "A21A94DF-A69B-4D0E-B2F8-671AFF1F84B0",
+    "text": "Hello <@U09HC5YSMK7>, once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. ",
+    "team": "T08999XM3LY",
+    "blocks": [
+      {
+        "type": "rich_text",
+        "block_id": "5OxOJ",
+        "elements": [
+          {
+            "type": "rich_text_section",
+            "elements": [
+              {
+                "type": "text",
+                "text": "Hello "
+              },
+              {
+                "type": "user",
+                "user_id": "U09HC5YSMK7"
+              },
+              {
+                "type": "text",
+                "text": ", once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "channel": "C09L1G3MYRG",
+    "event_ts": "1761035074.173589",
+    "channel_type": "channel"
+  },
+  "type": "event_callback",
+  "event_id": "Ev09NGQHUK9N",
+  "event_time": 1761035074,
+  "authorizations": [
+    {
+      "enterprise_id": null,
+      "team_id": "T08999XM3LY",
+      "user_id": "U09HC5YSMK7",
+      "is_bot": true,
+      "is_enterprise_install": false
+    }
+  ],
+  "is_ext_shared_channel": false,
+  "event_context": "4-eyJldCI6Im1lc3NhZ2UiLCJ0aWQiOiJUMDg5OTlYTTNMWSIsImFpZCI6IkEwOUo4RUoxNjQ4IiwiY2lkIjoiQzA5TDFHM01ZUkcifQ"
+}
+[INFO] Received Slack message event: {
+  user: [32m'U088DSKB9NJ'[39m,
+  type: [32m'message'[39m,
+  ts: [32m'1761035074.173589'[39m,
+  client_msg_id: [32m'A21A94DF-A69B-4D0E-B2F8-671AFF1F84B0'[39m,
+  text: [32m"Hello <@U09HC5YSMK7>, once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "[39m,
+  team: [32m'T08999XM3LY'[39m,
+  blocks: [
+    {
+      type: [32m'rich_text'[39m,
+      block_id: [32m'5OxOJ'[39m,
+      elements: [
+        {
+          type: [32m'rich_text_section'[39m,
+          elements: [
+            { type: [32m'text'[39m, text: [32m'Hello '[39m },
+            { type: [32m'user'[39m, user_id: [32m'U09HC5YSMK7'[39m },
+            {
+              type: [32m'text'[39m,
+              text: [32m", once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "[39m
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: [32m'C09L1G3MYRG'[39m,
+  event_ts: [32m'1761035074.173589'[39m,
+  channel_type: [32m'channel'[39m
+}
+[INFO] Saving new message to DB: {
+  "platform": "slack",
+  "id": "A21A94DF-A69B-4D0E-B2F8-671AFF1F84B0",
+  "threadId": "1761035074.173589",
+  "channelId": "C09L1G3MYRG",
+  "sender": {
+    "slack": "U088DSKB9NJ",
+    "type": "user"
+  },
+  "recipients": [],
+  "role": "user",
+  "content": "Hello <@U09HC5YSMK7>, once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. ",
+  "timestamp": "2025-10-21T08:24:34.173Z",
+  "rawEvent": {
+    "token": "KpZUd2JRmNCMU4KfHdAOOUPx",
+    "team_id": "T08999XM3LY",
+    "context_team_id": "T08999XM3LY",
+    "context_enterprise_id": null,
+    "api_app_id": "A09J8EJ1648",
+    "event": {
+      "user": "U088DSKB9NJ",
+      "type": "message",
+      "ts": "1761035074.173589",
+      "client_msg_id": "A21A94DF-A69B-4D0E-B2F8-671AFF1F84B0",
+      "text": "Hello <@U09HC5YSMK7>, once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. ",
+      "team": "T08999XM3LY",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "5OxOJ",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Hello "
+                },
+                {
+                  "type": "user",
+                  "user_id": "U09HC5YSMK7"
+                },
+                {
+                  "type": "text",
+                  "text": ", once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "channel": "C09L1G3MYRG",
+      "event_ts": "1761035074.173589",
+      "channel_type": "channel"
+    },
+    "type": "event_callback",
+    "event_id": "Ev09NGQHUK9N",
+    "event_time": 1761035074,
+    "authorizations": [
+      {
+        "enterprise_id": null,
+        "team_id": "T08999XM3LY",
+        "user_id": "U09HC5YSMK7",
+        "is_bot": true,
+        "is_enterprise_install": false
+      }
+    ],
+    "is_ext_shared_channel": false,
+    "event_context": "4-eyJldCI6Im1lc3NhZ2UiLCJ0aWQiOiJUMDg5OTlYTTNMWSIsImFpZCI6IkEwOUo4RUoxNjQ4IiwiY2lkIjoiQzA5TDFHM01ZUkcifQ"
+  },
+  "platformData": {
+    "team_id": "T08999XM3LY"
+  },
+  "metadata": {}
+}
+[INFO] Message saved to DB
+[INFO] Successfully processed message event.
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[DEBUG] Incoming request: POST /messages/slack
+[INFO] Proxy Middleware: [1mnull[22m Enabled: false {
+  token: [32m'KpZUd2JRmNCMU4KfHdAOOUPx'[39m,
+  team_id: [32m'T08999XM3LY'[39m,
+  api_app_id: [32m'A09J8EJ1648'[39m,
+  event: {
+    user: [32m'U088DSKB9NJ'[39m,
+    type: [32m'app_mention'[39m,
+    ts: [32m'1761035074.173589'[39m,
+    client_msg_id: [32m'A21A94DF-A69B-4D0E-B2F8-671AFF1F84B0'[39m,
+    text: [32m"Hello <@U09HC5YSMK7>, once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "[39m,
+    team: [32m'T08999XM3LY'[39m,
+    blocks: [
+      {
+        type: [32m'rich_text'[39m,
+        block_id: [32m'5OxOJ'[39m,
+        elements: [
+          {
+            type: [32m'rich_text_section'[39m,
+            elements: [
+              { type: [32m'text'[39m, text: [32m'Hello '[39m },
+              { type: [32m'user'[39m, user_id: [32m'U09HC5YSMK7'[39m },
+              {
+                type: [32m'text'[39m,
+                text: [32m", once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "[39m
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    channel: [32m'C09L1G3MYRG'[39m,
+    event_ts: [32m'1761035074.173589'[39m
+  },
+  type: [32m'event_callback'[39m,
+  event_id: [32m'Ev09MNG8468J'[39m,
+  event_time: [33m1761035074[39m,
+  authorizations: [
+    {
+      enterprise_id: [1mnull[22m,
+      team_id: [32m'T08999XM3LY'[39m,
+      user_id: [32m'U09HC5YSMK7'[39m,
+      is_bot: [33mtrue[39m,
+      is_enterprise_install: [33mfalse[39m
+    }
+  ],
+  is_ext_shared_channel: [33mfalse[39m,
+  event_context: [32m'4-eyJldCI6ImFwcF9tZW50aW9uIiwidGlkIjoiVDA4OTk5WE0zTFkiLCJhaWQiOiJBMDlKOEVKMTY0OCIsImNpZCI6IkMwOUwxRzNNWVJHIn0'[39m
+}
+[INFO] Received POST request on /messages/slack {
+  "token": "KpZUd2JRmNCMU4KfHdAOOUPx",
+  "team_id": "T08999XM3LY",
+  "api_app_id": "A09J8EJ1648",
+  "event": {
+    "user": "U088DSKB9NJ",
+    "type": "app_mention",
+    "ts": "1761035074.173589",
+    "client_msg_id": "A21A94DF-A69B-4D0E-B2F8-671AFF1F84B0",
+    "text": "Hello <@U09HC5YSMK7>, once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. ",
+    "team": "T08999XM3LY",
+    "blocks": [
+      {
+        "type": "rich_text",
+        "block_id": "5OxOJ",
+        "elements": [
+          {
+            "type": "rich_text_section",
+            "elements": [
+              {
+                "type": "text",
+                "text": "Hello "
+              },
+              {
+                "type": "user",
+                "user_id": "U09HC5YSMK7"
+              },
+              {
+                "type": "text",
+                "text": ", once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "channel": "C09L1G3MYRG",
+    "event_ts": "1761035074.173589"
+  },
+  "type": "event_callback",
+  "event_id": "Ev09MNG8468J",
+  "event_time": 1761035074,
+  "authorizations": [
+    {
+      "enterprise_id": null,
+      "team_id": "T08999XM3LY",
+      "user_id": "U09HC5YSMK7",
+      "is_bot": true,
+      "is_enterprise_install": false
+    }
+  ],
+  "is_ext_shared_channel": false,
+  "event_context": "4-eyJldCI6ImFwcF9tZW50aW9uIiwidGlkIjoiVDA4OTk5WE0zTFkiLCJhaWQiOiJBMDlKOEVKMTY0OCIsImNpZCI6IkMwOUwxRzNNWVJHIn0"
+}
+[INFO] Received Slack message event: {
+  user: [32m'U088DSKB9NJ'[39m,
+  type: [32m'app_mention'[39m,
+  ts: [32m'1761035074.173589'[39m,
+  client_msg_id: [32m'A21A94DF-A69B-4D0E-B2F8-671AFF1F84B0'[39m,
+  text: [32m"Hello <@U09HC5YSMK7>, once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "[39m,
+  team: [32m'T08999XM3LY'[39m,
+  blocks: [
+    {
+      type: [32m'rich_text'[39m,
+      block_id: [32m'5OxOJ'[39m,
+      elements: [
+        {
+          type: [32m'rich_text_section'[39m,
+          elements: [
+            { type: [32m'text'[39m, text: [32m'Hello '[39m },
+            { type: [32m'user'[39m, user_id: [32m'U09HC5YSMK7'[39m },
+            {
+              type: [32m'text'[39m,
+              text: [32m", once again, I'd like to employ your help with making sure that your responses are correctly received and interpreted by your model. Please output the current state of your Deployments context for me to review. "[39m
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  channel: [32m'C09L1G3MYRG'[39m,
+  event_ts: [32m'1761035074.173589'[39m
+}
+[WARN] Duplicate message detected with ts: 1761035074.173589. Skipping save.
+[INFO] Successfully processed message event.
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
+[INFO] Running periodic message checker with interval */2 * * * * * and wait time 1000ms
+[INFO] Starting periodic message processing check
+[INFO] Finished periodic message processing check
